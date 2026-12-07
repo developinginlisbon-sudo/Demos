@@ -938,3 +938,8 @@
   .bar .dot.on{background:var(--orange); border-color:var(--orange)}
   .wlink b, .wlink:hover b{background:none; padding-bottom:4px}
   .hs{padding-top:clamp(24px, 3vw, 40px); padding-bottom:clamp(28px, 4vw, 48px)}
+  /* separadores: hover sem mexer no layout */
+  .jump{padding-top:4px; align-items:flex-end}
+  .jump a, .jump a:nth-child(n){transition:background .2s, color .2s; margin:0; padding:12px 16px 10px; outline:0}
+  @media (hover:hover){ .jump a:hover{background:var(--ink); color:var(--c); padding-bottom:10px; margin-top:0} }
+  .jump a:focus-visible{background:var(--ink); color:var(--c)}
