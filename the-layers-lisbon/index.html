@@ -20,9 +20,10 @@
     --concrete:#cfcbc4;
     --ink:#1d1c1a;
     --ink-2:#55524c;
-    --orange:#ec5a26;
+    --orange:#f2703f;
+    --lilac:#8f7ea1; --yellow:#f0cf4f; --red:#a3171c; --green:#4f8752; --blue:#4b8fbf;
     --orange-2:#f48a3c;
-    --pink:#f3a9c6;
+    --pink:#eca6c6;
     --pink-2:#f8cfdf;
     --sage:#3d5a46;
     --cream:#efe7cf;
@@ -76,6 +77,9 @@
   .hero h1 .row:nth-child(2) > span{transition-delay:.12s}
   .ready .hero h1 .row > span{transform:none}
   .hero h1 .it{font-weight:400; letter-spacing:-.02em; color:var(--orange)}
+  .hero h1.logo-h1{line-height:0}
+  .hero h1.logo-h1 img{width:min(100%, 640px); height:auto; transform:translateY(105%); transition:transform 1s var(--ease)}
+  .ready .hero h1.logo-h1 img{transform:none}
 
   /* the cake: stacked layers that drop in */
   .cake-wrap{display:grid; place-items:center; align-self:center; position:relative}
@@ -85,11 +89,11 @@
   .ready .layer{transform:none; opacity:1}
   .layer span{position:absolute; left:16px; top:50%; transform:translateY(-50%); font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase}
   .layer b{position:absolute; right:16px; top:50%; transform:translateY(-50%); font-family:var(--serif); font-style:italic; font-weight:400; font-size:clamp(16px, 4.4vw, 22px)}
-  .l1{background:var(--pink); width:86%; margin:0 auto; border-radius:22px 22px 10px 10px; transition-delay:.85s !important}
-  .l2{background:var(--cream); width:92%; margin:0 auto; transition-delay:.7s !important}
-  .l3{background:var(--orange); color:#fff; transition-delay:.55s !important}
-  .l4{background:#6b4a33; color:#f6e9d9; transition-delay:.4s !important}
-  .l5{background:var(--ink); color:var(--paper); border-radius:10px 10px 18px 18px; transition-delay:.25s !important}
+  .l1{background:var(--lilac); color:#fff; width:86%; margin:0 auto; border-radius:22px 22px 10px 10px; transition-delay:.85s !important}
+  .l2{background:var(--yellow); width:92%; margin:0 auto; transition-delay:.7s !important}
+  .l3{background:var(--pink); color:var(--ink); transition-delay:.55s !important}
+  .l4{background:var(--green); color:#fff; transition-delay:.4s !important}
+  .l5{background:var(--blue); color:#fff; border-radius:10px 10px 18px 18px; transition-delay:.25s !important}
   .cake .layer + .layer{margin-top:-4px}
   .plate{height:10px; width:112%; margin-left:-6%; margin-top:6px; background:var(--concrete); border-radius:999px; opacity:0; transition:opacity .6s ease .2s}
   .ready .plate{opacity:1}
@@ -274,8 +278,7 @@
 
 <header class="bar" id="bar">
   <a class="logo" href="#top" aria-label="The Layers — início">
-    <span class="stack" aria-hidden="true"><i></i><i></i><i></i></span>
-    the layers
+    <img src="assets/logo-the-layers.png" alt="The Layers" width="1380" height="300" style="height:26px; width:auto">
   </a>
   <a class="pill" href="#visitar"><span class="open-dot" id="dot"></span><span id="openTxt">Aberto hoje</span></a>
 </header>
@@ -285,10 +288,7 @@
   <section class="hero" aria-label="The Layers">
     <div class="kicker mono"><span>Coffeehouse</span><span>·</span><span>São Sebastião, Lisboa</span><span>·</span><span>desde 2024</span></div>
 
-    <h1>
-      <span class="row"><span>the</span></span>
-      <span class="row"><span>layers<span class="it">.</span></span></span>
-    </h1>
+    <h1 class="logo-h1"><span class="row"><img src="assets/logo-the-layers.png" alt="The Layers" width="1380" height="300"></span></h1>
 
     <div class="cake-wrap" aria-hidden="true">
       <div class="cake">
@@ -467,7 +467,7 @@
 </main>
 
 <footer class="site">
-  <p class="bigword">the layers<span class="it">.</span></p>
+  <p class="bigword"><img src="assets/logo-the-layers.png" alt="The Layers" width="1380" height="300" style="width:min(100%, 720px); height:auto" loading="lazy"></p>
   <div class="foot-row mono"><span>Coffeehouse · Lisboa</span><span>+351 926 115 089</span><a href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener">@thelayers.lisbon</a></div>
   <div class="credit">Demo criada pelo estúdio <a href="https://developinginlisbon.com" target="_blank" rel="noopener">Developing in Lisbon</a> · não é o site oficial do The Layers</div>
 </footer>
