@@ -1471,3 +1471,6 @@
      text-shadow:-.02em .02em 0 #d8cfc3, -.04em .04em 0 #d8cfc3, -.06em .06em 0 #d8cfc3, -.075em .075em 0 #d8cfc3, -.09em .09em 0 var(--ink)}
   .x .ch{color:#fff}
   .ocard::before{background:var(--ink)}
+  /* "Todos os dias." do topo mantém o estilo original (letras coloridas) */
+  .hero h1 .x{color:var(--ink); text-shadow:-.015em .015em 0 var(--orange), -.03em .03em 0 var(--orange), -.045em .045em 0 var(--orange), -.06em .06em 0 var(--orange), -.072em .072em 0 var(--orange), -.085em .085em 0 var(--ink)}
+  .hero h1 .x .ch{color:var(--lc)}
