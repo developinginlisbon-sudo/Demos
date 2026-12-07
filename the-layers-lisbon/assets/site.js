@@ -451,3 +451,29 @@
   document.addEventListener('click', function(e){ if (!ul.hidden && !ul.contains(e.target)) set(false); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !ul.hidden){ set(false); b.focus(); } });
 })();
+
+/* ancoras: o destino fica sempre enquadrado logo abaixo da barra, mesmo que imagens e letras carreguem depois do salto */
+(function(){
+  function off(){ var b = document.querySelector('.bar'); return (b ? b.getBoundingClientRect().height : 64) + 12; }
+  function go(id, smooth){
+    var t = id && document.getElementById(id); if (!t) return false;
+    var y = t.getBoundingClientRect().top + scrollY - off();
+    window.scrollTo({top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto'});
+    return true;
+  }
+  var h = decodeURIComponent(location.hash.slice(1));
+  if (h && document.getElementById(h)){
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    var userMoved = false, stop = function(){ userMoved = true; };
+    ['wheel','touchstart','keydown'].forEach(function(e){ addEventListener(e, stop, {once:true, passive:true}); });
+    var fix = function(){ if (!userMoved) go(h); };
+    fix(); addEventListener('load', function(){ fix(); setTimeout(fix, 300); setTimeout(fix, 900); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fix);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href*="#"]'); if (!a || e.defaultPrevented) return;
+    var u = new URL(a.getAttribute('href'), location.href);
+    if (u.pathname !== location.pathname || !u.hash || u.hash === '#') return;
+    if (go(decodeURIComponent(u.hash.slice(1)), true)){ e.preventDefault(); history.pushState(null, '', u.hash); }
+  });
+})();

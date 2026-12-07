@@ -1274,3 +1274,11 @@
     .bar{grid-template-columns:var(--bar) repeat(6, minmax(0, 1fr)) var(--lw)}
     .hero-card{grid-template-columns:calc(var(--bar) + (100% - var(--bar) - var(--lw)) / 2) 1fr}
   }
+  /* faixas animadas so na pagina inicial */
+  body:not([data-page="index"]) .srow .trk{animation:none}
+  /* todas as ancoras param no mesmo sitio: logo abaixo da barra */
+  html{scroll-padding-top:0}
+  [id]{scroll-margin-top:calc(var(--bar) + 12px)}
+  .srow .trk > span .bw{font:400 clamp(22px, 2.6vw, 30px)/1 var(--m-scratch); font-synthesis:none; color:var(--ink); text-transform:uppercase; letter-spacing:.02em; white-space:nowrap}
+  .pv-mid{font:400 26px/.95 var(--m-scratch); font-synthesis:none; text-align:center; color:var(--orange); text-transform:uppercase}
+  .pz-see{grid-template-columns:1fr !important}
