@@ -3,534 +3,682 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Layers · Coffeehouse em Lisboa</title>
-<meta name="description" content="The Layers — café de especialidade e brunch na Av. António Augusto de Aguiar, Lisboa. Aberto todos os dias. Pet friendly, laptop friendly.">
-<meta name="theme-color" content="#f2eee7">
+<title>The Layers · Coffeehouse em São Sebastião, Lisboa</title>
+<meta name="description" content="The Layers — café de especialidade, brunch e bolos em camadas na Av. António Augusto de Aguiar, Lisboa. Aberto todos os dias, 9h–17h. Sexta e sábado: cocktails, petiscos e vinho até às 22h.">
+<meta name="theme-color" content="#fbf7f0">
 <meta property="og:title" content="The Layers · Coffeehouse em Lisboa">
-<meta property="og:description" content="Café de especialidade, brunch e bolos — camada a camada. Aberto todos os dias.">
-<meta property="og:image" content="assets/sala.webp">
+<meta property="og:description" content="Café, brunch e bolos em camadas. Todos os dias em São Sebastião.">
+<meta property="og:image" content="assets/hero-poster.jpg">
 <meta property="og:locale" content="pt_PT">
+<link rel="icon" href="assets/logo-the-layers.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#f2eee7;
-    --paper-2:#e8e3da;
-    --concrete:#cfcbc4;
-    --ink:#1d1c1a;
-    --ink-2:#55524c;
-    --orange:#f2703f;
-    --lilac:#8f7ea1; --yellow:#f0cf4f; --red:#a3171c; --green:#4f8752; --blue:#4b8fbf;
-    --orange-2:#f48a3c;
-    --pink:#eca6c6;
-    --pink-2:#f8cfdf;
-    --sage:#3d5a46;
-    --cream:#efe7cf;
-    --line:rgba(29,28,26,.14);
-    --disp:"Bricolage Grotesque", system-ui, sans-serif;
+    --paper:#fbf7f0; --paper-2:#f3ede2; --ink:#1c1b19; --ink-2:#5a5650;
+    --teal:#1c4643; --teal-2:#14332f; --teal-3:#2a5b57;
+    --orange:#f2703f; --pink:#eca6c6; --yellow:#f0cf4f; --lilac:#8f7ea1; --green:#4f8752; --blue:#4b8fbf; --red:#a3171c;
+    --line:rgba(28,27,25,.14);
+    --disp:"Archivo", system-ui, sans-serif;
     --serif:"Instrument Serif", Georgia, serif;
+    --sans:"Inter", system-ui, sans-serif;
     --mono:"JetBrains Mono", ui-monospace, monospace;
-    --pad:clamp(20px, 5vw, 56px);
+    --pad:clamp(20px, 5vw, 64px);
     --ease:cubic-bezier(.2,.8,.2,1);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
-  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--disp); font-size:16px; line-height:1.5; overflow-x:hidden}
-  img{max-width:100%; display:block}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:15.5px; line-height:1.55; overflow-x:hidden}
+  img,video{display:block; max-width:100%}
   a{color:inherit}
-  .mono{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase}
-  .serif{font-family:var(--serif); font-weight:400}
-  em.serif, .it{font-family:var(--serif); font-style:italic; font-weight:400}
+  button{font:inherit; color:inherit}
+  .mono{font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase}
+  .it{font-family:var(--serif); font-style:italic; font-weight:400; text-transform:none; letter-spacing:-.01em}
 
-  /* ---------- top bar ---------- */
-  .bar{
-    position:fixed; inset:0 0 auto 0; z-index:50; display:flex; align-items:center; justify-content:space-between;
-    padding:14px var(--pad); padding-top:max(14px, env(safe-area-inset-top));
-    transition:background .3s ease, box-shadow .3s ease;
-  }
-  .bar.solid{background:rgba(242,238,231,.88); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 1px 0 var(--line)}
-  .logo{display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:700; letter-spacing:-.02em; font-size:18px}
-  .logo .stack{display:grid; gap:2px; width:22px}
-  .logo .stack i{display:block; height:5px; border-radius:3px}
-  .logo .stack i:nth-child(1){background:var(--pink); width:70%; margin-left:15%}
-  .logo .stack i:nth-child(2){background:var(--orange)}
-  .logo .stack i:nth-child(3){background:var(--ink)}
-  .pill{
-    display:inline-flex; align-items:center; gap:8px; text-decoration:none; border-radius:999px;
-    padding:10px 16px; font-weight:600; font-size:14px; border:1.5px solid var(--ink); background:transparent;
-    transition:transform .2s var(--ease), background .2s ease, color .2s ease; cursor:pointer;
-  }
+  /* ---------- display type: outline + extruded (eco do logótipo) ---------- */
+  .d{font-family:var(--disp); font-stretch:125%; font-weight:850; text-transform:uppercase; letter-spacing:-.005em; line-height:.95; margin:0}
+  .d > span{display:block}
+  .o{color:transparent; -webkit-text-stroke:1.4px currentColor}
+  .o{-webkit-text-stroke-color:var(--c, var(--ink))}
+  .x{color:var(--fill, var(--ink)); -webkit-text-stroke:1.2px var(--ink);
+     text-shadow:-1px 1px 0 var(--orange), -2px 2px 0 var(--orange), -3px 3px 0 var(--orange), -4px 4px 0 var(--orange), -5px 5px 0 var(--ink)}
+  .eyebrow{display:flex; align-items:center; gap:12px; color:var(--ink-2); margin-bottom:18px}
+  .eyebrow.center{justify-content:center}
+  .eyebrow.center::before, .eyebrow::after{content:""; width:28px; height:1px; background:currentColor; opacity:.5}
+  .eyebrow:not(.center)::after{display:none}
+  .eyebrow:not(.center)::before{content:""; width:28px; height:1px; background:currentColor; opacity:.5}
+
+  .pill{display:inline-flex; align-items:center; gap:10px; border-radius:999px; padding:13px 22px; text-decoration:none; cursor:pointer; border:0;
+    font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; transition:transform .2s var(--ease), background .2s}
   .pill:active{transform:scale(.97)}
-  .pill.fill{background:var(--ink); color:var(--paper)}
-  .pill.orange{background:var(--orange); border-color:var(--orange); color:#fff}
-  .open-dot{width:8px; height:8px; border-radius:50%; background:#8a8a8a; box-shadow:0 0 0 0 rgba(61,170,90,.5)}
-  .open-dot.on{background:#3daa5a; animation:ping 2s infinite}
-  @keyframes ping{70%{box-shadow:0 0 0 8px rgba(61,170,90,0)}100%{box-shadow:0 0 0 0 rgba(61,170,90,0)}}
+  .pill.pink{background:var(--pink); color:var(--ink)}
+  .pill.ink{background:var(--ink); color:var(--paper)}
+  .pill.ghost{background:transparent; border:1.5px solid currentColor}
+  .pill .ar{transition:transform .2s var(--ease)}
+  .pill:hover .ar{transform:translateX(3px)}
+  .ulink{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:3px}
+
+  /* ---------- floating nav ---------- */
+  .fnav{position:fixed; z-index:60; top:max(16px, env(safe-area-inset-top)); left:16px; right:16px; display:flex; justify-content:space-between; align-items:center; pointer-events:none}
+  .fnav > *{pointer-events:auto}
+  .brand{display:flex; align-items:center; gap:12px; background:#fff; border-radius:999px; padding:8px 16px 8px 10px; box-shadow:0 6px 24px rgba(0,0,0,.12); border:0; cursor:pointer}
+  .burger{width:30px; height:30px; display:grid; place-content:center; gap:4px}
+  .burger i{display:block; width:16px; height:1.8px; background:var(--ink); border-radius:2px; transition:transform .3s var(--ease), opacity .2s}
+  .brand img{height:20px; width:auto}
+  .status{display:flex; align-items:center; gap:8px; background:rgba(255,255,255,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-radius:999px; padding:9px 14px; text-decoration:none; box-shadow:0 6px 24px rgba(0,0,0,.1)}
+  .dot{width:8px; height:8px; border-radius:50%; background:#9a958c}
+  .dot.on{background:#3aa55a; box-shadow:0 0 0 0 rgba(58,165,90,.5); animation:ping 2s infinite}
+  @keyframes ping{70%{box-shadow:0 0 0 8px rgba(58,165,90,0)}100%{box-shadow:0 0 0 0 rgba(58,165,90,0)}}
+
+  /* ---------- fullscreen menu ---------- */
+  .menu-ov{position:fixed; inset:0; z-index:55; background:var(--teal); color:var(--paper); padding:96px var(--pad) 32px; display:grid; align-content:space-between; gap:32px;
+    clip-path:circle(0 at 40px 40px); transition:clip-path .7s var(--ease); overflow:auto}
+  .menu-open .menu-ov{clip-path:circle(150% at 40px 40px)}
+  .menu-open .burger i:nth-child(1){transform:translateY(5.8px) rotate(45deg)}
+  .menu-open .burger i:nth-child(2){opacity:0}
+  .menu-open .burger i:nth-child(3){transform:translateY(-5.8px) rotate(-45deg)}
+  .menu-ov nav{display:grid; gap:4px}
+  .menu-ov nav a{font-family:var(--disp); font-stretch:125%; font-weight:850; text-transform:uppercase; text-decoration:none; font-size:clamp(36px, 10vw, 84px); line-height:1; color:transparent; -webkit-text-stroke:1.3px var(--paper); transition:color .25s}
+  .menu-ov nav a:hover, .menu-ov nav a:focus-visible{color:var(--paper)}
+  .menu-ov nav a small{font-family:var(--mono); font-size:10px; letter-spacing:.14em; -webkit-text-stroke:0; color:var(--pink); vertical-align:top; margin-right:10px; font-weight:400}
+  .ov-grid{display:grid; gap:24px; grid-template-columns:1fr 1fr}
+  .ov-grid h4{margin:0 0 8px; color:rgba(251,247,240,.55); font-weight:400}
+  .ov-grid p{margin:0; font-size:14.5px}
+  .ov-grid a{text-decoration:none}
+  .clock{grid-column:1/-1; border-top:1px solid rgba(251,247,240,.18); padding-top:16px; color:rgba(251,247,240,.7)}
 
   /* ---------- hero ---------- */
-  .hero{min-height:100svh; padding:96px var(--pad) 28px; display:grid; grid-template-rows:auto 1fr auto; gap:24px; position:relative; overflow:hidden}
-  .hero .kicker{display:flex; gap:10px; flex-wrap:wrap; align-items:center; color:var(--ink-2)}
-  .hero h1{margin:0; font-weight:800; letter-spacing:-.055em; line-height:.82; font-size:clamp(74px, 23vw, 230px)}
-  .hero h1 .row{display:block; overflow:hidden; padding-bottom:.06em}
-  .hero h1 .row > span{display:inline-block; transform:translateY(105%); transition:transform 1s var(--ease)}
-  .hero h1 .row:nth-child(2) > span{transition-delay:.12s}
-  .ready .hero h1 .row > span{transform:none}
-  .hero h1 .it{font-weight:400; letter-spacing:-.02em; color:var(--orange)}
-  .hero h1.logo-h1{line-height:0}
-  .hero h1.logo-h1 img{width:min(100%, 640px); height:auto; transform:translateY(105%); transition:transform 1s var(--ease)}
-  .ready .hero h1.logo-h1 img{transform:none}
+  .hero{padding:10px}
+  .hero-card{position:relative; border-radius:28px; overflow:hidden; min-height:calc(100svh - 20px); background:var(--teal-2); color:var(--paper); display:flex; align-items:flex-end}
+  .hero-media{position:absolute; inset:0}
+  .hero-media video, .hero-media img{width:100%; height:100%; object-fit:cover}
+  .hero-media::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,25,23,.25) 0%, rgba(10,25,23,.05) 30%, rgba(10,25,23,.7) 62%, rgba(10,25,23,.92) 100%)}
+  .hero-txt{position:relative; z-index:2; padding:120px 22px 28px; width:100%}
+  .chipline{display:flex; align-items:center; gap:10px; margin-bottom:18px; color:rgba(251,247,240,.85)}
+  .chipline .dot{background:#6cd48a}
+  .hero h1{font-size:clamp(30px, 8.4vw, 74px); --c:var(--paper)}
+  .hero h1 .x{--fill:var(--paper)}
+  .hero h1 > span{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .9s var(--ease)}
+  .ready .hero h1 > span{opacity:1; transform:none}
+  .ready .hero h1 > span:nth-child(2){transition-delay:.12s}
+  .ready .hero h1 > span:nth-child(3){transition-delay:.24s}
+  .hero p.lead{max-width:44ch; margin:18px 0 26px; color:rgba(251,247,240,.86); font-size:15px}
+  .hero p.lead b{color:#fff; font-weight:600}
+  .hero .ctas{display:flex; gap:22px; align-items:center; flex-wrap:wrap}
+  .spinner{position:absolute; z-index:3; right:14px; top:126px; width:96px; height:96px; text-decoration:none; color:var(--paper)}
+  .spinner svg{width:100%; height:100%; animation:spin 16s linear infinite}
+  .spinner .c{position:absolute; inset:0; display:grid; place-items:center; font-size:18px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .vid-toggle{position:absolute; z-index:3; top:76px; right:16px; width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.4); background:rgba(0,0,0,.25); color:#fff; cursor:pointer; display:grid; place-items:center; font-size:12px}
 
-  /* the cake: stacked layers that drop in */
-  .cake-wrap{display:grid; place-items:center; align-self:center; position:relative}
-  .cake{width:min(78vw, 380px); display:grid; gap:0; position:relative}
-  .layer{height:clamp(30px, 8vw, 46px); border-radius:14px; position:relative; transform:translateY(-60vh); opacity:0;
-    transition:transform .9s cubic-bezier(.3,1.35,.5,1), opacity .4s ease}
-  .ready .layer{transform:none; opacity:1}
-  .layer span{position:absolute; left:16px; top:50%; transform:translateY(-50%); font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase}
-  .layer b{position:absolute; right:16px; top:50%; transform:translateY(-50%); font-family:var(--serif); font-style:italic; font-weight:400; font-size:clamp(16px, 4.4vw, 22px)}
-  .l1{background:var(--lilac); color:#fff; width:86%; margin:0 auto; border-radius:22px 22px 10px 10px; transition-delay:.85s !important}
-  .l2{background:var(--yellow); width:92%; margin:0 auto; transition-delay:.7s !important}
-  .l3{background:var(--pink); color:var(--ink); transition-delay:.55s !important}
-  .l4{background:var(--green); color:#fff; transition-delay:.4s !important}
-  .l5{background:var(--blue); color:#fff; border-radius:10px 10px 18px 18px; transition-delay:.25s !important}
-  .cake .layer + .layer{margin-top:-4px}
-  .plate{height:10px; width:112%; margin-left:-6%; margin-top:6px; background:var(--concrete); border-radius:999px; opacity:0; transition:opacity .6s ease .2s}
-  .ready .plate{opacity:1}
-  .sticker{
-    position:absolute; left:max(0px, calc(50% - 200px)); top:-118px; width:96px; height:96px; border-radius:50%;
-    background:var(--ink); color:var(--paper); display:grid; place-items:center; text-align:center; transform:rotate(-12deg) scale(0);
-    transition:transform .7s cubic-bezier(.3,1.6,.5,1) 1.3s; font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; line-height:1.35; text-transform:uppercase;
-  }
-  .ready .sticker{transform:rotate(-12deg) scale(1)}
-  .sticker strong{display:block; font-family:var(--serif); font-style:italic; font-size:26px; letter-spacing:0; text-transform:none; font-weight:400; line-height:1}
-  .sticker.spin{animation:spin 18s linear infinite}
-  .hero-foot{display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap}
-  .hero-foot p{margin:0; max-width:32ch; font-size:17px; color:var(--ink-2)}
-  .hero-foot .ctas{display:flex; gap:10px; flex-wrap:wrap}
-
-  /* ---------- marquee ---------- */
-  .marquee{background:var(--ink); color:var(--paper); overflow:hidden; white-space:nowrap; padding:14px 0; border-block:1px solid var(--ink)}
-  .marquee .track{display:inline-flex; gap:28px; animation:scroll 28s linear infinite; padding-left:28px}
-  .marquee span{font-weight:700; font-size:22px; letter-spacing:-.02em; display:inline-flex; align-items:center; gap:28px}
-  .marquee span::after{content:""; width:28px; height:10px; border-radius:6px; background:linear-gradient(var(--pink) 0 33%, var(--orange) 33% 66%, var(--paper) 66%)}
-  .marquee .it{color:var(--pink)}
+  /* ---------- strip ---------- */
+  .strip{overflow:hidden; padding:18px 0; border-bottom:1px solid var(--line)}
+  .strip .track{display:inline-flex; white-space:nowrap; animation:scroll 34s linear infinite}
+  .strip span{font-family:var(--disp); font-stretch:125%; font-weight:800; text-transform:uppercase; font-size:15px; letter-spacing:.02em; display:inline-flex; align-items:center; gap:22px; padding-right:22px}
+  .strip span i{width:12px; height:12px; border-radius:50%; display:inline-block; border:1.2px solid var(--ink)}
   @keyframes scroll{to{transform:translateX(-50%)}}
 
-  /* ---------- generic section ---------- */
-  section{padding:clamp(64px, 12vw, 128px) var(--pad); position:relative}
-  .eyebrow{display:flex; align-items:center; gap:10px; margin-bottom:18px; color:var(--ink-2)}
-  .eyebrow::before{content:""; width:20px; height:8px; border-radius:4px; background:var(--orange)}
-  h2{margin:0 0 20px; font-weight:800; letter-spacing:-.045em; line-height:.92; font-size:clamp(44px, 11vw, 104px)}
-  h2 .it{color:var(--orange); letter-spacing:-.01em}
-  .lede{font-size:clamp(18px, 4.4vw, 22px); line-height:1.45; max-width:34ch; color:var(--ink-2); margin:0}
-  .reveal{opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s var(--ease)}
+  /* ---------- section base ---------- */
+  section.s{padding:clamp(72px, 13vw, 140px) var(--pad); position:relative}
+  .center{text-align:center}
+  h2.d{font-size:clamp(36px, 9.5vw, 96px)}
+  h2.d .it{font-size:1.08em; display:block; line-height:1; margin-top:.04em; color:var(--c, var(--ink))}
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .9s ease, transform .9s var(--ease)}
   .reveal.in{opacity:1; transform:none}
 
-  /* ---------- story ---------- */
-  .story{display:grid; gap:40px}
-  .story-photo{position:relative; border-radius:28px; overflow:hidden; aspect-ratio:4/5; background:var(--concrete)}
-  .story-photo img{width:100%; height:100%; object-fit:cover; transform:scale(1.08); transition:transform 1.6s var(--ease)}
-  .story-photo.in img{transform:scale(1)}
-  .story-photo .tag{position:absolute; left:14px; bottom:14px; background:var(--paper); border-radius:999px; padding:8px 14px}
-  .timeline{list-style:none; margin:28px 0 0; padding:0; display:grid; gap:0}
-  .timeline li{display:grid; grid-template-columns:78px 1fr; gap:14px; padding:16px 0; border-top:1px solid var(--line)}
-  .timeline li:last-child{border-bottom:1px solid var(--line)}
-  .timeline .yr{font-family:var(--serif); font-style:italic; font-size:28px; line-height:1; color:var(--orange)}
-  .timeline p{margin:0; color:var(--ink-2)}
-  .timeline strong{color:var(--ink)}
-  blockquote{margin:36px 0 0; padding:28px; border-radius:24px; background:var(--pink-2); position:relative}
-  blockquote p{margin:0; font-family:var(--serif); font-size:clamp(24px, 6.4vw, 34px); line-height:1.12; letter-spacing:-.01em}
-  blockquote footer{margin-top:16px}
+  /* história */
+  .story{--c:var(--lilac)}
+  .story h2 .o{-webkit-text-stroke-color:var(--lilac)}
+  .story h2 .it{color:var(--ink)}
+  .story .txt{max-width:560px; margin:34px auto 0; display:grid; gap:14px; color:var(--ink-2); font-size:16px}
+  .story .txt b{color:var(--ink)}
+  .story .sign{margin-top:26px; font-family:var(--serif); font-style:italic; font-size:26px; color:var(--ink)}
 
-  /* ---------- menu ---------- */
-  .menu{background:var(--ink); color:var(--paper); border-radius:36px 36px 0 0}
-  .menu .eyebrow{color:rgba(242,238,231,.6)}
-  .menu h2 .it{color:var(--pink)}
-  .menu .lede{color:rgba(242,238,231,.7)}
-  .tabs{display:flex; gap:8px; margin:32px 0 8px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+  /* banda ondulada */
+  .band{background:var(--teal); color:var(--paper); position:relative; margin:40px 0; overflow-x:clip}
+  .band.last::after{display:none}
+  .band::before, .band::after{content:""; position:absolute; left:0; right:0; height:46px; background:var(--teal);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V22C240 -4 480 -4 720 18s480 30 720 0v28z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V22C240 -4 480 -4 720 18s480 30 720 0v28z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+  .band::before{top:-45px}
+  .band::after{bottom:-45px; transform:scaleY(-1)}
+  .band .bg-word{position:absolute; inset:0; overflow:hidden; pointer-events:none; opacity:.04; font-family:var(--disp); font-stretch:125%; font-weight:900; text-transform:uppercase; font-size:64px; line-height:1.05; word-spacing:10px; color:var(--paper)}
+
+  /* deck */
+  .deck-wrap{display:grid; gap:40px; padding:56px var(--pad) 64px; position:relative}
+  .deck-copy svg.ill{width:110px; height:auto; margin-bottom:22px}
+  .deck-copy .slide-t{min-height:112px; font-size:17px; line-height:1.5; max-width:34ch; transition:opacity .35s ease, transform .35s ease}
+  .deck-copy .slide-t.swap{opacity:0; transform:translateY(8px)}
+  .deck-copy .slide-t b{color:var(--pink); font-weight:600}
+  .deck-ctrl{display:flex; align-items:center; gap:12px; margin-top:20px}
+  .arrow{width:42px; height:42px; border-radius:50%; background:var(--pink); color:var(--ink); border:0; cursor:pointer; display:grid; place-items:center; font-size:16px}
+  .count{color:rgba(251,247,240,.6); margin-left:6px}
+  .deck{position:relative; height:min(118vw, 520px); max-width:420px; width:100%; justify-self:center; touch-action:pan-y}
+  .deck .drag-hint{position:absolute; top:-30px; right:0; color:rgba(251,247,240,.6)}
+  .card{position:absolute; inset:0 18px 0 0; border-radius:20px; overflow:hidden; background:#ccc; box-shadow:0 30px 60px -20px rgba(0,0,0,.55); border:6px solid #fff;
+    transition:transform .6s var(--ease), opacity .5s ease; cursor:grab; user-select:none; -webkit-user-select:none}
+  .card img{width:100%; height:100%; object-fit:cover; pointer-events:none}
+  .card.dragging{transition:none; cursor:grabbing}
+
+  /* carta */
+  .carta-head{display:grid; gap:24px; margin-bottom:34px}
+  .carta-head h2 .it{font-size:.78em; display:block; margin:0 0 -.04em; color:var(--ink)}
+  .carta-head h2 .x{--fill:var(--yellow)}
+  .carta-head p{margin:0; border-left:2px solid var(--ink); padding-left:18px; max-width:42ch; color:var(--ink-2)}
+  .tabs{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin:0 calc(-1 * var(--pad)); padding:0 var(--pad) 4px}
   .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:none; border:1.5px solid rgba(242,238,231,.3); background:transparent; color:var(--paper); border-radius:999px; padding:10px 18px; font:600 14px var(--disp); cursor:pointer; transition:all .2s ease}
-  .tab[aria-selected="true"]{background:var(--paper); color:var(--ink); border-color:var(--paper)}
-  .panel{display:none}
-  .panel.on{display:block; animation:fadeUp .5s var(--ease)}
-  @keyframes fadeUp{from{opacity:0; transform:translateY(12px)}to{opacity:1; transform:none}}
-  .items{list-style:none; margin:0; padding:0}
-  .item{display:grid; grid-template-columns:1fr auto; gap:4px 16px; padding:20px 0; border-bottom:1px solid rgba(242,238,231,.14)}
-  .item h3{margin:0; font-size:20px; font-weight:700; letter-spacing:-.02em; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
-  .item .price{font-family:var(--serif); font-style:italic; font-size:24px; line-height:1; color:var(--pink); align-self:start}
-  .item p{margin:0; grid-column:1/-1; color:rgba(242,238,231,.62); font-size:15px; max-width:46ch}
-  .badge{font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; padding:4px 8px; border-radius:999px; background:var(--orange); color:#fff; font-weight:600}
-  .badge.pk{background:var(--pink); color:var(--ink)}
-  .menu-note{margin-top:22px; color:rgba(242,238,231,.5)}
+  .tab{flex:none; border:1.5px solid var(--ink); background:transparent; border-radius:999px; padding:10px 16px; cursor:pointer; font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:600}
+  .tab[aria-selected="true"]{background:var(--pink); border-color:var(--pink)}
+  .panel{display:none; margin-top:34px}
+  .panel.on{display:block; animation:fade .5s var(--ease)}
+  @keyframes fade{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+  .cat{display:flex; justify-content:space-between; align-items:flex-end; border-bottom:1px solid var(--line); padding-bottom:8px; margin:34px 0 18px}
+  .cat:first-child{margin-top:0}
+  .cat h3{margin:0; font-size:clamp(20px, 5vw, 28px); --c:var(--orange)}
+  .cat .n{color:var(--ink-2)}
+  .items{list-style:none; margin:0; padding:0; display:grid; gap:22px}
+  .item{display:grid; grid-template-columns:76px 1fr auto; gap:16px; align-items:start}
+  .thumb{width:76px; height:76px; border-radius:50%; overflow:hidden; background:var(--paper-2); box-shadow:0 8px 18px -8px rgba(0,0,0,.35)}
+  .thumb img{width:100%; height:100%; object-fit:cover}
+  .thumb.spin img{animation:spin 14s linear infinite}
+  .thumb.ph{background:repeating-linear-gradient(180deg, var(--c1) 0 25%, var(--c2) 25% 50%, var(--c3) 50% 75%, var(--c4) 75% 100%); box-shadow:inset 0 0 0 1.5px var(--ink), 0 8px 18px -8px rgba(0,0,0,.35)}
+  .item h4{margin:6px 0 4px; font-family:var(--disp); font-stretch:115%; font-weight:800; font-size:15.5px; text-transform:uppercase; letter-spacing:.01em; display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px}
+  .item p{margin:0; font-family:var(--serif); font-style:italic; font-size:16px; line-height:1.35; color:var(--ink-2)}
+  .tag{font-family:var(--mono); font-size:9px; letter-spacing:.12em; padding:3px 8px; border-radius:999px; background:var(--pink); font-weight:600; font-style:normal}
+  .tag.or{background:var(--orange); color:#fff}
+  .tag.gr{background:var(--green); color:#fff}
+  .price{font-family:var(--serif); font-size:22px; margin-top:4px; white-space:nowrap}
+  .item.np{grid-template-columns:1fr auto}
+  .note{margin-top:28px; color:var(--ink-2)}
+  .noite-h{display:flex; gap:10px; align-items:center; flex-wrap:wrap; background:var(--teal); color:var(--paper); border-radius:18px; padding:16px 18px; margin-bottom:26px}
+  .noite-h strong{font-family:var(--disp); font-stretch:125%; font-weight:850; text-transform:uppercase; font-size:18px}
 
-  /* ---------- capuorange ---------- */
-  .capu{background:var(--orange); color:#fff; overflow:hidden; display:grid; gap:36px}
-  .capu .eyebrow{color:rgba(255,255,255,.8)}
-  .capu .eyebrow::before{background:#fff}
-  .capu h2 .it{color:var(--ink)}
-  .capu .lede{color:rgba(255,255,255,.9)}
-  .glass-stage{display:grid; place-items:center; position:relative; padding:20px 0}
-  .glass{width:min(56vw, 230px); aspect-ratio:3/4.2; position:relative; border:4px solid rgba(255,255,255,.95); border-top:none; border-radius:0 0 34px 34px; overflow:hidden; background:rgba(255,255,255,.12)}
-  .glass .fill{position:absolute; left:0; right:0; bottom:0; transition:height 1.4s var(--ease)}
-  .glass .ice{position:absolute; width:34%; aspect-ratio:1; border-radius:10px; background:rgba(255,255,255,.55); border:2px solid rgba(255,255,255,.8); transition:transform 1.4s var(--ease), opacity .6s ease; opacity:0}
-  .f-oj{background:linear-gradient(#ffb03a, #ff9524); height:0; z-index:1}
-  .f-mix{background:linear-gradient(#f7a13a, #c96a2a); height:0; z-index:2; opacity:.9}
-  .f-esp{background:linear-gradient(#3b2416, #6b4026); height:0; z-index:3}
-  .glass.go .f-oj{height:58%}
-  .glass.go .f-mix{height:12%; bottom:58%; transition-delay:.9s}
-  .glass.go .f-esp{height:18%; bottom:70%; transition-delay:1.5s}
-  .glass.go .ice{opacity:1}
-  .ice.a{left:12%; top:30%; transform:rotate(14deg) translateY(-200%)}
-  .ice.b{right:10%; top:46%; transform:rotate(-10deg) translateY(-300%)}
-  .glass.go .ice.a{transform:rotate(14deg); transition-delay:.4s}
-  .glass.go .ice.b{transform:rotate(-10deg); transition-delay:.6s}
-  .straw{position:absolute; width:10px; height:62%; background:repeating-linear-gradient(#fff 0 12px, var(--ink) 12px 24px); border-radius:6px; left:58%; top:-8%; transform:rotate(9deg); transform-origin:bottom; z-index:5}
-  .legend{display:flex; justify-content:center; gap:18px; margin-top:22px}
-  .glass-stage{grid-template-columns:1fr}
-  .legend div{display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; opacity:0; transform:translateX(12px); transition:all .6s var(--ease)}
-  .legend i{width:14px; height:14px; border-radius:4px; border:1.5px solid #fff}
-  .glass-stage.go .legend div{opacity:1; transform:none}
-  .glass-stage.go .legend div:nth-child(1){transition-delay:1.7s}
-  .glass-stage.go .legend div:nth-child(2){transition-delay:1.9s}
-  .glass-stage.go .legend div:nth-child(3){transition-delay:2.1s}
-  .replay{margin-top:18px; border-color:#fff; color:#fff}
+  /* eventos full-bleed */
+  .ev{position:relative; color:#fff; padding:clamp(90px, 16vw, 170px) var(--pad); overflow:hidden; text-align:center}
+  .ev .bg{position:absolute; inset:0; background:url(assets/ig/sala-luz.jpg) center 35%/cover}
+  .ev .bg::after{content:""; position:absolute; inset:0; background:radial-gradient(120% 90% at 50% 50%, rgba(10,25,23,.55), rgba(10,25,23,.85))}
+  .ev > *:not(.bg){position:relative}
+  .ev h2{--c:#fff}
+  .ev h2 .x{--fill:#fff}
+  .ev p{max-width:46ch; margin:22px auto 28px; color:rgba(255,255,255,.88)}
+  .ev .eyebrow{color:rgba(255,255,255,.75)}
+  .poster{width:min(62vw, 250px); margin:40px auto 0; border-radius:14px; overflow:hidden; transform:rotate(-4deg); box-shadow:0 30px 60px -20px rgba(0,0,0,.7); border:5px solid #fff}
+  .poster-cap{margin-top:16px; color:rgba(255,255,255,.7)}
 
-  /* ---------- perks ---------- */
-  .perks{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:32px}
-  .perk{border-radius:22px; padding:20px 18px; min-height:150px; display:flex; flex-direction:column; justify-content:space-between; background:var(--paper-2)}
-  .perk:nth-child(1){background:var(--pink-2)}
-  .perk:nth-child(4){background:var(--sage); color:var(--paper)}
-  .perk:nth-child(5){background:var(--cream)}
-  .perk .ic{font-size:26px; line-height:1}
-  .perk h3{margin:14px 0 4px; font-size:18px; letter-spacing:-.02em; line-height:1.1}
-  .perk p{margin:0; font-size:13.5px; opacity:.75; line-height:1.35}
-  .perk.wide{grid-column:1/-1; min-height:auto; flex-direction:row; align-items:center; gap:16px; background:var(--ink); color:var(--paper)}
-  .perk.wide h3{margin:0}
+  /* instagram */
+  .ig-head{display:grid; gap:24px; align-items:end}
+  .ig-head h2{font-size:clamp(30px, 7.6vw, 74px); --c:var(--blue)}
+  .ig-head h2 .x{--fill:var(--blue)}
+  .ig-head p{margin:0 0 16px; color:var(--ink-2); max-width:38ch}
+  .ig-row{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(150px, 1fr); gap:12px; overflow-x:auto; margin:40px calc(-1 * var(--pad)) 0; padding:0 var(--pad) 8px; scroll-snap-type:x mandatory; scrollbar-width:none}
+  .ig-row::-webkit-scrollbar{display:none}
+  .ig-row a{scroll-snap-align:start; aspect-ratio:4/5; border-radius:16px; overflow:hidden; display:block; position:relative}
+  .ig-row img{width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease)}
+  .ig-row a:hover img{transform:scale(1.05)}
 
-  /* ---------- visit ---------- */
-  .visit{background:var(--paper-2); border-radius:36px; margin:0 10px 10px; display:grid; gap:28px}
-  .hours{list-style:none; margin:0; padding:0}
-  .hours li{display:flex; justify-content:space-between; padding:14px 0; border-top:1px solid var(--line); font-size:17px}
-  .hours li:last-child{border-bottom:1px solid var(--line)}
-  .hours li.today{font-weight:700}
-  .hours li.today span:first-child::after{content:" · hoje"; font-family:var(--serif); font-style:italic; font-weight:400; color:var(--orange)}
-  .addr{font-size:clamp(26px, 6.6vw, 40px); font-weight:700; letter-spacing:-.03em; line-height:1.02; margin:0 0 8px}
-  .map{
-    border-radius:24px; overflow:hidden; position:relative; aspect-ratio:16/11; background:
-      linear-gradient(90deg, transparent 47%, #fff 47% 53%, transparent 53%),
-      linear-gradient(0deg, transparent 30%, #fff 30% 34%, transparent 34%),
-      linear-gradient(115deg, transparent 62%, #fff 62% 65%, transparent 65%),
-      linear-gradient(20deg, transparent 72%, #fff 72% 74%, transparent 74%),
-      radial-gradient(circle at 18% 78%, #b9cfae 0 14%, transparent 14.5%),
-      radial-gradient(circle at 82% 18%, #b9cfae 0 10%, transparent 10.5%),
-      var(--concrete);
-    text-decoration:none; display:block;
-  }
-  .pin{position:absolute; left:50%; top:46%; transform:translate(-50%,-100%); display:grid; justify-items:center}
-  .pin .stack{display:grid; gap:3px; padding:10px; background:var(--ink); border-radius:14px}
-  .pin .stack i{display:block; width:34px; height:7px; border-radius:4px}
-  .pin .stack i:nth-child(1){background:var(--pink)}
-  .pin .stack i:nth-child(2){background:var(--orange)}
-  .pin .stack i:nth-child(3){background:var(--paper)}
-  .pin::after{content:""; width:14px; height:14px; background:var(--ink); transform:rotate(45deg); margin-top:-9px}
-  .map .lbl{position:absolute; font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2)}
-  .map .go{position:absolute; right:12px; bottom:12px}
-  .visit .ctas{display:grid; grid-template-columns:1fr 1fr; gap:10px}
-  .visit .ctas .pill{justify-content:center; padding:14px}
+  /* visitar */
+  .visit{padding:70px var(--pad) 80px; text-align:center}
+  .visit h2{--c:var(--pink)}
+  .visit h2 .it{color:var(--paper)}
+  .visit .eyebrow{color:rgba(251,247,240,.65)}
+  .vgrid{display:grid; gap:16px; margin-top:44px; text-align:left}
+  .map{position:relative; border-radius:22px; overflow:hidden; background:#23524e; aspect-ratio:4/3.4; display:block; text-decoration:none}
+  .map svg{width:100%; height:100%; display:block}
+  .addr-chip{position:absolute; left:14px; bottom:14px; right:14px; background:rgba(20,51,47,.92); border-radius:14px; padding:14px 16px}
+  .addr-chip strong{display:block; font-family:var(--disp); font-stretch:115%; font-weight:800; text-transform:uppercase; font-size:14px; line-height:1.25}
+  .addr-chip .ulink{display:inline-block; margin-top:8px; color:var(--pink)}
+  .info{border:1px solid rgba(251,247,240,.18); border-radius:22px; padding:24px; display:grid; gap:20px; background:rgba(0,0,0,.08)}
+  .info h4{margin:0 0 6px; color:rgba(251,247,240,.5); font-weight:400}
+  .info p{margin:0; font-size:15.5px; line-height:1.6}
+  .info a{text-decoration:none}
+  .info .today{color:var(--yellow)}
+  .socials{display:flex; gap:12px}
+  .socials a{width:42px; height:42px; border-radius:50%; border:1px solid rgba(251,247,240,.35); display:grid; place-items:center}
+  .order{display:flex; gap:10px; flex-wrap:wrap}
+  .order .pill.ghost{color:var(--paper)}
+  .avatar{width:170px; height:170px; border-radius:50%; background:#fff; display:grid; place-items:center; margin:70px auto 0; box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+  .avatar img{width:138px; height:auto}
+  .legal{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; border-top:1px solid rgba(251,247,240,.14); margin-top:56px; padding-top:18px; color:rgba(251,247,240,.55); text-align:left}
+  .legal a{color:rgba(251,247,240,.8)}
 
-  footer.site{padding:40px var(--pad) calc(40px + env(safe-area-inset-bottom)); display:grid; gap:20px}
-  .bigword{font-weight:800; letter-spacing:-.06em; line-height:.8; font-size:clamp(64px, 22vw, 240px); margin:0}
-  .bigword .it{color:var(--orange); letter-spacing:-.02em}
-  .foot-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:var(--ink-2)}
-  .credit{font-size:12.5px; color:var(--ink-2); border-top:1px solid var(--line); padding-top:18px}
-
-  /* sticky mobile action */
-  .dock{position:fixed; left:12px; right:12px; bottom:max(12px, env(safe-area-inset-bottom)); z-index:40; display:flex; gap:8px; justify-content:center;
-    transform:translateY(140%); transition:transform .45s var(--ease)}
-  .dock.show{transform:none}
-  .dock .pill{box-shadow:0 10px 30px rgba(0,0,0,.18); background:var(--ink); color:var(--paper); flex:1; justify-content:center; max-width:220px}
-  .dock .pill.orange{background:var(--orange); color:#fff}
-
+  /* desktop */
   @media (min-width: 900px){
-    .hero{grid-template-columns:1.2fr 1fr; grid-template-rows:1fr auto; align-items:center}
-    .hero .kicker{position:absolute; top:96px; left:var(--pad)}
-    .hero h1{grid-column:1}
-    .cake-wrap{grid-column:2; grid-row:1}
-    .hero-foot{grid-column:1/-1}
-    .story{grid-template-columns:1fr 1fr; align-items:start; gap:64px}
-    .story-photo{position:sticky; top:96px}
-    .capu{grid-template-columns:1fr 1fr; align-items:center}
-    .sticker{top:-130px}
-    .perks{grid-template-columns:repeat(3,1fr)}
-    .visit{grid-template-columns:1fr 1fr; margin:0 24px 24px}
-    .menu .wrap{max-width:820px}
-    .dock{display:none}
+    .hero-card{display:grid; grid-template-columns:1.05fr .95fr; align-items:stretch}
+    .hero-media{position:relative; inset:auto; order:2; margin:14px; border-radius:20px; overflow:hidden}
+    .hero-media::after{background:linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.2))}
+    .hero-txt{align-self:end; padding:140px 56px 56px}
+    .spinner{right:auto; top:auto; left:calc(52% - 60px); bottom:40px}
+    .vid-toggle{top:auto; bottom:34px; right:34px}
+    .deck-wrap{grid-template-columns:1fr 1fr; align-items:center; padding:80px var(--pad)}
+    .carta-head{grid-template-columns:1.2fr 1fr; align-items:end}
+    .items{grid-template-columns:1fr 1fr; column-gap:48px}
+    .ig-head{grid-template-columns:1.4fr 1fr}
+    .ig-row{grid-auto-columns:1fr; overflow:visible; margin:40px 0 0; padding:0}
+    .vgrid{grid-template-columns:1.5fr 1fr; max-width:1080px; margin-left:auto; margin-right:auto}
+    .ov-grid{grid-template-columns:repeat(4, 1fr)}
+    .menu-ov{grid-template-columns:1.3fr 1fr; align-content:center}
+    .ov-grid{grid-template-columns:1fr 1fr}
   }
-  @keyframes spin{to{transform:rotate(348deg)}}
   @media (prefers-reduced-motion: reduce){
     *, *::before, *::after{animation:none !important; transition:none !important}
-    .reveal{opacity:1; transform:none}
+    .reveal, .hero h1 > span{opacity:1 !important; transform:none !important}
   }
 </style>
 </head>
 <body>
 
-<header class="bar" id="bar">
-  <a class="logo" href="#top" aria-label="The Layers — início">
-    <img src="assets/logo-the-layers.png" alt="The Layers" width="1380" height="300" style="height:26px; width:auto">
-  </a>
-  <a class="pill" href="#visitar"><span class="open-dot" id="dot"></span><span id="openTxt">Aberto hoje</span></a>
-</header>
+<!-- navegação flutuante -->
+<div class="fnav">
+  <button class="brand" id="menuBtn" aria-expanded="false" aria-controls="menuOv" aria-label="Abrir menu">
+    <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+    <img src="assets/logo-the-layers.png" alt="The Layers" width="1380" height="300">
+  </button>
+  <a class="status mono" href="#visitar"><span class="dot" id="dot"></span><span id="statusTxt">Aberto hoje</span></a>
+</div>
 
-<main id="top">
+<div class="menu-ov" id="menuOv" aria-hidden="true">
+  <nav aria-label="Secções">
+    <a href="#historia"><small>01</small>História</a>
+    <a href="#carta"><small>02</small>Carta</a>
+    <a href="#eventos"><small>03</small>Eventos</a>
+    <a href="#instagram"><small>04</small>Instagram</a>
+    <a href="#visitar"><small>05</small>Visitar</a>
+  </nav>
+  <div class="ov-grid">
+    <div><h4 class="mono">Encontra-nos</h4><p>Av. António Augusto de Aguiar 23B<br>1050-012 Lisboa</p></div>
+    <div><h4 class="mono">Horário</h4><p>Seg–Dom · 9h–17h<br>Sex–Sáb · bar até às 22h</p></div>
+    <div><h4 class="mono">Telefone</h4><p><a href="tel:+351926115089">+351 926 115 089</a></p></div>
+    <div><h4 class="mono">Segue-nos</h4><p><a href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener">@thelayers.lisbon</a></p></div>
+    <div class="clock mono" id="clock">São --:-- em Lisboa</div>
+  </div>
+</div>
+
+<main>
   <!-- HERO -->
-  <section class="hero" aria-label="The Layers">
-    <div class="kicker mono"><span>Coffeehouse</span><span>·</span><span>São Sebastião, Lisboa</span><span>·</span><span>desde 2024</span></div>
-
-    <h1 class="logo-h1"><span class="row"><img src="assets/logo-the-layers.png" alt="The Layers" width="1380" height="300"></span></h1>
-
-    <div class="cake-wrap" aria-hidden="true">
-      <div class="cake">
-        <div class="layer l1"><span>topo</span><b>afeto</b></div>
-        <div class="layer l2"><span>creme</span><b>brunch</b></div>
-        <div class="layer l3"><span>recheio</span><b>bolos da casa</b></div>
-        <div class="layer l4"><span>massa</span><b>café de especialidade</b></div>
-        <div class="layer l5"><span>base</span><b>todos os dias</b></div>
-        <div class="plate"></div>
+  <section class="hero" id="top">
+    <div class="hero-card">
+      <div class="hero-media">
+        <video id="heroVid" src="assets/hero.mp4" poster="assets/hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Pratos e sala do The Layers"></video>
       </div>
-      <div class="sticker" id="sticker"><div><strong>pet</strong>friendly<br>& laptop<br>friendly</div></div>
-    </div>
+      <button class="vid-toggle" id="vidToggle" aria-label="Pausar vídeo">❚❚</button>
 
-    <div class="hero-foot">
-      <p>Café de especialidade, brunch e bolos feitos <em class="it">camada a camada</em> — sem dias de folga.</p>
-      <div class="ctas">
-        <a class="pill fill" href="#menu">Ver o menu</a>
-        <a class="pill" href="#visitar">Como chegar</a>
+      <div class="hero-txt">
+        <div class="chipline mono"><span class="dot on" id="dot2"></span><span id="statusTxt2">Todos os dias · 9h–17h</span></div>
+        <h1 class="d">
+          <span class="o">Café, brunch</span>
+          <span class="o">e bolos em camadas.</span>
+          <span class="x">Todos os dias.</span>
+        </h1>
+        <p class="lead">Uma coffeehouse em <b>São Sebastião</b> onde tudo se faz camada a camada: café de especialidade, brunch até ao fecho e, à sexta e ao sábado, <b>cocktails e vinho até às 22h</b>. Traz o portátil, traz o cão.</p>
+        <div class="ctas">
+          <a class="pill pink" href="#carta">Ver a carta <span class="ar">→</span></a>
+          <a class="ulink" href="#visitar">Como chegar</a>
+        </div>
       </div>
+
+      <a class="spinner" href="#historia" aria-label="Descer até à história">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+          <text font-family="JetBrains Mono, monospace" font-size="8.4" letter-spacing="2.6" fill="currentColor"><textPath href="#circ">CONTINUA · A DESCER · CAMADA A CAMADA ·</textPath></text>
+        </svg>
+        <span class="c" aria-hidden="true">↓</span>
+      </a>
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true">
+  <div class="strip" aria-hidden="true">
     <div class="track">
-      <span>Capuorange</span><span class="it serif">salted caramel latte</span><span>Basque cheesecake</span><span class="it serif">cinnamon bun</span><span>Salmon toast</span><span class="it serif">cold brew</span><span>Waffle cake</span><span class="it serif">V60</span>
-      <span>Capuorange</span><span class="it serif">salted caramel latte</span><span>Basque cheesecake</span><span class="it serif">cinnamon bun</span><span>Salmon toast</span><span class="it serif">cold brew</span><span>Waffle cake</span><span class="it serif">V60</span>
+      <span>Pet friendly <i style="background:var(--lilac)"></i></span><span>Laptop friendly <i style="background:var(--yellow)"></i></span><span>Opções vegan <i style="background:var(--red)"></i></span><span>Esplanada <i style="background:var(--pink)"></i></span><span>Café de especialidade <i style="background:var(--green)"></i></span><span>Bar à sexta e ao sábado <i style="background:var(--blue)"></i></span>
+      <span>Pet friendly <i style="background:var(--lilac)"></i></span><span>Laptop friendly <i style="background:var(--yellow)"></i></span><span>Opções vegan <i style="background:var(--red)"></i></span><span>Esplanada <i style="background:var(--pink)"></i></span><span>Café de especialidade <i style="background:var(--green)"></i></span><span>Bar à sexta e ao sábado <i style="background:var(--blue)"></i></span>
     </div>
   </div>
 
-  <!-- STORY -->
-  <section class="story" id="historia">
-    <figure class="story-photo reveal" style="margin:0">
-      <img src="assets/sala.webp" alt="Interior do The Layers: balcão de azulejo branco, candeeiros pendentes, cafés de especialidade na prateleira e frigorífico creme" loading="lazy" width="800" height="1200">
-      <span class="tag mono">Av. António Augusto de Aguiar 23B</span>
-    </figure>
-
-    <div>
-      <div class="eyebrow mono reveal">A nossa história</div>
-      <h2 class="reveal">De Kyiv<br>a <span class="it">Lisboa.</span></h2>
-      <p class="lede reveal">O Eugene já tinha aberto vários cafés e bistrôs em Kyiv. Depois de adiar a mudança três vezes, trouxe a experiência para Lisboa — e abriu a coffeehouse que faltava ao bairro.</p>
-
-      <ol class="timeline reveal">
-        <li><span class="yr">2019</span><p><strong>Férias em Portugal.</strong> Primeira visita — e a ideia de ficar.</p></li>
-        <li><span class="yr">2023</span><p><strong>A mudança.</strong> Depois da pandemia e da guerra, chega a Lisboa em julho.</p></li>
-        <li><span class="yr">2024</span><p><strong>Abre o The Layers.</strong> Fevereiro, em São Sebastião. Café de especialidade, brunch, vinho e cocktails.</p></li>
-        <li><span class="yr">hoje</span><p><strong>Todos os dias.</strong> Sem folgas, com o menu completo a qualquer hora.</p></li>
-      </ol>
-
-      <blockquote class="reveal">
-        <p>“Cada projeto que inicio é como uma nova camada sobre as outras — que se complementam.”</p>
-        <footer class="mono">— Eugene Bilousov, fundador</footer>
-      </blockquote>
+  <!-- HISTÓRIA -->
+  <section class="s story center" id="historia">
+    <div class="eyebrow center mono reveal">A nossa história</div>
+    <h2 class="d reveal"><span class="o">Uma história</span><span class="it">em camadas</span></h2>
+    <div class="txt reveal">
+      <p>O The Layers nasceu da vontade do <b>Eugene</b>, que já tinha aberto vários cafés e bistrôs em Kyiv, de criar em Lisboa o sítio que faltava: aberto <b>todos os dias</b>, sem folgas, onde se bebe um bom café, se come qualquer coisa leve e, ao fim do dia, se prova um vinho.</p>
+      <p>Cada projeto é uma nova camada sobre as anteriores, e todas se complementam. A casa abriu em 2024, na Avenida António Augusto de Aguiar, e vai crescendo assim: um prato novo, um pop-up, uma noite de vinho.</p>
     </div>
+    <div class="sign reveal">“the world is a layer cake.”</div>
   </section>
 
-  <!-- MENU -->
-  <section class="menu" id="menu">
-    <div class="wrap">
-      <div class="eyebrow mono reveal">Menu</div>
-      <h2 class="reveal">Escolhe a tua <span class="it">camada.</span></h2>
-      <p class="lede reveal">Da bica ao brunch completo. Leite vegetal, descafeinado e cold brew sempre disponíveis.</p>
-
-      <div class="tabs" role="tablist" aria-label="Categorias do menu">
-        <button class="tab" role="tab" aria-selected="true" aria-controls="p-cafe" id="t-cafe">Café</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="p-brunch" id="t-brunch">Brunch</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="p-doces" id="t-doces">Doces</button>
+  <!-- BANDA: o espaço (deck) -->
+  <div class="band" id="espaco">
+    <div class="bg-word" aria-hidden="true">layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers</div>
+    <div class="deck-wrap">
+      <div class="deck-copy">
+        <svg class="ill" viewBox="0 0 120 100" fill="none" stroke="#fbf7f0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 46 L70 26 L106 44 L50 66 Z"/>
+          <path d="M14 46 V80 L50 98 V66"/><path d="M50 98 L106 76 V44"/>
+          <path d="M14 57 L50 76 L106 55" stroke="#eca6c6"/><path d="M14 68 L50 87 L106 66" stroke="#f0cf4f"/>
+          <circle cx="66" cy="40" r="5" stroke="#f2703f"/><path d="M66 35 c2 -6 -3 -9 0 -14" stroke="#a3171c"/>
+          <path d="M86 18 c-4 -5 4 -8 0 -14 M95 20 c-4 -5 4 -8 0 -14" opacity=".6"/>
+        </svg>
+        <div class="eyebrow mono" style="color:rgba(251,247,240,.6)">O espaço</div>
+        <p class="slide-t" id="slideT"></p>
+        <div class="deck-ctrl">
+          <button class="arrow" id="prev" aria-label="Foto anterior">←</button>
+          <button class="arrow" id="next" aria-label="Foto seguinte">→</button>
+          <span class="count mono" id="count">01 / 04</span>
+        </div>
       </div>
-
-      <div class="panel on" id="p-cafe" role="tabpanel" aria-labelledby="t-cafe">
-        <ul class="items">
-          <li class="item"><h3>Capuorange <span class="badge">assinatura</span></h3><span class="price">5€</span><p>Espresso sobre sumo de laranja com gelo. Um clássico ucraniano, em camadas.</p></li>
-          <li class="item"><h3>Latte salted caramel <span class="badge pk">favorito</span></h3><span class="price">5€</span><p>Espresso, leite cremoso e caramelo salgado da casa.</p></li>
-          <li class="item"><h3>Latte</h3><span class="price">4,50€</span><p>Com leite de vaca ou vegetal.</p></li>
-          <li class="item"><h3>Cappuccino</h3><span class="price">3,50€</span><p>Dose dupla, espuma fina.</p></li>
-          <li class="item"><h3>Espresso</h3><span class="price">1,50€</span><p>Grão de especialidade. Também em V60, cold brew e descafeinado.</p></li>
-          <li class="item"><h3>Matcha latte</h3><span class="price">—</span><p>Para quem prefere a camada verde.</p></li>
-        </ul>
-      </div>
-
-      <div class="panel" id="p-brunch" role="tabpanel" aria-labelledby="t-brunch">
-        <ul class="items">
-          <li class="item"><h3>Salmon toast</h3><span class="price">14€</span><p>Ricotta, salmão curado, endro, tomate e sésamo tostado.</p></li>
-          <li class="item"><h3>Scrambled egg toast <span class="badge pk">trufa</span></h3><span class="price">11€</span><p>Ovos mexidos com salada, parmesão e trufa.</p></li>
-          <li class="item"><h3>Continental breakfast</h3><span class="price">11€</span><p>Tosta com ovo cozido, abacate, fiambre, gouda e tomate.</p></li>
-          <li class="item"><h3>Papas de aveia e coco <span class="badge">vegan</span></h3><span class="price">10€</span><p>Com pistácio e frutos vermelhos.</p></li>
-          <li class="item"><h3>Shakshuka</h3><span class="price">—</span><p>Ovos escalfados em molho de tomate especiado, pão para molhar.</p></li>
-          <li class="item"><h3>Tosta de queijo e kimchi</h3><span class="price">—</span><p>Crocante por fora, picante por dentro.</p></li>
-        </ul>
-      </div>
-
-      <div class="panel" id="p-doces" role="tabpanel" aria-labelledby="t-doces">
-        <ul class="items">
-          <li class="item"><h3>Basque cheesecake</h3><span class="price">5€</span><p>Queimado por fora, cremoso por dentro.</p></li>
-          <li class="item"><h3>Waffle cake <span class="badge">camadas</span></h3><span class="price">5€</span><p>Waffles empilhados com creme — o bolo que dá nome à casa.</p></li>
-          <li class="item"><h3>Carrot cake</h3><span class="price">5€</span><p>Especiado, com cobertura de queijo-creme.</p></li>
-          <li class="item"><h3>Cinnamon bun</h3><span class="price">3,50€</span><p>Saído do forno pela manhã.</p></li>
-          <li class="item"><h3>Cookies da casa</h3><span class="price">1,80–2,50€</span><p>Limão · Nutella · chocolate branco.</p></li>
-        </ul>
-      </div>
-
-      <p class="menu-note mono">Preços indicativos · o menu pode variar</p>
-    </div>
-  </section>
-
-  <!-- CAPUORANGE -->
-  <section class="capu" id="capuorange">
-    <div>
-      <div class="eyebrow mono reveal">A bebida da casa</div>
-      <h2 class="reveal">Capu<span class="it">orange.</span></h2>
-      <p class="lede reveal">Laranja, gelo e um espresso por cima. Três camadas que não se misturam até ao primeiro gole — a bebida mais pedida da casa, trazida de Kyiv.</p>
-      <button class="pill replay" id="replay" type="button">↻ Servir outra vez</button>
-    </div>
-    <div class="glass-stage" id="stage">
-      <div class="glass" id="glass" aria-label="Ilustração de um copo de Capuorange com três camadas">
-        <div class="straw"></div>
-        <div class="fill f-oj"></div>
-        <div class="fill f-mix"></div>
-        <div class="fill f-esp"></div>
-        <div class="ice a"></div>
-        <div class="ice b"></div>
-      </div>
-      <div class="legend" aria-hidden="true">
-        <div><i style="background:#4a2c1b"></i>espresso</div>
-        <div><i style="background:#e5883a"></i>crema</div>
-        <div><i style="background:#ffa52f"></i>laranja</div>
+      <div class="deck" id="deck" aria-roledescription="carrossel">
+        <span class="drag-hint mono">Arrasta-me →</span>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- PERKS -->
-  <section id="vibe">
-    <div class="eyebrow mono reveal">O espaço</div>
-    <h2 class="reveal">Fica o tempo <span class="it">que quiseres.</span></h2>
-    <p class="lede reveal">Pequeno, acolhedor e cheio de gente boa. Traz o portátil, traz o cão.</p>
-    <div class="perks">
-      <div class="perk reveal"><span class="ic">🐶</span><div><h3>Pet friendly</h3><p>Água fresca e festas garantidas.</p></div></div>
-      <div class="perk reveal"><span class="ic">💻</span><div><h3>Laptop friendly</h3><p>Wi‑Fi grátis e tomadas.</p></div></div>
-      <div class="perk reveal"><span class="ic">🌱</span><div><h3>Opções vegan</h3><p>E leite vegetal sem custo de drama.</p></div></div>
-      <div class="perk reveal"><span class="ic">☀️</span><div><h3>Esplanada</h3><p>Na avenida, ao sol da manhã.</p></div></div>
-      <div class="perk reveal"><span class="ic">🍷</span><div><h3>Vinho & cocktails</h3><p>Para a última camada do dia.</p></div></div>
-      <div class="perk reveal"><span class="ic">♿</span><div><h3>Acessível</h3><p>Entrada, mesas e WC.</p></div></div>
-      <div class="perk wide reveal"><span class="ic">🗣️</span><div><h3>Falamos português, English & українська</h3></div></div>
+  <!-- CARTA -->
+  <section class="s" id="carta">
+    <div class="carta-head">
+      <div>
+        <div class="eyebrow mono reveal">Carta</div>
+        <h2 class="d reveal"><span class="it">As nossas</span><span class="x">camadas</span></h2>
+      </div>
+      <p class="reveal">Brunch até ao fecho, café de especialidade e doces da casa. À sexta e ao sábado, a casa ganha mais uma camada: cocktails, petiscos e vinho a copo.</p>
     </div>
-  </section>
 
-  <!-- VISIT -->
-  <section class="visit" id="visitar">
-    <div>
-      <div class="eyebrow mono reveal">Visitar</div>
-      <p class="addr reveal">Av. António Augusto de Aguiar 23B</p>
-      <p class="mono reveal" style="color:var(--ink-2); margin:0 0 24px">1050-012 Lisboa · Metro Parque / São Sebastião</p>
-      <ul class="hours reveal" id="hours">
-        <li data-d="1"><span>Segunda</span><span>9h – 17h</span></li>
-        <li data-d="2"><span>Terça</span><span>9h – 17h</span></li>
-        <li data-d="3"><span>Quarta</span><span>9h – 17h</span></li>
-        <li data-d="4"><span>Quinta</span><span>9h – 17h</span></li>
-        <li data-d="5"><span>Sexta</span><span>9h – 17h</span></li>
-        <li data-d="6"><span>Sábado</span><span>9h – 17h</span></li>
-        <li data-d="0"><span>Domingo</span><span>9h – 17h</span></li>
+    <div class="tabs" role="tablist" aria-label="Carta">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p-brunch" id="t-brunch">Brunch</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-bebidas" id="t-bebidas">Café & bebidas</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-doces" id="t-doces">Doces</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-noite" id="t-noite">☾ Noite</button>
+    </div>
+
+    <!-- brunch -->
+    <div class="panel on" id="p-brunch" role="tabpanel" aria-labelledby="t-brunch">
+      <div class="cat"><h3 class="d o">Pratos</h3><span class="n mono">06</span></div>
+      <ul class="items">
+        <li class="item"><div class="thumb"><img src="assets/menu/twist.jpg" alt="" loading="lazy"></div><div><h4>The Twist <span class="tag or">Novo</span></h4><p>Omelete enrolada, brioche de leite tostado, verdes e pickles da casa.</p></div></li>
+        <li class="item"><div class="thumb"><img src="assets/menu/salmao.jpg" alt="" loading="lazy"></div><div><h4>Salmon toast</h4><p>Salmão curado sobre ricotta, endro, alcaparras e sementes tostadas.</p></div></li>
+        <li class="item"><div class="thumb"><img src="assets/menu/ovos.jpg" alt="" loading="lazy"></div><div><h4>Ovos, abacate & pão</h4><p>Ovos cozidos, abacate, fruta, manteiga, dips e pão de fermentação lenta.</p></div></li>
+        <li class="item"><div class="thumb"><img src="assets/menu/salada.jpg" alt="" loading="lazy"></div><div><h4>Salada de feijão branco</h4><p>Molho verde de ervas, tomate e cebola roxa em pickle.</p></div></li>
+        <li class="item"><div class="thumb"><img src="assets/menu/granola.jpg" alt="" loading="lazy"></div><div><h4>Iogurte & granola</h4><p>Granola crocante, pêssego e maracujá.</p></div></li>
+        <li class="item"><div class="thumb ph" style="--c1:var(--paper);--c2:var(--pink);--c3:var(--paper);--c4:#e8d9bf"></div><div><h4>Papas de aveia e coco <span class="tag gr">Vegan</span></h4><p>Com pistácio e frutos vermelhos.</p></div></li>
       </ul>
     </div>
-    <div style="display:grid; gap:12px; align-content:start">
-      <a class="map reveal" href="https://www.google.com/maps/search/?api=1&query=The+Layers+Av.+Ant%C3%B3nio+Augusto+de+Aguiar+23B+Lisboa" target="_blank" rel="noopener" aria-label="Abrir no Google Maps">
-        <span class="lbl" style="left:6%; top:8%">Parque Eduardo VII</span>
-        <span class="lbl" style="left:58%; top:8%">El Corte Inglés</span>
-        <span class="lbl" style="left:8%; top:56%">Av. A. A. de Aguiar</span>
-        <div class="pin"><div class="stack"><i></i><i></i><i></i></div></div>
-        <span class="pill fill go">Abrir mapa ↗</span>
-      </a>
-      <div class="ctas reveal">
-        <a class="pill orange" href="tel:+351926115089">Ligar</a>
-        <a class="pill" href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener">Instagram</a>
+
+    <!-- bebidas -->
+    <div class="panel" id="p-bebidas" role="tabpanel" aria-labelledby="t-bebidas">
+      <div class="cat"><h3 class="d o">Quentes</h3><span class="n mono">05</span></div>
+      <ul class="items">
+        <li class="item"><div class="thumb ph" style="--c1:#3b2416;--c2:#ffa52f;--c3:#3b2416;--c4:#ffa52f"></div><div><h4>Capuorange <span class="tag or">Assinatura</span></h4><p>Espresso sobre sumo de laranja. Um clássico ucraniano, em camadas.</p></div></li>
+        <li class="item"><div class="thumb ph" style="--c1:#f6ead8;--c2:#c98a4b;--c3:#f6ead8;--c4:#8a5a33"></div><div><h4>Latte salted caramel <span class="tag">Favorito</span></h4><p>Espresso, leite cremoso e caramelo salgado.</p></div></li>
+        <li class="item"><div class="thumb ph" style="--c1:#f6ead8;--c2:#a8794d;--c3:#f6ead8;--c4:#a8794d"></div><div><h4>Cappuccino & latte</h4><p>Com leite de vaca ou vegetal. Também em descafeinado.</p></div></li>
+        <li class="item"><div class="thumb ph" style="--c1:#3b2416;--c2:#6b4026;--c3:#3b2416;--c4:#6b4026"></div><div><h4>Espresso</h4><p>Grão de especialidade, tirado ao balcão.</p></div></li>
+        <li class="item"><div class="thumb ph" style="--c1:#f3ede2;--c2:#7a4b2c;--c3:#f3ede2;--c4:#7a4b2c"></div><div><h4>Filtro V60</h4><p>Para quem gosta de café com tempo.</p></div></li>
+      </ul>
+      <div class="cat"><h3 class="d o">Frios</h3><span class="n mono">05</span></div>
+      <ul class="items">
+        <li class="item"><div class="thumb spin"><img src="assets/menu/d-matcha.jpg" alt="" loading="lazy"></div><div><h4>Iced matcha latte</h4><p>Matcha batido, leite e muito gelo.</p></div></li>
+        <li class="item"><div class="thumb spin"><img src="assets/menu/d-iced-latte.jpg" alt="" loading="lazy"></div><div><h4>Iced latte</h4><p>Espresso duplo sobre leite gelado.</p></div></li>
+        <li class="item"><div class="thumb spin"><img src="assets/menu/d-iced-tea.jpg" alt="" loading="lazy"></div><div><h4>Chá gelado de laranja</h4><p>Com rodela de laranja desidratada.</p></div></li>
+        <li class="item"><div class="thumb spin"><img src="assets/menu/d-cold-brew.jpg" alt="" loading="lazy"></div><div><h4>Cold brew</h4><p>Extração a frio, lenta e suave.</p></div></li>
+        <li class="item"><div class="thumb spin"><img src="assets/menu/d-picante.jpg" alt="" loading="lazy"></div><div><h4>Vermelho picante <span class="tag">Da estação</span></h4><p>A bebida da estação, com malagueta. Pergunta ao balcão.</p></div></li>
+      </ul>
+    </div>
+
+    <!-- doces -->
+    <div class="panel" id="p-doces" role="tabpanel" aria-labelledby="t-doces">
+      <div class="cat"><h3 class="d o">Da casa</h3><span class="n mono">05</span></div>
+      <ul class="items">
+        <li class="item"><div class="thumb ph" style="--c1:#f3d9a8;--c2:#f6ead8;--c3:#f3d9a8;--c4:#f6ead8"></div><div><h4>Waffle cake <span class="tag or">Em camadas</span></h4><p>Waffles empilhados com creme. O bolo mais “layers” da casa.</p></div></li>
+        <li class="item"><div class="thumb ph" style="--c1:#5b3a22;--c2:#f2e0b8;--c3:#f2e0b8;--c4:#e9c98a"></div><div><h4>Basque cheesecake</h4><p>Queimado por fora, cremoso por dentro.</p></div></li>
+        <li class="item"><div class="thumb ph" style="--c1:#f6ead8;--c2:#c8763a;--c3:#f6ead8;--c4:#c8763a"></div><div><h4>Carrot cake</h4><p>Especiado, com cobertura de queijo-creme.</p></div></li>
+        <li class="item"><div class="thumb ph" style="--c1:#e0b27a;--c2:#b97a3e;--c3:#e0b27a;--c4:#b97a3e"></div><div><h4>Cinnamon bun</h4><p>Saído do forno pela manhã.</p></div></li>
+        <li class="item"><div class="thumb ph" style="--c1:var(--yellow);--c2:#6b4026;--c3:#f6ead8;--c4:#6b4026"></div><div><h4>Cookies da casa</h4><p>Limão · Nutella · chocolate branco.</p></div></li>
+      </ul>
+    </div>
+
+    <!-- noite -->
+    <div class="panel" id="p-noite" role="tabpanel" aria-labelledby="t-noite">
+      <div class="noite-h"><strong>Cocktails · Bites · Wine</strong><span class="mono" style="color:var(--pink)">Sex–Sáb · 17h–22h</span></div>
+
+      <div class="cat"><h3 class="d o">Easy bites</h3><span class="n mono">06</span></div>
+      <ul class="items">
+        <li class="item"><div class="thumb"><img src="assets/menu/amendoa.jpg" alt="" loading="lazy"></div><div><h4>Amêndoa picante</h4><p>Tostada com chili.</p></div><span class="price">5€</span></li>
+        <li class="item np"><div><h4>Azeitonas verdes da Sicília</h4><p>Com raspa de laranja.</p></div><span class="price">4€</span></li>
+        <li class="item np"><div><h4>Sardinhas com pão</h4><p>Em conserva, com pão de fermentação lenta.</p></div><span class="price">8€</span></li>
+        <li class="item np"><div><h4>Pistácio wasabi</h4><p>Crocante e com um toque picante.</p></div><span class="price">5€</span></li>
+        <li class="item np"><div><h4>Tábua de queijos</h4><p>Seleção da casa.</p></div><span class="price">15€</span></li>
+        <li class="item np"><div><h4>Tâmara com chocolate</h4><p>Para fechar.</p></div><span class="price">3,5€</span></li>
+      </ul>
+
+      <div class="cat"><h3 class="d o">Dips & main</h3><span class="n mono">03</span></div>
+      <ul class="items">
+        <li class="item"><div class="thumb"><img src="assets/menu/tuna.jpg" alt="" loading="lazy"></div><div><h4>Tuna tataki</h4><p>Atum selado, fatiado fino, com legumes coloridos.</p></div><span class="price">16€</span></li>
+        <li class="item np"><div><h4>Patê de frango com pão</h4><p>Dip da casa.</p></div><span class="price">9€</span></li>
+        <li class="item np"><div><h4>Dip de gorgonzola com pão</h4><p>Cremoso e intenso.</p></div><span class="price">9€</span></li>
+      </ul>
+
+      <div class="cat"><h3 class="d o">Combos</h3><span class="n mono">03</span></div>
+      <ul class="items">
+        <li class="item np"><div><h4>Azeitonas + gorgonzola + tuna tataki</h4><p>Azeitonas da Sicília, dip de gorgonzola com pão e tuna tataki.</p></div><span class="price">25€</span></li>
+        <li class="item np"><div><h4>Sardinhas + pistácio + queijos</h4><p>Sardinhas com pão, pistácio wasabi e tábua de queijos.</p></div><span class="price">24€</span></li>
+        <li class="item np"><div><h4>Patê + queijos + tâmara</h4><p>Patê de frango com pão, tábua de queijos e tâmara com chocolate.</p></div><span class="price">23€</span></li>
+      </ul>
+
+      <div class="cat"><h3 class="d o">Para beber</h3><span class="n mono">03</span></div>
+      <ul class="items">
+        <li class="item"><div class="thumb"><img src="assets/menu/cocktail.jpg" alt="" loading="lazy"></div><div><h4>Cocktails</h4><p>Negroni, gin tónico, margarita, berry margarita, Dr. Pepper negroni, lychee gin tónico.</p></div><span class="price">desde 10€</span></li>
+        <li class="item"><div class="thumb"><img src="assets/menu/spritz.jpg" alt="" loading="lazy"></div><div><h4>Vinho a copo</h4><p>Branco, pét-nat, tinto e laranja. Leva a garrafa e poupa.</p></div><span class="price">desde 7,5€</span></li>
+        <li class="item np"><div><h4>Espirituosas & cerveja</h4><p>Vermute 7 · gin 8 · whiskey 8 · tequila 5 · mezcal 8 · Dois Corvos ou sidra Galipette 6</p></div><span class="price"></span></li>
+      </ul>
+    </div>
+
+    <p class="note mono">Menu sujeito a alterações · pergunta-nos pelas opções vegan e sem glúten</p>
+  </section>
+
+  <!-- EVENTOS -->
+  <section class="ev" id="eventos">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="eyebrow center mono reveal">Eventos & pop-ups</div>
+    <h2 class="d reveal"><span class="o">Manhãs de panquecas,</span><span class="x">noites de vinho.</span></h2>
+    <p class="reveal">Pop-ups com convidados, pequenos-almoços para conhecer gente nova e, à sexta e ao sábado, o bar aberto até às 22h. Tudo é anunciado primeiro aqui e no Instagram.</p>
+    <a class="pill pink reveal" href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener">Próximos eventos <span class="ar">→</span></a>
+    <div class="poster reveal"><img src="assets/ig/pancake-poster.jpg" alt="Cartaz do Pancake Brunch pop-up no The Layers" loading="lazy"></div>
+    <div class="poster-cap mono reveal">Último pop-up · Pancake Brunch × Sasha Podrasoff</div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="s" id="instagram">
+    <div class="ig-head">
+      <div>
+        <div class="eyebrow mono reveal"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>The Layers no Instagram</div>
+        <h2 class="d reveal"><span class="o">Vê o que está</span><span class="x">a sair do balcão</span><span class="o">antes de todos.</span></h2>
+      </div>
+      <div class="reveal">
+        <p>Pratos novos, a bebida da estação e os próximos pop-ups aparecem primeiro em <b>@thelayers.lisbon</b>.</p>
+        <a class="pill pink" href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener">@thelayers.lisbon <span class="ar">→</span></a>
       </div>
     </div>
+    <div class="ig-row">
+      <a href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener" aria-label="Instagram: The Twist"><img src="assets/ig/twist-corte.jpg" alt="" loading="lazy"></a>
+      <a href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener" aria-label="Instagram: matcha mango"><img src="assets/ig/matcha-mango.jpg" alt="" loading="lazy"></a>
+      <a href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener" aria-label="Instagram: cão de camisola na esplanada"><img src="assets/ig/cao-camisola.jpg" alt="" loading="lazy"></a>
+      <a href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener" aria-label="Instagram: novidade na esplanada"><img src="assets/ig/novidade.jpg" alt="" loading="lazy"></a>
+      <a href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener" aria-label="Instagram: café na sala"><img src="assets/ig/cliente-cafe.jpg" alt="" loading="lazy"></a>
+      <a href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener" aria-label="Instagram: salmon toast"><img src="assets/ig/salmao.jpg" alt="" loading="lazy"></a>
+    </div>
   </section>
+
+  <!-- VISITAR -->
+  <div class="band last" id="visitar" style="margin-bottom:0">
+    <div class="visit">
+      <div class="eyebrow center mono reveal">Passa por cá</div>
+      <h2 class="d reveal"><span class="o">Encontra-nos em</span><span class="it">São Sebastião.</span></h2>
+
+      <div class="vgrid">
+        <a class="map reveal" href="https://www.google.com/maps/search/?api=1&query=The+Layers+Av.+Ant%C3%B3nio+Augusto+de+Aguiar+23B+Lisboa" target="_blank" rel="noopener" aria-label="Abrir a localização no Google Maps">
+          <svg viewBox="0 0 400 340" aria-hidden="true">
+            <rect width="400" height="340" fill="#23524e"/>
+            <g stroke="#2f6661" stroke-width="10" fill="none">
+              <path d="M-10 60 H420"/><path d="M-10 150 H420"/><path d="M-10 250 H420"/>
+              <path d="M70 -10 V350"/><path d="M300 -10 V350"/><path d="M360 -10 V350"/>
+            </g>
+            <path d="M0 210 C60 200 120 230 150 340 H0Z" fill="#2e6b4f"/>
+            <rect x="12" y="18" width="80" height="34" rx="4" fill="#2c5d59"/>
+            <g stroke="#eca6c6" stroke-width="14" fill="none" stroke-linecap="round" opacity=".85">
+              <path d="M190 -10 C200 90 215 190 238 350"/>
+            </g>
+            <g stroke="#f0cf4f" stroke-width="6" fill="none" opacity=".6"><path d="M-10 110 C120 100 260 120 410 96"/></g>
+            <text x="16" y="40" fill="#cfe1dd" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1">EL CORTE INGLÉS</text>
+            <text x="20" y="300" fill="#cfe1dd" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1">PARQUE EDUARDO VII</text>
+            <text x="255" y="90" fill="#cfe1dd" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1">AV. DE BERNA</text>
+            <text transform="translate(203 150) rotate(81)" fill="#1c1b19" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="1">AV. A. A. DE AGUIAR</text>
+            <g font-family="JetBrains Mono, monospace" font-size="8" fill="#fbf7f0"><circle cx="196" cy="58" r="8" fill="#a3171c"/><text x="193" y="61">M</text><text x="208" y="61" letter-spacing="1">S. SEBASTIÃO</text>
+            <circle cx="232" cy="300" r="8" fill="#a3171c"/><text x="229" y="303">M</text><text x="244" y="303" letter-spacing="1">PARQUE</text></g>
+            <g transform="translate(212 140)">
+              <circle r="22" fill="#fff" stroke="#1c1b19" stroke-width="2"/>
+              <image href="assets/logo-the-layers.png" x="-18" y="-4.5" width="36" height="8"/>
+              <path d="M-6 21 L0 31 L6 21Z" fill="#fff" stroke="#1c1b19" stroke-width="2" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <div class="addr-chip">
+            <strong>Av. António Augusto de Aguiar 23B<br>1050-012 Lisboa</strong>
+            <span class="ulink">Abrir no mapa →</span>
+          </div>
+        </a>
+
+        <div class="info reveal">
+          <div><h4 class="mono">Horário</h4><p id="hrs"><span data-k="day">Seg–Dom · 9h–17h</span><br><span data-k="bar">Sex–Sáb · bar 17h–22h</span></p></div>
+          <div><h4 class="mono">Telefone</h4><p><a href="tel:+351926115089">+351 926 115 089</a></p></div>
+          <div><h4 class="mono">Encomendar</h4>
+            <div class="order">
+              <a class="pill pink" href="tel:+351926115089">Ligar</a>
+              <a class="pill ghost" href="https://www.ubereats.com/pt/search?q=The%20Layers%20Lisboa" target="_blank" rel="noopener">Uber Eats</a>
+            </div>
+          </div>
+          <div><h4 class="mono">Segue-nos</h4>
+            <div class="socials">
+              <a href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+              <a href="https://www.google.com/maps/search/?api=1&query=The+Layers+Lisboa" target="_blank" rel="noopener" aria-label="Google Maps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="avatar reveal"><img src="assets/logo-the-layers.png" alt="The Layers" width="1380" height="300" loading="lazy"></div>
+
+      <div class="legal mono">
+        <span>© 2026 The Layers · Lisboa</span>
+        <span>Demo criada por <a href="https://developinginlisbon.com" target="_blank" rel="noopener">Developing in Lisbon</a> · não é o site oficial</span>
+      </div>
+    </div>
+  </div>
 </main>
-
-<footer class="site">
-  <p class="bigword"><img src="assets/logo-the-layers.png" alt="The Layers" width="1380" height="300" style="width:min(100%, 720px); height:auto" loading="lazy"></p>
-  <div class="foot-row mono"><span>Coffeehouse · Lisboa</span><span>+351 926 115 089</span><a href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener">@thelayers.lisbon</a></div>
-  <div class="credit">Demo criada pelo estúdio <a href="https://developinginlisbon.com" target="_blank" rel="noopener">Developing in Lisbon</a> · não é o site oficial do The Layers</div>
-</footer>
-
-<div class="dock" id="dock">
-  <a class="pill" href="#menu">Menu</a>
-  <a class="pill orange" href="https://www.google.com/maps/search/?api=1&query=The+Layers+Av.+Ant%C3%B3nio+Augusto+de+Aguiar+23B+Lisboa" target="_blank" rel="noopener">Como chegar</a>
-</div>
 
 <script>
 (function(){
-  // entrada da hero
-  requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add('ready'); }); });
-  var st = document.getElementById('sticker');
-  setTimeout(function(){ st.classList.add('spin'); st.style.transform='rotate(-12deg)'; }, 2100);
+  var root = document.documentElement, body = document.body;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ body.classList.add('ready'); }); });
 
-  // barra + dock
-  var bar = document.getElementById('bar'), dock = document.getElementById('dock');
-  function onScroll(){
-    var y = window.scrollY, h = window.innerHeight;
-    bar.classList.toggle('solid', y > 40);
-    var nearEnd = y + h > document.body.scrollHeight - 260;
-    dock.classList.toggle('show', y > h * .8 && !nearEnd);
+  /* menu */
+  var btn = document.getElementById('menuBtn'), ov = document.getElementById('menuOv');
+  function setMenu(open){
+    body.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open); ov.setAttribute('aria-hidden', !open);
+    btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    body.style.overflow = open ? 'hidden' : '';
   }
-  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  btn.addEventListener('click', function(){ setMenu(!body.classList.contains('menu-open')); });
+  ov.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
 
-  // aberto agora? (hora de Lisboa)
-  var parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon', hour:'numeric', hour12:false, weekday:'short'}).formatToParts(new Date());
-  var hr = +parts.find(function(p){return p.type==='hour'}).value;
-  var wd = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(parts.find(function(p){return p.type==='weekday'}).value);
-  var open = hr >= 9 && hr < 17;
-  document.getElementById('dot').classList.toggle('on', open);
-  document.getElementById('openTxt').textContent = open ? 'Aberto agora' : (hr < 9 ? 'Abre às 9h' : 'Abre amanhã 9h');
-  var today = document.querySelector('#hours li[data-d="'+wd+'"]'); if (today) today.classList.add('today');
+  /* hora de Lisboa e estado */
+  function lisbon(){
+    var p = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon', hour:'2-digit', minute:'2-digit', hour12:false, weekday:'short'}).formatToParts(new Date());
+    var g = function(t){ return p.find(function(x){return x.type===t}).value; };
+    return { h:+g('hour'), m:g('minute'), wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')) };
+  }
+  function update(){
+    var t = lisbon(), barDay = (t.wd === 5 || t.wd === 6);
+    var day = t.h >= 9 && t.h < 17, bar = barDay && t.h >= 17 && t.h < 22;
+    var txt = day ? 'Aberto · até às 17h' : bar ? 'Bar aberto · até às 22h' : (t.h < 9 ? 'Abre hoje às 9h' : 'Abre amanhã às 9h');
+    var open = day || bar;
+    ['dot','dot2'].forEach(function(id){ document.getElementById(id).classList.toggle('on', open); });
+    document.getElementById('statusTxt').textContent = txt;
+    document.getElementById('statusTxt2').textContent = open ? txt : 'Todos os dias · 9h–17h';
+    document.getElementById('clock').textContent = 'São ' + String(t.h).padStart(2,'0') + ':' + t.m + ' em Lisboa · ' + (open ? 'estamos abertos' : 'voltamos às 9h');
+    var hrs = document.getElementById('hrs');
+    hrs.querySelector('[data-k="day"]').classList.toggle('today', day);
+    hrs.querySelector('[data-k="bar"]').classList.toggle('today', bar || (barDay && !day));
+  }
+  update(); setInterval(update, 30000);
 
-  // reveals
+  /* vídeo */
+  var vid = document.getElementById('heroVid'), vt = document.getElementById('vidToggle');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){ vid.removeAttribute('autoplay'); vid.pause(); vt.textContent = '▶'; vt.setAttribute('aria-label','Reproduzir vídeo'); }
+  vt.addEventListener('click', function(){
+    if (vid.paused){ vid.play(); vt.textContent = '❚❚'; vt.setAttribute('aria-label','Pausar vídeo'); }
+    else { vid.pause(); vt.textContent = '▶'; vt.setAttribute('aria-label','Reproduzir vídeo'); }
+  });
+
+  /* reveals */
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.reveal').forEach(function(el, i){
-    el.style.transitionDelay = (el.classList.contains('perk') ? (i % 3) * 80 : 0) + 'ms';
-    io.observe(el);
-  });
+  }, {threshold:.12, rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 
-  // copo de capuorange
-  var glass = document.getElementById('glass'), stage = document.getElementById('stage');
-  var gio = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if (e.isIntersecting){ glass.classList.add('go'); stage.classList.add('go'); gio.disconnect(); } });
-  }, {threshold:.4});
-  gio.observe(stage);
-  document.getElementById('replay').addEventListener('click', function(){
-    glass.classList.remove('go'); stage.classList.remove('go');
-    void glass.offsetWidth;
-    setTimeout(function(){ glass.classList.add('go'); stage.classList.add('go'); }, 350);
-  });
-
-  // tabs
+  /* tabs */
   var tabs = document.querySelectorAll('.tab');
   tabs.forEach(function(t){
     t.addEventListener('click', function(){
-      tabs.forEach(function(o){ o.setAttribute('aria-selected', o === t); document.getElementById(o.getAttribute('aria-controls')).classList.toggle('on', o === t); });
+      tabs.forEach(function(o){
+        var on = o === t; o.setAttribute('aria-selected', on);
+        document.getElementById(o.getAttribute('aria-controls')).classList.toggle('on', on);
+      });
     });
   });
+
+  /* deck de fotos */
+  var slides = [
+    {img:'assets/ig/horario.jpg', alt:'Placa da porta: the LAYERS, the world is a layer cake', t:'Na porta está escrito <b>“the world is a layer cake”</b>. Cá dentro, levamos isso à letra.'},
+    {img:'assets/ig/sala-luz.jpg', alt:'Sala com candeeiros laranja e chão de azulejo', t:'Candeeiros laranja, azulejo branco e mesas grandes. Uma <b>sala de estar</b> no meio da avenida.'},
+    {img:'assets/ig/mural-portatil.jpg', alt:'Cliente ao portátil debaixo do mural ilustrado', t:'Traz o portátil: <b>Wi‑Fi grátis</b>, tomadas e café para a tarde toda, debaixo do nosso mural.'},
+    {img:'assets/ig/cao-camisola.jpg', alt:'Cão de camisola na esplanada', t:'Os patudos também são <b>clientes da casa</b>. Há água fresca e festas garantidas.'}
+  ];
+  var deck = document.getElementById('deck'), slideT = document.getElementById('slideT'), count = document.getElementById('count');
+  var cards = slides.map(function(s, i){
+    var c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = '<img src="'+s.img+'" alt="'+s.alt+'" loading="lazy" draggable="false">';
+    deck.appendChild(c); return c;
+  });
+  var idx = 0;
+  function layout(){
+    cards.forEach(function(c, i){
+      var pos = (i - idx + cards.length) % cards.length;
+      c.style.zIndex = cards.length - pos;
+      c.style.transform = 'translate(' + (pos*14) + 'px,' + (pos*-8) + 'px) rotate(' + (pos*3.5) + 'deg) scale(' + (1 - pos*.035) + ')';
+      c.style.opacity = pos > 3 ? 0 : 1;
+      c.setAttribute('aria-hidden', pos !== 0);
+    });
+    slideT.classList.add('swap');
+    setTimeout(function(){ slideT.innerHTML = slides[idx].t; slideT.classList.remove('swap'); }, 200);
+    count.textContent = String(idx+1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
+  }
+  function go(d){ idx = (idx + d + cards.length) % cards.length; layout(); }
+  document.getElementById('next').addEventListener('click', function(){ go(1); });
+  document.getElementById('prev').addEventListener('click', function(){ go(-1); });
+  var sx = 0, dx = 0, drag = null;
+  deck.addEventListener('pointerdown', function(e){
+    var top = cards[idx]; if (!top.contains(e.target)) return;
+    drag = top; sx = e.clientX; dx = 0; top.classList.add('dragging'); top.setPointerCapture(e.pointerId);
+  });
+  deck.addEventListener('pointermove', function(e){
+    if (!drag) return; dx = e.clientX - sx;
+    drag.style.transform = 'translate(' + dx + 'px,' + (Math.abs(dx)*-.05) + 'px) rotate(' + (dx*.05) + 'deg)';
+  });
+  function end(){
+    if (!drag) return; drag.classList.remove('dragging');
+    var d = dx; drag = null;
+    if (Math.abs(d) > 70) go(d < 0 ? 1 : -1); else layout();
+  }
+  deck.addEventListener('pointerup', end); deck.addEventListener('pointercancel', end);
+  layout();
 })();
 </script>
 </body>
