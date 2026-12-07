@@ -12,6 +12,7 @@
 <meta property="og:locale" content="pt_PT">
 <link rel="icon" href="assets/logo-the-layers.png">
 <style>
+  @font-face{font-family:"Layers Script"; src:url(assets/fonts/yellowtail.woff2) format("woff2"); font-weight:400; font-display:swap}
   @font-face{font-family:"Layers Grotesk"; src:url(assets/fonts/montserrat-800.woff2) format("woff2"); font-weight:700 900; font-display:swap}
   @font-face{font-family:"Layers Grotesk"; src:url(assets/fonts/montserrat-600.woff2) format("woff2"); font-weight:551 650; font-display:swap}
   @font-face{font-family:"Layers Grotesk"; src:url(assets/fonts/montserrat-500.woff2) format("woff2"); font-weight:300 550; font-display:swap}
@@ -527,6 +528,89 @@
   .x-btn{border-radius:8px; border-width:2px}
   .socials a{border-radius:8px; border-width:2px}
   .socials a:nth-child(1){transform:rotate(-4deg)} .socials a:nth-child(2){transform:rotate(3deg)}
+
+  /* ================= secções inspiradas em 24th Pizza / Sugarfire ================= */
+  .sc{font-family:"Layers Script", cursive; font-weight:400; text-transform:none; letter-spacing:0}
+  /* emblema octogonal */
+  .badge{display:inline-grid; place-items:center; text-align:center; width:74px; height:50px; background:var(--orange); color:#fff; clip-path:polygon(14% 0,86% 0,100% 22%,100% 78%,86% 100%,14% 100%,0 78%,0 22%); font:800 9.5px/1.1 var(--disp); text-transform:uppercase; letter-spacing:.04em; position:relative; flex:none}
+  .badge::before{content:""; position:absolute; inset:3px; clip-path:polygon(14% 0,86% 0,100% 22%,100% 78%,86% 100%,14% 100%,0 78%,0 22%); border:0; background:transparent; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9)}
+  .badge.pk{background:var(--pink); color:var(--ink)} .badge.pk::before{box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .badge.yl{background:var(--yellow); color:var(--ink)} .badge.yl::before{box-shadow:inset 0 0 0 1.5px var(--ink)}
+  /* temos… */
+  .gotit{display:grid; gap:40px; align-items:center; padding-top:20px}
+  .gotit ul{list-style:none; margin:0; padding:0; text-align:center}
+  .gotit li{margin:0 0 6px}
+  .gotit .sc{display:block; color:var(--orange); font-size:clamp(24px, 6vw, 34px); line-height:1; transform:rotate(-4deg)}
+  .gotit b{display:block; font:800 clamp(30px, 8.6vw, 60px)/1 var(--disp); text-transform:uppercase; letter-spacing:-.01em; color:var(--ink)}
+  .gotit li:nth-child(2) b{color:var(--orange)} .gotit li:nth-child(4) b{color:transparent; -webkit-text-stroke:1.5px var(--ink)}
+  .gotit .ph{position:relative; border:2px solid var(--ink); border-radius:6px; overflow:visible; box-shadow:8px 8px 0 var(--pink); aspect-ratio:4/3.2}
+  .gotit .ph img{width:100%; height:100%; object-fit:cover; display:block}
+  .gotit .ph .burst{position:absolute; left:-18px; bottom:-30px; width:120px; height:120px; font-size:24px}
+  .gotit .ph .badge{position:absolute; right:-12px; top:-18px; transform:rotate(8deg)}
+  /* letra capitular */
+  .story .txt p:first-child{text-align:left}
+  .story .txt p:first-child::first-letter{float:left; font:800 4.6em/.8 var(--disp); margin:.06em .12em 0 0; color:var(--yellow); -webkit-text-stroke:.035em var(--ink); paint-order:stroke fill; text-shadow:-.05em .05em 0 var(--orange), -.09em .09em 0 var(--ink)}
+  /* carta em moldura de menu impresso */
+  .menu-frame{position:relative; border:3px solid var(--orange); border-radius:3px; padding:58px clamp(16px, 4vw, 44px) 34px; margin-top:64px; background:rgba(255,255,255,.35)}
+  .menu-frame::after{content:""; position:absolute; inset:7px; border:1px solid var(--orange); pointer-events:none; opacity:.6}
+  .mf-head{position:absolute; top:0; left:50%; transform:translate(-50%,-50%); background:var(--paper); padding:0 12px; display:flex; align-items:center; gap:10px; z-index:2; white-space:nowrap}
+  .mf-head img{height:clamp(22px, 6vw, 40px); width:auto}
+  .mf-quote{margin:40px 0 0; text-align:center; font:800 clamp(18px, 4.4vw, 34px)/1.15 var(--disp); text-transform:uppercase; color:var(--orange); letter-spacing:.01em}
+  .mf-quote .sc{font-size:1.2em; color:var(--ink)}
+  .menu-frame .tabs{justify-content:safe center; margin:0 0 6px; padding:6px 2px 8px; position:relative; z-index:1}
+  .menu-frame .note{text-align:center}
+  /* monta o teu */
+  .byo{display:grid; margin-top:56px; border:3px solid var(--orange); border-radius:3px; background:#fff; overflow:hidden}
+  .byo-side{background:var(--orange); color:#fff; display:flex; align-items:center; justify-content:center; gap:12px; padding:14px; font:800 20px/1 var(--disp); text-transform:uppercase; letter-spacing:.04em}
+  .byo-side svg{width:34px; height:auto}
+  .byo-body{padding:22px clamp(16px, 4vw, 34px) 26px; display:grid; gap:20px}
+  .byo-step{display:grid; gap:10px}
+  .byo-step h4{margin:0; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+  .byo-step h4 .n{width:24px; height:24px; border-radius:50%; background:var(--orange); color:#fff; display:inline-grid; place-items:center; font:700 11px var(--mono); flex:none; transform:translateY(-4px)}
+  .byo-step h4 .sc{font-size:clamp(28px, 7vw, 38px); color:var(--orange); line-height:1}
+  .byo-step h4 .what{font:800 13px var(--disp); text-transform:uppercase; letter-spacing:.06em; border-bottom:2px solid var(--ink); padding-bottom:2px}
+  .opts{display:flex; flex-wrap:wrap; gap:8px}
+  .opt{border:2px solid var(--ink); background:transparent; border-radius:4px; padding:8px 11px; cursor:pointer; font:600 10.5px var(--mono); letter-spacing:.1em; text-transform:uppercase; transition:transform .15s, background .2s}
+  .opt small{opacity:.7; margin-left:4px}
+  .opt:hover{transform:translateY(-2px)}
+  .opt[aria-pressed="true"]{background:var(--ink); color:var(--paper); box-shadow:3px 3px 0 var(--orange)}
+  .byo-out{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; border-top:2px dashed var(--line); padding-top:18px}
+  .byo-out p{margin:0; font:800 15px/1.3 var(--disp); text-transform:uppercase}
+  .byo-out p span{display:block; font:500 13px var(--sans); text-transform:none; color:var(--ink-2)}
+  /* na parede (quadros pendurados) */
+  .wall{background:var(--pink); padding:clamp(80px, 12vw, 130px) var(--pad); text-align:center}
+  .wall h2{margin:0 0 6px} .wall .sub{color:var(--ink-2); margin:0 auto 50px; max-width:40ch}
+  .frames{display:grid; grid-template-columns:1fr 1fr; gap:46px 22px; max-width:1100px; margin:0 auto}
+  .fr{position:relative; padding:26px 16px; min-height:170px; display:grid; place-items:center; align-content:center; gap:10px; background:var(--paper); transform:rotate(var(--r, -2deg)); transform-origin:50% -30px; transition:transform .6s var(--ease)}
+  .fr:hover{transform:rotate(calc(var(--r, -2deg) * -1.5))}
+  .fr::before{content:""; position:absolute; left:50%; top:-34px; width:70px; height:34px; transform:translateX(-50%); background:linear-gradient(to top right, transparent calc(50% - 1px), var(--ink) 50%, transparent calc(50% + 1px)) left/50% 100% no-repeat, linear-gradient(to top left, transparent calc(50% - 1px), var(--ink) 50%, transparent calc(50% + 1px)) right/50% 100% no-repeat}
+  .fr::after{content:""; position:absolute; left:50%; top:-40px; width:10px; height:10px; margin-left:-5px; border-radius:50%; background:var(--ink)}
+  .fr q{quotes:none; font:800 clamp(15px, 3.6vw, 20px)/1.15 var(--disp); text-transform:uppercase}
+  .fr .sc{font-size:clamp(22px, 5vw, 30px); color:var(--orange); line-height:1}
+  .fr small{font:600 9px var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--ink-2)}
+  .fr.f1{border:12px solid transparent; border-image:repeating-linear-gradient(45deg, var(--ink) 0 2px, var(--paper) 2px 6px) 12; outline:2px solid var(--ink); outline-offset:-2px}
+  .fr.f2{border:7px dotted var(--ink); border-radius:16px; --r:2deg}
+  .fr.f3{background:var(--ink); color:var(--paper); clip-path:polygon(10% 0,90% 0,100% 50%,90% 100%,10% 100%,0 50%); --r:-1deg; padding:30px 40px}
+  .fr.f3 small{color:rgba(250,232,209,.7)} .fr.f3 .sc{color:var(--yellow)}
+  .fr.f3::before, .fr.f3::after{display:none}
+  .fr.f4{border:9px double var(--ink); --r:3deg}
+  /* riscas do rodapé */
+  .stripes{overflow:hidden; border-top:3px solid var(--orange); margin:0 calc(-1 * var(--pad))}
+  .srow{overflow:hidden; padding:10px 0}
+  .srow .trk{display:inline-flex; white-space:nowrap; animation:scroll 40s linear infinite}
+  .srow.rev .trk{animation-direction:reverse}
+  .srow .trk > span{flex:none; display:inline-flex; align-items:center; gap:28px; padding-right:28px; font:800 clamp(22px, 4vw, 40px)/1 var(--disp); text-transform:uppercase; color:var(--orange); letter-spacing:.02em}
+  .srow.band2{background:var(--orange)}
+  .srow.band2 .trk > span{color:var(--paper)}
+  .srow img{height:clamp(20px, 3.4vw, 30px); width:auto; background:var(--paper); padding:4px 8px; border-radius:3px}
+  .srow .badge{transform:scale(.85)}
+  @media (min-width:900px){
+    .gotit{grid-template-columns:1fr 1.1fr; gap:70px}
+    .byo{grid-template-columns:110px 1fr}
+    .byo-side{writing-mode:vertical-rl; transform:rotate(180deg); font-size:30px; padding:24px 14px}
+    .byo-side svg{transform:rotate(90deg)}
+    .frames{grid-template-columns:repeat(4,1fr)}
+  }
 </style>
 </head>
 <body>
@@ -608,6 +692,21 @@
       <p>Cada projeto é uma nova camada sobre as anteriores, e todas se complementam. A casa abriu em 2024, na Avenida António Augusto de Aguiar, e vai crescendo assim: um prato novo, um pop-up, uma noite de vinho.</p>
     </div>
     <div class="sign reveal">“the world is a layer cake.”</div>
+  </section>
+
+  <!-- TEMOS… (24th) -->
+  <section class="s gotit" id="temos">
+    <ul class="reveal">
+      <li><span class="sc">Temos…</span><b>Café de especialidade</b></li>
+      <li><span class="sc">Temos…</span><b>Brunch até ao fecho</b></li>
+      <li><span class="sc">Temos…</span><b>Bolos em camadas</b></li>
+      <li><span class="sc">e à sexta…</span><b>Vinho até às 22h</b></li>
+    </ul>
+    <div class="ph reveal">
+      <img src="assets/ig/twist-corte.jpg" alt="The Twist a ser cortado: omelete enrolada, brioche e pickles" loading="lazy" style="object-position:50% 58%">
+      <span class="burst pink live" aria-hidden="true">Uau!</span>
+      <span class="badge yl">Desde<br>2024</span>
+    </div>
   </section>
 
   <div class="drink" style="--top:var(--paper); --bot:#fccdcc" aria-hidden="true"><span class="name">Galão · em camadas</span><div class="lq t-foam" style="--t:11s"><span>Espuma</span></div><div class="lq t-milk" style="--t:15s"><span>Leite</span></div><div class="lq t-galao" style="--t:19s"><span>Galão</span></div><div class="lq t-espresso" style="--t:23s"><span>Espresso</span></div><div class="lq end" style="--t:27s"></div></div>
@@ -708,98 +807,113 @@
       <p class="reveal">Brunch até ao fecho, café de especialidade e doces da casa. À sexta e ao sábado, a casa ganha mais uma camada: cocktails, petiscos e vinho a copo.</p>
     </div>
 
-    <div class="tabs" role="tablist" aria-label="Carta">
-      <button class="tab" role="tab" aria-selected="true" aria-controls="p-brunch" id="t-brunch">Brunch</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-bebidas" id="t-bebidas">Café & bebidas</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-doces" id="t-doces">Doces</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-noite" id="t-noite">☾ Noite</button>
+    <div class="menu-frame">
+      <div class="mf-head"><span class="badge">Av. A. A.<br>Aguiar</span><img src="assets/logo-the-layers.png" alt="" width="1570" height="342"><span class="badge pk">Desde<br>2024</span></div>
+      <div class="tabs" role="tablist" aria-label="Carta">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p-brunch" id="t-brunch">Brunch</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-bebidas" id="t-bebidas">Café & bebidas</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-doces" id="t-doces">Doces</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-noite" id="t-noite">☾ Noite</button>
+      </div>
+
+      <!-- brunch -->
+      <div class="panel on" id="p-brunch" role="tabpanel" aria-labelledby="t-brunch">
+        <div class="cat"><h3 class="d o">Pratos</h3><span class="n mono">06</span></div>
+        <ul class="items">
+          <li class="item" data-add="twist"><div class="thumb"><img src="assets/menu/twist.jpg" alt="" loading="lazy"></div><div><h4>The Twist <span class="tag or">Novo</span></h4><p>Omelete enrolada, brioche de leite tostado, verdes e pickles da casa.</p></div></li>
+          <li class="item" data-add="salmon"><div class="thumb"><img src="assets/menu/salmao.jpg" alt="" loading="lazy"></div><div><h4>Salmon toast</h4><p>Salmão curado sobre ricotta, endro, alcaparras e sementes tostadas.</p></div></li>
+          <li class="item" data-add="ovos"><div class="thumb"><img src="assets/menu/ovos.jpg" alt="" loading="lazy"></div><div><h4>Ovos, abacate & pão</h4><p>Ovos cozidos, abacate, fruta, manteiga, dips e pão de fermentação lenta.</p></div></li>
+          <li class="item" data-add="salada"><div class="thumb"><img src="assets/menu/salada.jpg" alt="" loading="lazy"></div><div><h4>Salada de feijão branco</h4><p>Molho verde de ervas, tomate e cebola roxa em pickle.</p></div></li>
+          <li class="item" data-add="granola"><div class="thumb"><img src="assets/menu/granola.jpg" alt="" loading="lazy"></div><div><h4>Iogurte & granola</h4><p>Granola crocante, pêssego e maracujá.</p></div></li>
+          <li class="item" data-add="papas"><div class="thumb ph" style="--c1:var(--paper);--c2:var(--pink);--c3:var(--paper);--c4:#e8d9bf"></div><div><h4>Papas de aveia e coco <span class="tag gr">Vegan</span></h4><p>Com pistácio e frutos vermelhos.</p></div></li>
+        </ul>
+      </div>
+
+      <!-- bebidas -->
+      <div class="panel" id="p-bebidas" role="tabpanel" aria-labelledby="t-bebidas">
+        <div class="cat"><h3 class="d o">Quentes</h3><span class="n mono">06</span></div>
+        <ul class="items">
+          <li class="item" data-add="capuorange"><div class="thumb ph" style="--c1:#3b2416;--c2:#ffa52f;--c3:#3b2416;--c4:#ffa52f"></div><div><h4>Capuorange <span class="tag or">Assinatura</span></h4><p>Espresso sobre sumo de laranja. Um clássico ucraniano, em camadas.</p></div></li>
+          <li class="item" data-add="caramel"><div class="thumb ph" style="--c1:#f6ead8;--c2:#c98a4b;--c3:#f6ead8;--c4:#8a5a33"></div><div><h4>Latte salted caramel <span class="tag">Favorito</span></h4><p>Espresso, leite cremoso e caramelo salgado.</p></div></li>
+          <li class="item" data-add="cappuccino"><div class="thumb ph" style="--c1:#f6ead8;--c2:#a8794d;--c3:#f6ead8;--c4:#a8794d"></div><div><h4>Cappuccino</h4><p>Dose dupla e espuma fina. Leite de vaca ou vegetal.</p></div></li>
+          <li class="item" data-add="latte"><div class="thumb ph" style="--c1:#f6ead8;--c2:#c9a27a;--c3:#f6ead8;--c4:#c9a27a"></div><div><h4>Latte</h4><p>Suave e cremoso. Também em descafeinado.</p></div></li>
+          <li class="item" data-add="espresso"><div class="thumb ph" style="--c1:#3b2416;--c2:#6b4026;--c3:#3b2416;--c4:#6b4026"></div><div><h4>Espresso</h4><p>Grão de especialidade, tirado ao balcão.</p></div></li>
+          <li class="item" data-add="v60"><div class="thumb ph" style="--c1:#f3ede2;--c2:#7a4b2c;--c3:#f3ede2;--c4:#7a4b2c"></div><div><h4>Filtro V60</h4><p>Para quem gosta de café com tempo.</p></div></li>
+        </ul>
+        <div class="cat"><h3 class="d o">Frios</h3><span class="n mono">05</span></div>
+        <ul class="items">
+          <li class="item" data-add="matcha"><div class="thumb spin"><img src="assets/menu/d-matcha.jpg" alt="" loading="lazy"></div><div><h4>Iced matcha latte</h4><p>Matcha batido, leite e muito gelo.</p></div></li>
+          <li class="item" data-add="icedlatte"><div class="thumb spin"><img src="assets/menu/d-iced-latte.jpg" alt="" loading="lazy"></div><div><h4>Iced latte</h4><p>Espresso duplo sobre leite gelado.</p></div></li>
+          <li class="item" data-add="icedtea"><div class="thumb spin"><img src="assets/menu/d-iced-tea.jpg" alt="" loading="lazy"></div><div><h4>Chá gelado de laranja</h4><p>Com rodela de laranja desidratada.</p></div></li>
+          <li class="item" data-add="coldbrew"><div class="thumb spin"><img src="assets/menu/d-cold-brew.jpg" alt="" loading="lazy"></div><div><h4>Cold brew</h4><p>Extração a frio, lenta e suave.</p></div></li>
+          <li class="item" data-add="picante"><div class="thumb spin"><img src="assets/menu/d-picante.jpg" alt="" loading="lazy"></div><div><h4>Vermelho picante <span class="tag">Da estação</span></h4><p>A bebida da estação, com malagueta. Pergunta ao balcão.</p></div></li>
+        </ul>
+      </div>
+
+      <!-- doces -->
+      <div class="panel" id="p-doces" role="tabpanel" aria-labelledby="t-doces">
+        <div class="cat"><h3 class="d o">Da casa</h3><span class="n mono">07</span></div>
+        <ul class="items">
+          <li class="item" data-add="waffle"><div class="thumb ph" style="--c1:#f3d9a8;--c2:#f6ead8;--c3:#f3d9a8;--c4:#f6ead8"></div><div><h4>Waffle cake <span class="tag or">Em camadas</span></h4><p>Waffles empilhados com creme. O bolo mais “layers” da casa.</p></div></li>
+          <li class="item" data-add="basque"><div class="thumb ph" style="--c1:#5b3a22;--c2:#f2e0b8;--c3:#f2e0b8;--c4:#e9c98a"></div><div><h4>Basque cheesecake</h4><p>Queimado por fora, cremoso por dentro.</p></div></li>
+          <li class="item" data-add="carrot"><div class="thumb ph" style="--c1:#f6ead8;--c2:#c8763a;--c3:#f6ead8;--c4:#c8763a"></div><div><h4>Carrot cake</h4><p>Especiado, com cobertura de queijo-creme.</p></div></li>
+          <li class="item" data-add="bun"><div class="thumb ph" style="--c1:#e0b27a;--c2:#b97a3e;--c3:#e0b27a;--c4:#b97a3e"></div><div><h4>Cinnamon bun</h4><p>Saído do forno pela manhã.</p></div></li>
+          <li class="item" data-add="ck-limao"><div class="thumb ph" style="--c1:var(--yellow);--c2:#6b4026;--c3:#f6ead8;--c4:#6b4026"></div><div><h4>Cookie de limão</h4><p>Feito na casa.</p></div></li>
+          <li class="item" data-add="ck-nutella"><div class="thumb ph" style="--c1:#8a5a33;--c2:#6b4026;--c3:#f6ead8;--c4:#6b4026"></div><div><h4>Cookie de Nutella</h4><p>Feito na casa.</p></div></li>
+          <li class="item" data-add="ck-choco"><div class="thumb ph" style="--c1:#f6ead8;--c2:#e9d7b5;--c3:#f6ead8;--c4:#e9d7b5"></div><div><h4>Cookie de chocolate branco</h4><p>Feito na casa.</p></div></li>
+        </ul>
+      </div>
+
+      <!-- noite -->
+      <div class="panel" id="p-noite" role="tabpanel" aria-labelledby="t-noite">
+        <div class="noite-h"><strong>Cocktails · Bites · Wine</strong><span class="mono" style="color:var(--orange)">Sex–Sáb · 17h–22h</span></div>
+
+        <div class="cat"><h3 class="d o">Easy bites</h3><span class="n mono">06</span></div>
+        <ul class="items">
+          <li class="item"><div class="thumb"><img src="assets/menu/amendoa.jpg" alt="" loading="lazy"></div><div><h4>Amêndoa picante</h4><p>Tostada com chili.</p></div><span class="price">5€</span></li>
+          <li class="item np"><div><h4>Azeitonas verdes da Sicília</h4><p>Com raspa de laranja.</p></div><span class="price">4€</span></li>
+          <li class="item np"><div><h4>Sardinhas com pão</h4><p>Em conserva, com pão de fermentação lenta.</p></div><span class="price">8€</span></li>
+          <li class="item np"><div><h4>Pistácio wasabi</h4><p>Crocante e com um toque picante.</p></div><span class="price">5€</span></li>
+          <li class="item np"><div><h4>Tábua de queijos</h4><p>Seleção da casa.</p></div><span class="price">15€</span></li>
+          <li class="item np"><div><h4>Tâmara com chocolate</h4><p>Para fechar.</p></div><span class="price">3,5€</span></li>
+        </ul>
+
+        <div class="cat"><h3 class="d o">Dips & main</h3><span class="n mono">03</span></div>
+        <ul class="items">
+          <li class="item"><div class="thumb"><img src="assets/menu/tuna.jpg" alt="" loading="lazy"></div><div><h4>Tuna tataki</h4><p>Atum selado, fatiado fino, com legumes coloridos.</p></div><span class="price">16€</span></li>
+          <li class="item np"><div><h4>Patê de frango com pão</h4><p>Dip da casa.</p></div><span class="price">9€</span></li>
+          <li class="item np"><div><h4>Dip de gorgonzola com pão</h4><p>Cremoso e intenso.</p></div><span class="price">9€</span></li>
+        </ul>
+
+        <div class="cat"><h3 class="d o">Combos</h3><span class="n mono">03</span></div>
+        <ul class="items">
+          <li class="item np"><div><h4>Azeitonas + gorgonzola + tuna tataki</h4><p>Azeitonas da Sicília, dip de gorgonzola com pão e tuna tataki.</p></div><span class="price">25€</span></li>
+          <li class="item np"><div><h4>Sardinhas + pistácio + queijos</h4><p>Sardinhas com pão, pistácio wasabi e tábua de queijos.</p></div><span class="price">24€</span></li>
+          <li class="item np"><div><h4>Patê + queijos + tâmara</h4><p>Patê de frango com pão, tábua de queijos e tâmara com chocolate.</p></div><span class="price">23€</span></li>
+        </ul>
+
+        <div class="cat"><h3 class="d o">Para beber</h3><span class="n mono">03</span></div>
+        <ul class="items">
+          <li class="item"><div class="thumb"><img src="assets/menu/cocktail.jpg" alt="" loading="lazy"></div><div><h4>Cocktails</h4><p>Negroni, gin tónico, margarita, berry margarita, Dr. Pepper negroni, lychee gin tónico.</p></div><span class="price">desde 10€</span></li>
+          <li class="item"><div class="thumb"><img src="assets/menu/spritz.jpg" alt="" loading="lazy"></div><div><h4>Vinho a copo</h4><p>Branco, pét-nat, tinto e laranja. Leva a garrafa e poupa.</p></div><span class="price">desde 7,5€</span></li>
+          <li class="item np"><div><h4>Espirituosas & cerveja</h4><p>Vermute 7 · gin 8 · whiskey 8 · tequila 5 · mezcal 8 · Dois Corvos ou sidra Galipette 6</p></div><span class="price"></span></li>
+        </ul>
+      </div>
+
+      <p class="note mono">Menu sujeito a alterações · pergunta-nos pelas opções vegan e sem glúten</p>
+      <p class="mf-quote"><span class="sc">“Café, brunch</span> e bolos em camadas!”</p>
     </div>
 
-    <!-- brunch -->
-    <div class="panel on" id="p-brunch" role="tabpanel" aria-labelledby="t-brunch">
-      <div class="cat"><h3 class="d o">Pratos</h3><span class="n mono">06</span></div>
-      <ul class="items">
-        <li class="item" data-add="twist"><div class="thumb"><img src="assets/menu/twist.jpg" alt="" loading="lazy"></div><div><h4>The Twist <span class="tag or">Novo</span></h4><p>Omelete enrolada, brioche de leite tostado, verdes e pickles da casa.</p></div></li>
-        <li class="item" data-add="salmon"><div class="thumb"><img src="assets/menu/salmao.jpg" alt="" loading="lazy"></div><div><h4>Salmon toast</h4><p>Salmão curado sobre ricotta, endro, alcaparras e sementes tostadas.</p></div></li>
-        <li class="item" data-add="ovos"><div class="thumb"><img src="assets/menu/ovos.jpg" alt="" loading="lazy"></div><div><h4>Ovos, abacate & pão</h4><p>Ovos cozidos, abacate, fruta, manteiga, dips e pão de fermentação lenta.</p></div></li>
-        <li class="item" data-add="salada"><div class="thumb"><img src="assets/menu/salada.jpg" alt="" loading="lazy"></div><div><h4>Salada de feijão branco</h4><p>Molho verde de ervas, tomate e cebola roxa em pickle.</p></div></li>
-        <li class="item" data-add="granola"><div class="thumb"><img src="assets/menu/granola.jpg" alt="" loading="lazy"></div><div><h4>Iogurte & granola</h4><p>Granola crocante, pêssego e maracujá.</p></div></li>
-        <li class="item" data-add="papas"><div class="thumb ph" style="--c1:var(--paper);--c2:var(--pink);--c3:var(--paper);--c4:#e8d9bf"></div><div><h4>Papas de aveia e coco <span class="tag gr">Vegan</span></h4><p>Com pistácio e frutos vermelhos.</p></div></li>
-      </ul>
+    <!-- MONTA O TEU (24th: build your own) -->
+    <div class="byo reveal" id="monta">
+      <div class="byo-side"><svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h30M24 4l9 8-9 8"/></svg>Monta o teu</div>
+      <div class="byo-body">
+        <div class="byo-step" data-step="drink"><h4><span class="n">1</span><span class="sc">Primeiro,</span><span class="what">escolhe o café</span></h4><div class="opts"></div></div>
+        <div class="byo-step" data-step="milk"><h4><span class="n">2</span><span class="sc">Depois,</span><span class="what">o leite</span></h4><div class="opts"></div></div>
+        <div class="byo-step" data-step="sweet"><h4><span class="n">3</span><span class="sc">Por fim,</span><span class="what">a camada doce</span></h4><div class="opts"></div></div>
+        <div class="byo-out"><p id="byoTxt">Latte com leite de vaca<span>+ Cinnamon bun</span></p><button class="pill ink" type="button" id="byoAdd">Adicionar · 8€</button></div>
+      </div>
     </div>
-
-    <!-- bebidas -->
-    <div class="panel" id="p-bebidas" role="tabpanel" aria-labelledby="t-bebidas">
-      <div class="cat"><h3 class="d o">Quentes</h3><span class="n mono">06</span></div>
-      <ul class="items">
-        <li class="item" data-add="capuorange"><div class="thumb ph" style="--c1:#3b2416;--c2:#ffa52f;--c3:#3b2416;--c4:#ffa52f"></div><div><h4>Capuorange <span class="tag or">Assinatura</span></h4><p>Espresso sobre sumo de laranja. Um clássico ucraniano, em camadas.</p></div></li>
-        <li class="item" data-add="caramel"><div class="thumb ph" style="--c1:#f6ead8;--c2:#c98a4b;--c3:#f6ead8;--c4:#8a5a33"></div><div><h4>Latte salted caramel <span class="tag">Favorito</span></h4><p>Espresso, leite cremoso e caramelo salgado.</p></div></li>
-        <li class="item" data-add="cappuccino"><div class="thumb ph" style="--c1:#f6ead8;--c2:#a8794d;--c3:#f6ead8;--c4:#a8794d"></div><div><h4>Cappuccino</h4><p>Dose dupla e espuma fina. Leite de vaca ou vegetal.</p></div></li>
-        <li class="item" data-add="latte"><div class="thumb ph" style="--c1:#f6ead8;--c2:#c9a27a;--c3:#f6ead8;--c4:#c9a27a"></div><div><h4>Latte</h4><p>Suave e cremoso. Também em descafeinado.</p></div></li>
-        <li class="item" data-add="espresso"><div class="thumb ph" style="--c1:#3b2416;--c2:#6b4026;--c3:#3b2416;--c4:#6b4026"></div><div><h4>Espresso</h4><p>Grão de especialidade, tirado ao balcão.</p></div></li>
-        <li class="item" data-add="v60"><div class="thumb ph" style="--c1:#f3ede2;--c2:#7a4b2c;--c3:#f3ede2;--c4:#7a4b2c"></div><div><h4>Filtro V60</h4><p>Para quem gosta de café com tempo.</p></div></li>
-      </ul>
-      <div class="cat"><h3 class="d o">Frios</h3><span class="n mono">05</span></div>
-      <ul class="items">
-        <li class="item" data-add="matcha"><div class="thumb spin"><img src="assets/menu/d-matcha.jpg" alt="" loading="lazy"></div><div><h4>Iced matcha latte</h4><p>Matcha batido, leite e muito gelo.</p></div></li>
-        <li class="item" data-add="icedlatte"><div class="thumb spin"><img src="assets/menu/d-iced-latte.jpg" alt="" loading="lazy"></div><div><h4>Iced latte</h4><p>Espresso duplo sobre leite gelado.</p></div></li>
-        <li class="item" data-add="icedtea"><div class="thumb spin"><img src="assets/menu/d-iced-tea.jpg" alt="" loading="lazy"></div><div><h4>Chá gelado de laranja</h4><p>Com rodela de laranja desidratada.</p></div></li>
-        <li class="item" data-add="coldbrew"><div class="thumb spin"><img src="assets/menu/d-cold-brew.jpg" alt="" loading="lazy"></div><div><h4>Cold brew</h4><p>Extração a frio, lenta e suave.</p></div></li>
-        <li class="item" data-add="picante"><div class="thumb spin"><img src="assets/menu/d-picante.jpg" alt="" loading="lazy"></div><div><h4>Vermelho picante <span class="tag">Da estação</span></h4><p>A bebida da estação, com malagueta. Pergunta ao balcão.</p></div></li>
-      </ul>
-    </div>
-
-    <!-- doces -->
-    <div class="panel" id="p-doces" role="tabpanel" aria-labelledby="t-doces">
-      <div class="cat"><h3 class="d o">Da casa</h3><span class="n mono">07</span></div>
-      <ul class="items">
-        <li class="item" data-add="waffle"><div class="thumb ph" style="--c1:#f3d9a8;--c2:#f6ead8;--c3:#f3d9a8;--c4:#f6ead8"></div><div><h4>Waffle cake <span class="tag or">Em camadas</span></h4><p>Waffles empilhados com creme. O bolo mais “layers” da casa.</p></div></li>
-        <li class="item" data-add="basque"><div class="thumb ph" style="--c1:#5b3a22;--c2:#f2e0b8;--c3:#f2e0b8;--c4:#e9c98a"></div><div><h4>Basque cheesecake</h4><p>Queimado por fora, cremoso por dentro.</p></div></li>
-        <li class="item" data-add="carrot"><div class="thumb ph" style="--c1:#f6ead8;--c2:#c8763a;--c3:#f6ead8;--c4:#c8763a"></div><div><h4>Carrot cake</h4><p>Especiado, com cobertura de queijo-creme.</p></div></li>
-        <li class="item" data-add="bun"><div class="thumb ph" style="--c1:#e0b27a;--c2:#b97a3e;--c3:#e0b27a;--c4:#b97a3e"></div><div><h4>Cinnamon bun</h4><p>Saído do forno pela manhã.</p></div></li>
-        <li class="item" data-add="ck-limao"><div class="thumb ph" style="--c1:var(--yellow);--c2:#6b4026;--c3:#f6ead8;--c4:#6b4026"></div><div><h4>Cookie de limão</h4><p>Feito na casa.</p></div></li>
-        <li class="item" data-add="ck-nutella"><div class="thumb ph" style="--c1:#8a5a33;--c2:#6b4026;--c3:#f6ead8;--c4:#6b4026"></div><div><h4>Cookie de Nutella</h4><p>Feito na casa.</p></div></li>
-        <li class="item" data-add="ck-choco"><div class="thumb ph" style="--c1:#f6ead8;--c2:#e9d7b5;--c3:#f6ead8;--c4:#e9d7b5"></div><div><h4>Cookie de chocolate branco</h4><p>Feito na casa.</p></div></li>
-      </ul>
-    </div>
-
-    <!-- noite -->
-    <div class="panel" id="p-noite" role="tabpanel" aria-labelledby="t-noite">
-      <div class="noite-h"><strong>Cocktails · Bites · Wine</strong><span class="mono" style="color:var(--orange)">Sex–Sáb · 17h–22h</span></div>
-
-      <div class="cat"><h3 class="d o">Easy bites</h3><span class="n mono">06</span></div>
-      <ul class="items">
-        <li class="item"><div class="thumb"><img src="assets/menu/amendoa.jpg" alt="" loading="lazy"></div><div><h4>Amêndoa picante</h4><p>Tostada com chili.</p></div><span class="price">5€</span></li>
-        <li class="item np"><div><h4>Azeitonas verdes da Sicília</h4><p>Com raspa de laranja.</p></div><span class="price">4€</span></li>
-        <li class="item np"><div><h4>Sardinhas com pão</h4><p>Em conserva, com pão de fermentação lenta.</p></div><span class="price">8€</span></li>
-        <li class="item np"><div><h4>Pistácio wasabi</h4><p>Crocante e com um toque picante.</p></div><span class="price">5€</span></li>
-        <li class="item np"><div><h4>Tábua de queijos</h4><p>Seleção da casa.</p></div><span class="price">15€</span></li>
-        <li class="item np"><div><h4>Tâmara com chocolate</h4><p>Para fechar.</p></div><span class="price">3,5€</span></li>
-      </ul>
-
-      <div class="cat"><h3 class="d o">Dips & main</h3><span class="n mono">03</span></div>
-      <ul class="items">
-        <li class="item"><div class="thumb"><img src="assets/menu/tuna.jpg" alt="" loading="lazy"></div><div><h4>Tuna tataki</h4><p>Atum selado, fatiado fino, com legumes coloridos.</p></div><span class="price">16€</span></li>
-        <li class="item np"><div><h4>Patê de frango com pão</h4><p>Dip da casa.</p></div><span class="price">9€</span></li>
-        <li class="item np"><div><h4>Dip de gorgonzola com pão</h4><p>Cremoso e intenso.</p></div><span class="price">9€</span></li>
-      </ul>
-
-      <div class="cat"><h3 class="d o">Combos</h3><span class="n mono">03</span></div>
-      <ul class="items">
-        <li class="item np"><div><h4>Azeitonas + gorgonzola + tuna tataki</h4><p>Azeitonas da Sicília, dip de gorgonzola com pão e tuna tataki.</p></div><span class="price">25€</span></li>
-        <li class="item np"><div><h4>Sardinhas + pistácio + queijos</h4><p>Sardinhas com pão, pistácio wasabi e tábua de queijos.</p></div><span class="price">24€</span></li>
-        <li class="item np"><div><h4>Patê + queijos + tâmara</h4><p>Patê de frango com pão, tábua de queijos e tâmara com chocolate.</p></div><span class="price">23€</span></li>
-      </ul>
-
-      <div class="cat"><h3 class="d o">Para beber</h3><span class="n mono">03</span></div>
-      <ul class="items">
-        <li class="item"><div class="thumb"><img src="assets/menu/cocktail.jpg" alt="" loading="lazy"></div><div><h4>Cocktails</h4><p>Negroni, gin tónico, margarita, berry margarita, Dr. Pepper negroni, lychee gin tónico.</p></div><span class="price">desde 10€</span></li>
-        <li class="item"><div class="thumb"><img src="assets/menu/spritz.jpg" alt="" loading="lazy"></div><div><h4>Vinho a copo</h4><p>Branco, pét-nat, tinto e laranja. Leva a garrafa e poupa.</p></div><span class="price">desde 7,5€</span></li>
-        <li class="item np"><div><h4>Espirituosas & cerveja</h4><p>Vermute 7 · gin 8 · whiskey 8 · tequila 5 · mezcal 8 · Dois Corvos ou sidra Galipette 6</p></div><span class="price"></span></li>
-      </ul>
-    </div>
-
-    <p class="note mono">Menu sujeito a alterações · pergunta-nos pelas opções vegan e sem glúten</p>
   </section>
 
 <!-- ENCOMENDAR -->
@@ -875,6 +989,19 @@
       <a href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener" aria-label="Instagram: novidade na esplanada"><img src="assets/ig/novidade.jpg" alt="" loading="lazy"></a>
       <a href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener" aria-label="Instagram: café na sala"><img src="assets/ig/cliente-cafe.jpg" alt="" loading="lazy"></a>
       <a href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener" aria-label="Instagram: salmon toast"><img src="assets/ig/salmao.jpg" alt="" loading="lazy"></a>
+    </div>
+  </section>
+
+  <!-- NA PAREDE (Sugarfire) -->
+  <section class="wall" id="parede">
+    <div class="eyebrow center mono reveal">Na parede</div>
+    <h2 class="d reveal"><span class="o">Frases da</span><span class="x">casa</span></h2>
+    <p class="sub reveal">O que vais ler quando entrares.</p>
+    <div class="frames">
+      <div class="fr f1 reveal"><span class="sc">na porta</span><q>The world is a layer cake.</q><small>Av. A. A. de Aguiar 23B</small></div>
+      <div class="fr f2 reveal"><span class="sc">todos os dias</span><q>Your daily layers.</q><small>9h–17h</small></div>
+      <div class="fr f3 reveal"><span class="sc">entra</span><q>Come in. Stay a while.</q><small>Wi-Fi · tomadas</small></div>
+      <div class="fr f4 reveal"><span class="sc">e mais</span><q>Traz o portátil. Traz o cão.</q><small>Pet friendly</small></div>
     </div>
   </section>
 
@@ -1013,6 +1140,7 @@
 </aside>
 
 <footer class="poster-foot">
+  <div class="stripes" aria-hidden="true"><div class="srow"><div class="trk"><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span></div></div><div class="srow band2 rev"><div class="trk"><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.png" alt=""><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.png" alt=""><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.png" alt=""><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.png" alt=""><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.png" alt=""><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.png" alt=""><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.png" alt=""><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.png" alt=""><span class="badge yl">Desde<br>2024</span></span></div></div><div class="srow rev"><div class="trk"><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span></div></div><div class="srow band2"><div class="trk"><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.png" alt=""><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.png" alt=""><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.png" alt=""><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.png" alt=""><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.png" alt=""><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.png" alt=""><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.png" alt=""><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.png" alt=""><span class="badge yl">Desde<br>2024</span></span></div></div></div>
   <img class="pf-logo reveal" src="assets/logo-the-layers.png" alt="The Layers" width="1570" height="342" loading="lazy">
   <div class="pf-row">
     <p class="pf-tag reveal">Your daily<br>layers.</p>
@@ -1112,6 +1240,8 @@
   function eur(v){ return (Math.round(v*100)/100).toFixed(2).replace('.', ',').replace(',00','') + '€'; }
   var cart = {};
   try { cart = JSON.parse(localStorage.getItem('tl-cart') || '{}') || {}; } catch(e){ cart = {}; }
+  function variant(id){ var p = id.split('|'); if (p.length === 2 && MENU[p[0]] && !MENU[id]) MENU[id] = {n:MENU[p[0]].n + (p[1] === 'sem' ? ' · sem leite' : ' · leite de ' + p[1]), p:MENU[p[0]].p}; }
+  Object.keys(cart).forEach(variant);
   Object.keys(cart).forEach(function(k){ if (!MENU[k] || cart[k] < 1) delete cart[k]; });
   function save(){ try { localStorage.setItem('tl-cart', JSON.stringify(cart)); } catch(e){} }
   function nItems(){ return Object.keys(cart).reduce(function(a,k){ return a + cart[k]; }, 0); }
@@ -1282,6 +1412,36 @@
     });
     pvGrid.addEventListener('mouseleave', function(){ yum.classList.remove('on'); });
   }
+
+  /* monta o teu */
+  var BYO = {
+    drink:[['espresso','Espresso'],['cappuccino','Cappuccino'],['latte','Latte'],['caramel','Salted caramel'],['capuorange','Capuorange'],['icedlatte','Iced latte'],['matcha','Matcha']],
+    milk:[['vaca','Vaca'],['aveia','Aveia'],['amêndoa','Amêndoa'],['sem','Sem leite']],
+    sweet:[['bun','Cinnamon bun'],['basque','Basque'],['carrot','Carrot cake'],['waffle','Waffle cake'],['ck-limao','Cookie limão'],['','Nada, obrigado']]
+  };
+  var pick = {drink:'latte', milk:'vaca', sweet:'bun'};
+  document.querySelectorAll('.byo-step').forEach(function(st){
+    var k = st.getAttribute('data-step'), box = st.querySelector('.opts');
+    BYO[k].forEach(function(o){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
+      b.innerHTML = o[1] + (MENU[o[0]] ? '<small>' + eur(MENU[o[0]].p) + '</small>' : '');
+      b.setAttribute('aria-pressed', pick[k] === o[0]);
+      b.onclick = function(){ pick[k] = o[0]; box.querySelectorAll('.opt').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); byoRender(); };
+      box.appendChild(b);
+    });
+  });
+  function byoId(){ return pick.milk === 'vaca' || pick.drink === 'espresso' || pick.drink === 'capuorange' ? pick.drink : pick.drink + '|' + pick.milk; }
+  function byoRender(){
+    var id = byoId(); variant(id);
+    var t = MENU[id].p + (pick.sweet ? MENU[pick.sweet].p : 0);
+    document.getElementById('byoTxt').innerHTML = MENU[id].n + (pick.sweet ? '<span>+ ' + MENU[pick.sweet].n + '</span>' : '<span>sem doce</span>');
+    document.getElementById('byoAdd').textContent = 'Adicionar · ' + eur(t);
+  }
+  document.getElementById('byoAdd').onclick = function(){
+    var id = byoId(); variant(id); add(id, 1); if (pick.sweet) add(pick.sweet, 1);
+    var b = this, old = b.textContent; b.textContent = 'Adicionado ✓'; setTimeout(function(){ byoRender(); }, 1300);
+  };
+  byoRender();
 
   /* deck de fotos */
   var slides = [
