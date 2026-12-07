@@ -952,3 +952,5 @@
   .stp .q{min-width:22px; font:800 14px/1 var(--disp); color:var(--orange)}
   .stp.on .add, .stp.on .add:hover{width:32px; height:32px; border:0; box-shadow:none; background:none; transform:none; border-radius:6px}
   @media (hover:hover){ .stp .sub:hover, .stp.on .add:hover{background:var(--yellow)} }
+  .stp.on{overflow:hidden; padding:2px; gap:2px}
+  .stp.on .sub, .stp.on .add{width:30px; height:30px; border-radius:5px}
