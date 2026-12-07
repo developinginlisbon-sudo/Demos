@@ -1067,3 +1067,10 @@
     .fr.f4{padding:22px} .fr.f4 q{font-size:15px}
     .fr small{font-size:8px}
   }
+  /* painel sem desenho: o convite fica sempre visível */
+  @media (min-width:900px){
+    .pv:not(.picked) .pv-info{display:block}
+    .pv:not(.picked) .pv-name{font-family:var(--m-goop); font-weight:400; letter-spacing:.01em}
+    .pv:not(.picked) .pv-when{font:400 26px/1 var(--m-scratch); letter-spacing:.02em; text-transform:uppercase}
+    .pv:not(.picked) .pv-when::before{content:"← "}
+  }
