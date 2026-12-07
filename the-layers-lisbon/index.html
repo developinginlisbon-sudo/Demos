@@ -37,7 +37,7 @@
   a{color:inherit}
   button{font:inherit; color:inherit}
   .mono{font-family:var(--mono); font-weight:600; font-size:10px; letter-spacing:.16em; text-transform:uppercase}
-  .it{font-family:var(--serif); font-style:normal; font-weight:800; text-transform:none; letter-spacing:-.01em; color:transparent; -webkit-text-stroke:.04em var(--it-c, var(--orange))}
+  .it{font-family:var(--disp); font-style:normal; font-weight:800; text-transform:uppercase; letter-spacing:-.02em; color:var(--it-c, var(--orange)); -webkit-text-stroke:0}
 
   /* ---------- display type: outline + extruded (eco do logótipo) ---------- */
   .d{font-family:var(--disp); font-weight:800; text-transform:uppercase; letter-spacing:-.015em; word-spacing:.06em; line-height:.98; margin:0}
@@ -77,25 +77,25 @@
   @keyframes ping{70%{box-shadow:0 0 0 8px rgba(58,165,90,0)}100%{box-shadow:0 0 0 0 rgba(58,165,90,0)}}
 
   /* ---------- fullscreen menu ---------- */
-  .menu-ov{position:fixed; inset:0; z-index:55; background:var(--teal); color:var(--paper); padding:96px var(--pad) 32px; display:grid; align-content:space-between; gap:32px;
+  .menu-ov{position:fixed; inset:0; z-index:55; background:#fff; color:var(--ink); padding:96px var(--pad) 32px; display:grid; align-content:space-between; gap:32px;
     clip-path:circle(0 at 40px 40px); transition:clip-path .7s var(--ease); overflow:auto}
   .menu-open .menu-ov{clip-path:circle(150% at 40px 40px)}
   .menu-open .burger i:nth-child(1){transform:translateY(5.8px) rotate(45deg)}
   .menu-open .burger i:nth-child(2){opacity:0}
   .menu-open .burger i:nth-child(3){transform:translateY(-5.8px) rotate(-45deg)}
   .menu-ov nav{display:grid; gap:4px}
-  .menu-ov nav a{font-family:var(--disp); font-weight:800; letter-spacing:-.02em; text-transform:uppercase; text-decoration:none; font-size:clamp(36px, 10vw, 84px); line-height:1; color:transparent; -webkit-text-stroke:1.3px var(--paper); transition:color .25s}
-  .menu-ov nav a:hover, .menu-ov nav a:focus-visible{color:var(--paper)}
-  .menu-ov nav a small{font-family:var(--mono); font-size:10px; letter-spacing:.14em; -webkit-text-stroke:0; color:var(--pink); vertical-align:top; margin-right:10px; font-weight:600}
+  .menu-ov nav a{font-family:var(--disp); font-weight:800; letter-spacing:-.02em; text-transform:uppercase; text-decoration:none; font-size:clamp(36px, 10vw, 84px); line-height:1; color:transparent; -webkit-text-stroke:1.3px var(--ink); transition:color .25s}
+  .menu-ov nav a:hover, .menu-ov nav a:focus-visible{color:var(--ink)}
+  .menu-ov nav a small{font-family:var(--mono); font-size:10px; letter-spacing:.14em; -webkit-text-stroke:0; color:var(--orange); vertical-align:top; margin-right:10px; font-weight:600}
   .ov-grid{display:grid; gap:24px; grid-template-columns:1fr 1fr}
-  .ov-grid h4{margin:0 0 8px; color:rgba(251,247,240,.55); font-weight:400}
+  .ov-grid h4{margin:0 0 8px; color:var(--ink-2); font-weight:400}
   .ov-grid p{margin:0; font-size:14.5px}
   .ov-grid a{text-decoration:none}
-  .clock{grid-column:1/-1; border-top:1px solid rgba(251,247,240,.18); padding-top:16px; color:rgba(251,247,240,.7)}
+  .clock{grid-column:1/-1; border-top:1px solid var(--line); padding-top:16px; color:var(--ink-2)}
 
   /* ---------- hero ---------- */
   .hero{padding:10px}
-  .hero-card{position:relative; border-radius:28px; overflow:hidden; min-height:calc(100svh - 20px); background:var(--teal-2); color:var(--paper); display:flex; align-items:flex-end}
+  .hero-card{position:relative; border-radius:28px; overflow:hidden; min-height:calc(100svh - 20px); background:var(--ink); color:var(--paper); display:flex; align-items:flex-end}
   .hero-media{position:absolute; inset:0}
   .hero-media video, .hero-media img{width:100%; height:100%; object-fit:cover}
   .hero-media::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,25,23,.25) 0%, rgba(10,25,23,.05) 30%, rgba(10,25,23,.7) 62%, rgba(10,25,23,.92) 100%)}
@@ -145,26 +145,26 @@
   .story .sign{margin-top:28px; font-family:var(--serif); font-weight:800; font-size:24px; color:var(--orange)}
 
   /* banda ondulada */
-  .band{background:var(--teal); color:var(--paper); position:relative; margin:40px 0; overflow-x:clip}
+  .band{background:#fff; color:var(--ink); position:relative; margin:40px 0; overflow-x:clip}
   .band.last::after{display:none}
-  .band::before, .band::after{content:""; position:absolute; left:0; right:0; height:46px; background:var(--teal);
+  .band::before, .band::after{content:""; position:absolute; left:0; right:0; height:46px; background:#fff;
     -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V22C240 -4 480 -4 720 18s480 30 720 0v28z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
             mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V22C240 -4 480 -4 720 18s480 30 720 0v28z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
   .band::before{top:-45px}
   .band::after{bottom:-45px; transform:scaleY(-1)}
-  .band .bg-word{position:absolute; inset:0; overflow:hidden; pointer-events:none; opacity:.04; font-family:var(--disp); font-weight:900; text-transform:uppercase; font-size:64px; line-height:1.05; word-spacing:10px; color:var(--paper)}
+  .band .bg-word{position:absolute; inset:0; overflow:hidden; pointer-events:none; opacity:.04; font-family:var(--disp); font-weight:900; text-transform:uppercase; font-size:64px; line-height:1.05; word-spacing:10px; color:var(--ink)}
 
   /* deck */
   .deck-wrap{display:grid; gap:40px; padding:56px var(--pad) 64px; position:relative}
   .deck-copy svg.ill{width:110px; height:auto; margin-bottom:22px}
   .deck-copy .slide-t{min-height:112px; font-size:17px; line-height:1.5; max-width:34ch; transition:opacity .35s ease, transform .35s ease}
   .deck-copy .slide-t.swap{opacity:0; transform:translateY(8px)}
-  .deck-copy .slide-t b{color:var(--pink); font-weight:600}
+  .deck-copy .slide-t b{color:var(--orange); font-weight:600}
   .deck-ctrl{display:flex; align-items:center; gap:12px; margin-top:20px}
   .arrow{width:42px; height:42px; border-radius:50%; background:var(--pink); color:var(--ink); border:0; cursor:pointer; display:grid; place-items:center; font-size:16px}
-  .count{color:rgba(251,247,240,.6); margin-left:6px}
+  .count{color:var(--ink-2); margin-left:6px}
   .deck{position:relative; height:min(118vw, 520px); max-width:420px; width:100%; justify-self:center; touch-action:pan-y}
-  .deck .drag-hint{position:absolute; top:-30px; right:0; color:rgba(251,247,240,.6)}
+  .deck .drag-hint{position:absolute; top:-30px; right:0; color:var(--ink-2)}
   .card{position:absolute; inset:0 18px 0 0; border-radius:20px; overflow:hidden; background:#ccc; box-shadow:0 30px 60px -20px rgba(0,0,0,.55); border:6px solid #fff;
     transition:transform .6s var(--ease), opacity .5s ease; cursor:grab; user-select:none; -webkit-user-select:none}
   .card img{width:100%; height:100%; object-fit:cover; pointer-events:none}
@@ -195,11 +195,11 @@
   .item p{margin:0; font-family:var(--sans); font-weight:500; font-size:13.5px; line-height:1.5; color:var(--ink-2)}
   .tag{font-family:var(--mono); font-size:9px; letter-spacing:.12em; padding:3px 8px; border-radius:999px; background:var(--pink); font-weight:600; font-style:normal}
   .tag.or{background:var(--orange); color:#fff}
-  .tag.gr{background:var(--green); color:#fff}
+  .tag.gr{background:var(--yellow); color:var(--ink)}
   .price{font-family:var(--disp); font-weight:800; font-size:16px; margin-top:6px; white-space:nowrap}
   .item.np{grid-template-columns:1fr auto}
   .note{margin-top:28px; color:var(--ink-2)}
-  .noite-h{display:flex; gap:10px; align-items:center; flex-wrap:wrap; background:var(--teal); color:var(--paper); border-radius:18px; padding:16px 18px; margin-bottom:26px}
+  .noite-h{display:flex; gap:10px; align-items:center; flex-wrap:wrap; background:#fff; color:var(--ink); border:1.5px solid var(--ink); border-radius:18px; padding:16px 18px; margin-bottom:26px}
   .noite-h strong{font-family:var(--disp); font-weight:850; text-transform:uppercase; font-size:18px}
 
   /* eventos full-bleed */
@@ -225,24 +225,24 @@
 
   /* visitar */
   .visit{padding:70px var(--pad) 80px; text-align:center}
-  .visit h2{--c:var(--pink)}
-  .visit h2 .it{--it-c:var(--yellow)}
-  .visit .eyebrow{color:rgba(251,247,240,.65)}
+  .visit h2{--c:var(--ink)}
+  .visit h2 .it{--it-c:var(--orange)}
+  .visit .eyebrow{color:var(--ink-2)}
   .vgrid{display:grid; gap:16px; margin-top:44px; text-align:left}
-  .map{position:relative; border-radius:22px; overflow:hidden; background:#2f6a3e; aspect-ratio:4/3.4; display:block; text-decoration:none}
+  .map{position:relative; border-radius:22px; overflow:hidden; background:#f6f1e8; border:1.5px solid var(--ink); aspect-ratio:4/3.4; display:block; text-decoration:none}
   .map svg{width:100%; height:100%; display:block}
-  .addr-chip{position:absolute; left:14px; bottom:14px; right:14px; background:rgba(28,62,37,.94); border-radius:14px; padding:14px 16px}
+  .addr-chip{position:absolute; left:14px; bottom:14px; right:14px; background:var(--ink); color:var(--paper); border-radius:14px; padding:14px 16px}
   .addr-chip strong{display:block; font-family:var(--disp); font-weight:800; text-transform:uppercase; font-size:14px; line-height:1.25}
   .addr-chip .ulink{display:inline-block; margin-top:8px; color:var(--pink)}
-  .info{border:1px solid rgba(251,247,240,.18); border-radius:22px; padding:24px; display:grid; gap:20px; background:rgba(0,0,0,.08)}
-  .info h4{margin:0 0 6px; color:rgba(251,247,240,.5); font-weight:400}
+  .info{border:1.5px solid var(--ink); border-radius:22px; padding:24px; display:grid; gap:20px; background:var(--paper)}
+  .info h4{margin:0 0 6px; color:var(--ink-2); font-weight:400}
   .info p{margin:0; font-size:15.5px; line-height:1.6}
   .info a{text-decoration:none}
-  .info .today{color:var(--yellow)}
+  .info .today{color:var(--orange); font-weight:700}
   .socials{display:flex; gap:12px}
-  .socials a{width:42px; height:42px; border-radius:50%; border:1px solid rgba(251,247,240,.35); display:grid; place-items:center}
+  .socials a{width:42px; height:42px; border-radius:50%; border:1.5px solid var(--ink); display:grid; place-items:center}
   .order{display:flex; gap:10px; flex-wrap:wrap}
-  .order .pill.ghost{color:var(--paper)}
+  .order .pill.ghost{color:var(--ink)}
   /* ---------- secções-cartaz (campanha the LAYERS) ---------- */
   .pz{padding:clamp(80px, 13vw, 140px) var(--pad); display:grid; gap:28px; align-items:center; position:relative; overflow:hidden}
   .pz-h{margin:0; font-family:var(--disp); font-weight:800; text-transform:uppercase; font-size:clamp(44px, 12vw, 104px); line-height:.95; letter-spacing:-.02em; color:var(--ink)}
@@ -291,7 +291,7 @@
   .pv-price{font-family:var(--disp); font-weight:800; font-size:22px}
   .pv-act .pill{padding:11px 18px}
   .pv-act .pill[hidden]{display:none}
-  .pv-when{font:600 10px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--teal-2, var(--green))}
+  .pv-when{font:600 10px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--orange)}
   .pv-doodle{display:none}
   .pv-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:8px; list-style:none; margin:0}
   .pv-t{position:relative; aspect-ratio:1/1.08; border-radius:26px; overflow:hidden; cursor:pointer; background:var(--paper-2); border:0; padding:0; display:block; width:100%}
@@ -304,7 +304,7 @@
   .pv-t.more small{display:block; margin-top:10px; font:600 10px var(--mono); letter-spacing:.14em}
   .sticker{position:absolute; z-index:6; width:104px; height:104px; border-radius:50%; background:var(--blue); color:var(--ink); display:grid; place-items:center; text-align:center; font:600 9.5px/1.35 var(--mono); letter-spacing:.12em; text-transform:uppercase; text-decoration:none; transform:rotate(-14deg); transition:transform .4s var(--ease)}
   .sticker:hover{transform:rotate(4deg) scale(1.06)}
-  .pv .sticker{right:16px; bottom:-52px}
+  .pv .sticker{right:12px; bottom:16px; width:92px; height:92px; font-size:8.5px}
   .yum{position:fixed; z-index:80; left:0; top:0; width:84px; height:84px; margin:-42px 0 0 -42px; border-radius:50%; background:var(--lilac); color:var(--ink); display:grid; place-items:center; font:700 10px var(--mono); letter-spacing:.12em; text-transform:uppercase; pointer-events:none; opacity:0; transform:scale(.4); transition:opacity .2s, transform .3s var(--ease)}
   .yum.on{opacity:1}
   @media (hover:hover) and (min-width:900px){
@@ -343,9 +343,9 @@
   .ocard h3{margin:8px 0 8px; font-family:var(--disp); font-weight:800; text-transform:uppercase; font-size:22px; letter-spacing:-.01em; line-height:1.05}
   .ocard p{margin:0 0 18px; color:var(--ink-2); font-size:14px}
   .ocard .k{color:var(--orange)}
-  .ocard.dark{background:var(--green); color:var(--paper); border-color:var(--green)}
-  .ocard.dark p{color:rgba(250,232,209,.8)}
-  .ocard.dark .pill.ghost{color:var(--paper)}
+  .ocard.dark{background:#fff}
+  
+  
   .perks-o{display:flex; flex-wrap:wrap; gap:6px; margin:-6px 0 18px}
   .perks-o span{font:600 10px var(--mono); letter-spacing:.12em; text-transform:uppercase; border:1px solid var(--line); border-radius:999px; padding:5px 9px}
   .field{display:grid; gap:6px; margin-bottom:12px}
@@ -394,11 +394,11 @@
   .send svg{flex:none}
   .empty{text-align:center; padding:26px 0 10px; color:var(--ink-2)}
   .empty .pill{margin-top:14px}
-  .deliver{background:var(--green); color:var(--paper); border-radius:20px; padding:20px}
-  .deliver p{margin:0 0 14px; color:rgba(250,232,209,.85)}
-  .deliver .pill{background:var(--paper); color:var(--ink)}
+  .deliver{background:#fff; color:var(--ink); border:1.5px solid var(--ink); border-radius:20px; padding:20px}
+  .deliver p{margin:0 0 14px; color:var(--ink-2)}
+  .deliver .pill{background:var(--ink); color:var(--paper)}
   .done{text-align:center; padding:10px 0 6px}
-  .done .ok{width:76px; height:76px; margin:0 auto 14px; border-radius:50%; background:var(--green); color:#fff; display:grid; place-items:center; font-size:34px; animation:pop .6s var(--ease)}
+  .done .ok{width:76px; height:76px; margin:0 auto 14px; border-radius:50%; background:var(--orange); color:#fff; display:grid; place-items:center; font-size:34px; animation:pop .6s var(--ease)}
   .done .code{font-family:var(--disp); font-weight:800; font-size:34px; letter-spacing:.04em; margin:6px 0}
   .done ul{list-style:none; padding:0; margin:16px 0; text-align:left; border-top:1px solid var(--line)}
   .done ul li{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px}
@@ -560,14 +560,14 @@
   <div class="band" id="espaco" style="margin-top:0">
     <div class="deck-wrap">
       <div class="deck-copy">
-        <svg class="ill" viewBox="0 0 120 100" fill="none" stroke="#fbf7f0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="ill" viewBox="0 0 120 100" fill="none" stroke="#141312" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M14 46 L70 26 L106 44 L50 66 Z"/>
           <path d="M14 46 V80 L50 98 V66"/><path d="M50 98 L106 76 V44"/>
           <path d="M14 57 L50 76 L106 55" stroke="#eca6c6"/><path d="M14 68 L50 87 L106 66" stroke="#f0cf4f"/>
           <circle cx="66" cy="40" r="5" stroke="#f2703f"/><path d="M66 35 c2 -6 -3 -9 0 -14" stroke="#a3171c"/>
           <path d="M86 18 c-4 -5 4 -8 0 -14 M95 20 c-4 -5 4 -8 0 -14" opacity=".6"/>
         </svg>
-        <div class="eyebrow mono" style="color:rgba(251,247,240,.6)">O espaço</div>
+        <div class="eyebrow mono">O espaço</div>
         <p class="slide-t" id="slideT"></p>
         <div class="deck-ctrl">
           <button class="arrow" id="prev" aria-label="Foto anterior">←</button>
@@ -683,7 +683,7 @@
 
     <!-- noite -->
     <div class="panel" id="p-noite" role="tabpanel" aria-labelledby="t-noite">
-      <div class="noite-h"><strong>Cocktails · Bites · Wine</strong><span class="mono" style="color:var(--pink)">Sex–Sáb · 17h–22h</span></div>
+      <div class="noite-h"><strong>Cocktails · Bites · Wine</strong><span class="mono" style="color:var(--orange)">Sex–Sáb · 17h–22h</span></div>
 
       <div class="cat"><h3 class="d o">Easy bites</h3><span class="n mono">06</span></div>
       <ul class="items">
@@ -754,7 +754,7 @@
       </form>
 
       <div class="ocard dark reveal">
-        <span class="mono" style="color:var(--yellow)">03 · Entrega</span>
+        <span class="mono k">03 · Entrega</span>
         <h3>Em casa ou no escritório?</h3>
         <p>Para entregas continuamos na Uber Eats. Se estiveres por perto, levanta tu: é mais rápido e mais barato.</p>
         <a class="pill ghost" href="https://www.ubereats.com/pt/search?q=The%20Layers%20Lisboa" target="_blank" rel="noopener">Entrega pela Uber Eats ↗</a>
@@ -827,23 +827,23 @@
       <div class="vgrid">
         <a class="map reveal" href="https://www.google.com/maps/search/?api=1&query=The+Layers+Av.+Ant%C3%B3nio+Augusto+de+Aguiar+23B+Lisboa" target="_blank" rel="noopener" aria-label="Abrir a localização no Google Maps">
           <svg viewBox="0 0 400 340" aria-hidden="true">
-            <rect width="400" height="340" fill="#2f6a3e"/>
-            <g stroke="#3f7d4e" stroke-width="10" fill="none">
+            <rect width="400" height="340" fill="#f6f1e8"/>
+            <g stroke="#ffffff" stroke-width="10" fill="none">
               <path d="M-10 60 H420"/><path d="M-10 150 H420"/><path d="M-10 250 H420"/>
               <path d="M70 -10 V350"/><path d="M300 -10 V350"/><path d="M360 -10 V350"/>
             </g>
-            <path d="M0 210 C60 200 120 230 150 340 H0Z" fill="#4c8f5b"/>
-            <rect x="12" y="18" width="80" height="34" rx="4" fill="#38774a"/>
+            <path d="M0 210 C60 200 120 230 150 340 H0Z" fill="#f7d6e2"/>
+            <rect x="12" y="18" width="80" height="34" rx="4" fill="#ece3d3"/>
             <g stroke="#eca6c6" stroke-width="14" fill="none" stroke-linecap="round" opacity=".85">
               <path d="M190 -10 C200 90 215 190 238 350"/>
             </g>
-            <g stroke="#f0cf4f" stroke-width="6" fill="none" opacity=".6"><path d="M-10 110 C120 100 260 120 410 96"/></g>
-            <text x="16" y="40" fill="#e6f0e2" font-family="Layers Grotesk, sans-serif" font-weight="600" font-size="8" letter-spacing="1">EL CORTE INGLÉS</text>
-            <text x="20" y="300" fill="#e6f0e2" font-family="Layers Grotesk, sans-serif" font-weight="600" font-size="8" letter-spacing="1">PARQUE EDUARDO VII</text>
-            <text x="255" y="90" fill="#e6f0e2" font-family="Layers Grotesk, sans-serif" font-weight="600" font-size="8" letter-spacing="1">AV. DE BERNA</text>
+            <g stroke="#f5cd59" stroke-width="6" fill="none" opacity=".9"><path d="M-10 110 C120 100 260 120 410 96"/></g>
+            <text x="16" y="40" fill="#5d5247" font-family="Layers Grotesk, sans-serif" font-weight="600" font-size="8" letter-spacing="1">EL CORTE INGLÉS</text>
+            <text x="20" y="300" fill="#5d5247" font-family="Layers Grotesk, sans-serif" font-weight="600" font-size="8" letter-spacing="1">PARQUE EDUARDO VII</text>
+            <text x="255" y="90" fill="#5d5247" font-family="Layers Grotesk, sans-serif" font-weight="600" font-size="8" letter-spacing="1">AV. DE BERNA</text>
             <text transform="translate(203 150) rotate(81)" fill="#1c1b19" font-family="Layers Grotesk, sans-serif" font-weight="600" font-size="7.5" letter-spacing="1">AV. A. A. DE AGUIAR</text>
-            <g font-family="Layers Grotesk, sans-serif" font-weight="600" font-size="8" fill="#fbf7f0"><circle cx="196" cy="58" r="8" fill="#a3171c"/><text x="193" y="61">M</text><text x="208" y="61" letter-spacing="1">S. SEBASTIÃO</text>
-            <circle cx="232" cy="300" r="8" fill="#a3171c"/><text x="229" y="303">M</text><text x="244" y="303" letter-spacing="1">PARQUE</text></g>
+            <g font-family="Layers Grotesk, sans-serif" font-weight="600" font-size="8" fill="#141312"><circle cx="196" cy="58" r="8" fill="#a3171c"/><text x="193" y="61" fill="#fff">M</text><text x="208" y="61" letter-spacing="1">S. SEBASTIÃO</text>
+            <circle cx="232" cy="300" r="8" fill="#a3171c"/><text x="229" y="303" fill="#fff">M</text><text x="244" y="303" letter-spacing="1">PARQUE</text></g>
             <g transform="translate(212 140)">
               <circle r="22" fill="#fff" stroke="#1c1b19" stroke-width="2"/>
               <image href="assets/logo-the-layers.png" x="-18" y="-4.5" width="36" height="8"/>
@@ -1137,7 +1137,7 @@
     er.textContent = '';
     var msg = 'Olá The Layers! Queria encomendar um bolo inteiro.\n\nBolo: ' + document.getElementById('ck').value + '\nTamanho: ' + document.getElementById('cks').value + '\nPara: ' + d.split('-').reverse().join('/') + '\nNome: ' + n + '\nTelefone: ' + ph;
     window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-    er.style.color = 'var(--green)'; er.textContent = 'Pedido enviado. Respondemos com o preço e a confirmação.';
+    er.style.color = 'var(--ink)'; er.textContent = 'Pedido enviado. Respondemos com o preço e a confirmação.';
   });
   render();
 
