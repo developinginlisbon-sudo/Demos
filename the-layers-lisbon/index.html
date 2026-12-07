@@ -155,7 +155,7 @@
   .band .bg-word{position:absolute; inset:0; overflow:hidden; pointer-events:none; opacity:.04; font-family:var(--disp); font-weight:900; text-transform:uppercase; font-size:64px; line-height:1.05; word-spacing:10px; color:var(--ink)}
 
   /* deck */
-  .deck-wrap{display:grid; gap:40px; padding:56px var(--pad) 64px; position:relative}
+  .deck-wrap{display:grid; gap:40px; padding:56px var(--pad) 24px; position:relative}
   .deck-copy svg.ill{width:110px; height:auto; margin-bottom:22px}
   .deck-copy .slide-t{min-height:112px; font-size:17px; line-height:1.5; max-width:34ch; transition:opacity .35s ease, transform .35s ease}
   .deck-copy .slide-t.swap{opacity:0; transform:translateY(8px)}
@@ -358,10 +358,12 @@
   .err{color:var(--red); font-size:12.5px; min-height:1em; margin:4px 0 10px}
 
   /* carrinho flutuante */
-  .cart-fab{position:fixed; z-index:50; left:50%; bottom:max(16px, env(safe-area-inset-bottom)); transform:translate(-50%, 160%); transition:transform .5s var(--ease)}
-  .cart-fab.show{transform:translate(-50%, 0)}
-  .cart-fab button{display:flex; align-items:center; gap:12px; border:0; cursor:pointer; background:var(--ink); color:var(--paper); border-radius:999px; padding:14px 22px; font:600 11px var(--mono); letter-spacing:.14em; text-transform:uppercase; box-shadow:0 14px 34px -10px rgba(0,0,0,.5); white-space:nowrap}
-  .cart-fab .n{background:var(--pink); color:var(--ink); border-radius:999px; min-width:24px; height:24px; display:grid; place-items:center; padding:0 6px}
+  .cart-fab{position:fixed; z-index:50; right:16px; bottom:max(16px, env(safe-area-inset-bottom)); transform:translateY(170%); transition:transform .45s var(--ease)}
+  .cart-fab.show{transform:none}
+  .cart-fab.show.away{transform:translateY(170%)}
+  .cart-fab button{position:relative; display:flex; align-items:center; gap:8px; border:1.5px solid var(--paper); cursor:pointer; background:var(--ink); color:var(--paper); border-radius:999px; padding:10px 16px 10px 12px; font:800 14px var(--disp); box-shadow:0 12px 28px -10px rgba(0,0,0,.5); white-space:nowrap}
+  .cart-fab svg{width:22px; height:22px}
+  .cart-fab .n{position:absolute; top:-7px; left:-5px; background:var(--pink); color:var(--ink); border:1.5px solid var(--ink); border-radius:999px; min-width:22px; height:22px; display:grid; place-items:center; padding:0 5px; font:700 11px var(--mono)}
   .cart-fab.bump button{animation:pop .45s var(--ease)}
 
   /* gaveta */
@@ -879,7 +881,7 @@
 </main>
 
 <!-- carrinho -->
-<div class="cart-fab" id="cartFab"><button type="button" id="fabBtn"><span class="n" id="fabN">0</span>A tua encomenda · <span id="fabT">0€</span></button></div>
+<div class="cart-fab" id="cartFab"><button type="button" id="fabBtn" aria-label="Abrir a tua encomenda"><span class="n" id="fabN">0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="fabT">0€</span></button></div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drH" aria-hidden="true">
   <div class="dr-head"><span class="grab" aria-hidden="true"></span><h3 id="drH">A tua encomenda</h3><button class="x-btn" id="drClose" aria-label="Fechar">✕</button></div>
@@ -1091,6 +1093,12 @@
     if (lastFocus) lastFocus.focus();
   }
   document.getElementById('fabBtn').onclick = openCart;
+  /* esconde o carrinho enquanto se desce a página; volta quando se pára ou sobe */
+  var lastY = scrollY, fabT = null;
+  addEventListener('scroll', function(){
+    var y = scrollY; if (y > lastY + 4) fab.classList.add('away'); else if (y < lastY - 4) fab.classList.remove('away');
+    lastY = y; clearTimeout(fabT); fabT = setTimeout(function(){ fab.classList.remove('away'); }, 900);
+  }, {passive:true});
   document.getElementById('drClose').onclick = closeCart;
   document.getElementById('scrim').onclick = closeCart;
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && body.classList.contains('cart-open')) closeCart(); });
