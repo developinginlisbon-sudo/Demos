@@ -39,7 +39,7 @@
   update(); setInterval(update, 30000);
 
   /* vídeo */
-  var vid = $('heroVid'), vt = $('vidToggle');
+  var vid = $('heroVid'), vt = $('vidToggle') || document.createElement('button');
   if (vid){
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){ vid.removeAttribute('autoplay'); vid.pause(); vt.textContent = '▶'; vt.setAttribute('aria-label','Reproduzir vídeo'); }
   vt.addEventListener('click', function(){
