@@ -557,3 +557,9 @@
   });
   if (location.hash === '#sobre' || location.hash === '#historia'){ d.open = true; }
 })();
+
+/* separadores da carta: tira a sombra quando ja se chegou ao fim */
+document.querySelectorAll('.tabs').forEach(function(t){
+  function chk(){ t.classList.toggle('at-end', t.scrollLeft + t.clientWidth >= t.scrollWidth - 4); }
+  t.addEventListener('scroll', chk, {passive:true}); addEventListener('resize', chk); chk();
+});

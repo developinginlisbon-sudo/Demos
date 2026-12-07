@@ -1391,3 +1391,10 @@
   .dd small{font-size:clamp(7px, 3.4cqw, 10px)}
   @media (min-width:900px){ .dd q{font-size:clamp(14px, 12.5cqw, 32px)} .d-hatch q{font-size:clamp(13px, 10.5cqw, 28px)} }
   .dd q{hyphens:manual; -webkit-hyphens:manual; overflow-wrap:normal; text-wrap:balance} @media (min-width:900px){ .d-stack q{font-size:clamp(14px, 11cqw, 30px)} }
+  /* alvos de toque de 44px no menu */
+  .add{width:44px; height:44px}
+  .opt{min-height:44px}
+  .tab{min-height:44px}
+  .stp.on .sub, .stp.on .add{width:36px; height:36px}
+  /* separadores da carta: sombra a indicar que ha mais para o lado */
+  @media (max-width:699px){ .menu-frame .tabs, .tabs{-webkit-mask:linear-gradient(90deg, #000 85%, transparent); mask:linear-gradient(90deg, #000 85%, transparent)} .tabs.at-end{-webkit-mask:none; mask:none} }
