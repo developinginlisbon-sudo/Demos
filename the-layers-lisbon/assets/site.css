@@ -913,3 +913,10 @@
   .pv{border-top:2px solid var(--ink); border-bottom:2px solid var(--ink)}
   .srow:not(.band2) .trk > span{display:inline-block; padding:0 .45em; white-space:pre}
   .srow:not(.band2) .trk > span i.sc{display:inline-block; margin:0 .1em}
+  /* estado: só na barra, três camadas em vez de chávena */
+  .chipline .dot, .chipline .dot.on{display:none}
+  .bar .dot, .bar .dot.on{-webkit-mask:none; mask:none; width:14px; height:12px; border-radius:1px; transform:none; animation:none;
+    background:linear-gradient(var(--l1, #b9b3aa) 0 3px, #0000 0 4.5px, var(--l2, #b9b3aa) 0 7.5px, #0000 0 9px, var(--l3, #b9b3aa) 0)}
+  .bar .dot.on{--l1:var(--pink); --l2:var(--yellow); --l3:var(--blue); animation:stack 3s var(--ease) infinite}
+  @keyframes stack{0%,60%,100%{background-position:0 0} 70%{background-position:0 -1.5px} 80%{background-position:0 0}}
+  @media (prefers-reduced-motion:reduce){ .bar .dot.on{animation:none} }
