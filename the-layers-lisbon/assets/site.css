@@ -807,3 +807,16 @@
   @media (min-width:900px) and (max-width:1199px){
     .bar .st-l{display:none} .bar .st-s{display:inline}
   }
+
+  /* cartões de encomenda: talões picotados com desenho a traço */
+  .ocard{border-radius:6px; border:2px solid var(--ink); background:#fff; box-shadow:6px 6px 0 var(--ink); overflow:visible; padding:0 24px 26px}
+  .ocard::before{display:none}
+  .ocard.dark{background:#fff}
+  .ohead{position:relative; display:flex; align-items:center; justify-content:space-between; gap:12px; height:84px; margin:0 -24px 20px; padding:0 18px 0 24px; border-bottom:2px dashed var(--ink)}
+  .ohead::before, .ohead::after{content:""; position:absolute; bottom:-12px; width:22px; height:22px; border-radius:50%; background:var(--paper); border:2px solid var(--ink)}
+  .ohead::before{left:-13px; clip-path:inset(0 0 0 50%)}
+  .ohead::after{right:-13px; clip-path:inset(0 50% 0 0)}
+  .ohead .k{font-size:10.5px; letter-spacing:.18em; color:var(--ink)}
+  .oic{width:56px; height:56px; color:var(--ink); flex:none; transition:transform .35s var(--ease)}
+  .ocard:hover .oic{transform:rotate(-6deg) translateY(-2px)}
+  .ocard h3{margin-top:0}
