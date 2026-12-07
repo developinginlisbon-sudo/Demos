@@ -231,15 +231,29 @@
     var code = 'TL-' + String(Math.floor(1000 + Math.random()*9000)), when = document.getElementById('oTime').value, note = document.getElementById('oNote').value.trim();
     var lines = Object.keys(cart).map(function(k){ return cart[k] + '× ' + MENU[k].n + ' — ' + eur(cart[k]*MENU[k].p); });
     var msg = 'Olá The Layers! Encomenda ' + code + ' para levantar.\n\n' + lines.join('\n') + '\n\nTotal: ' + eur(total()) + '\nLevantamento: ' + when + '\nNome: ' + name + '\nTelefone: ' + phone + (note ? '\nNotas: ' + note : '');
-    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    waUrl = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    window.open(waUrl, '_blank', 'noopener');
+    doneState(false);
     document.getElementById('dCode').textContent = code;
     document.getElementById('dWhen').textContent = when + ' · ' + name;
     var dl = document.getElementById('dLines'); dl.innerHTML = '';
     Object.keys(cart).forEach(function(k){ var li = document.createElement('li'); li.innerHTML = '<span>' + cart[k] + '× ' + MENU[k].n + '</span><span>' + eur(cart[k]*MENU[k].p) + '</span>'; dl.appendChild(li); });
     var tl = document.createElement('li'); tl.innerHTML = '<b>Total</b><b>' + eur(total()) + '</b>'; dl.appendChild(tl);
     document.getElementById('stepCart').hidden = true; document.getElementById('stepDone').hidden = false;
-    cart = {}; save();
   };
+  /* o carrinho só se esvazia quando o cliente confirma que enviou a mensagem */
+  var waUrl = '';
+  function doneState(ok){
+    var i = document.getElementById('dIcon'); if (!i) return;
+    i.textContent = ok ? '✓' : '…'; i.classList.toggle('wait', !ok);
+    document.getElementById('dHead').textContent = ok ? 'Pedido enviado' : 'Falta só carregar em enviar no WhatsApp';
+    document.getElementById('dWait').hidden = ok; document.getElementById('dOk').hidden = !ok;
+  }
+  if ($('dSent')){
+    $('dSent').onclick = function(){ cart = {}; save(); doneState(true); };
+    $('dAgain').onclick = function(){ if (waUrl) window.open(waUrl, '_blank', 'noopener'); };
+    $('dBack').onclick = function(){ document.getElementById('stepCart').hidden = false; document.getElementById('stepDone').hidden = true; };
+  }
   document.getElementById('newOrder').onclick = function(){
     document.getElementById('stepCart').hidden = false; document.getElementById('stepDone').hidden = true; render(); closeCart();
   };
@@ -332,9 +346,17 @@
       box.appendChild(b);
     });
   });
-  function byoId(){ return pick.milk === 'vaca' || pick.drink === 'espresso' || pick.drink === 'capuorange' ? pick.drink : pick.drink + '|' + pick.milk; }
+  /* o leite escolhido aparece sempre; o Capuorange (espresso com sumo de laranja) não leva leite */
+  function byoId(){
+    if (pick.drink === 'capuorange') return 'capuorange';
+    if (pick.drink === 'espresso' && pick.milk === 'sem') return 'espresso';
+    return pick.drink + '|' + pick.milk;
+  }
+  var milkBox = document.querySelector('.byo-step[data-step="milk"]');
   function byoRender(){
     var id = byoId(); variant(id);
+    if (milkBox){ var noMilk = pick.drink === 'capuorange'; milkBox.classList.toggle('off', noMilk);
+      milkBox.querySelectorAll('.opt').forEach(function(x){ x.disabled = noMilk; }); }
     var t = MENU[id].p + (pick.sweet ? MENU[pick.sweet].p : 0);
     document.getElementById('byoTxt').innerHTML = MENU[id].n + (pick.sweet ? '<span>+ ' + MENU[pick.sweet].n + '</span>' : '<span>sem doce</span>');
     document.getElementById('byoAdd').textContent = 'Adicionar · ' + eur(t);
@@ -394,4 +416,30 @@
   deck.addEventListener('pointerup', end); deck.addEventListener('pointercancel', end);
   layout();
   }
+})();
+
+/* idiomas: o site original é em português; os outros abrem a mesma página pelo Google Tradutor */
+(function(){
+  var ORIG = 'developinginlisbon-sudo.github.io', host = location.hostname, inTr = /\.translate\.goog$/.test(host);
+  var cur = inTr ? (new URLSearchParams(location.search).get('_x_tr_tl') || 'pt') : 'pt';
+  function url(l){
+    var path = location.pathname, hash = location.hash;
+    if (l === 'pt') return inTr ? 'https://' + ORIG + path + hash : path + hash;
+    var tHost = ORIG.replace(/-/g, '--').replace(/\./g, '-') + '.translate.goog';
+    path = '/Demos/the-layers-lisbon' + path.replace(/^.*\/the-layers-lisbon/, '');
+    return 'https://' + tHost + path + '?_x_tr_sl=pt&_x_tr_tl=' + l + '&_x_tr_hl=' + l + hash;
+  }
+  document.querySelectorAll('[data-lang]').forEach(function(a){
+    var l = a.getAttribute('data-lang'); a.href = url(l);
+    if (l === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    a.translate = false; a.classList.add('notranslate');
+  });
+  var b = document.getElementById('langBtn'), ul = document.getElementById('langList');
+  if (!b) return;
+  document.getElementById('langCur').textContent = cur.toUpperCase();
+  b.classList.add('notranslate');
+  function set(o){ ul.hidden = !o; b.setAttribute('aria-expanded', o); }
+  b.onclick = function(e){ e.stopPropagation(); set(ul.hidden); };
+  document.addEventListener('click', function(e){ if (!ul.hidden && !ul.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !ul.hidden){ set(false); b.focus(); } });
 })();

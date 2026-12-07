@@ -12,8 +12,8 @@
 <meta property="og:locale" content="pt_PT">
 <link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/montserrat-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=ace0040b">
-<script src="assets/site.js?v=ace0040b" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=a728f7a6">
+<script src="assets/site.js?v=a728f7a6" defer></script>
 </head>
 <body data-page="casa">
 
@@ -26,6 +26,7 @@
   <a class="cell lnk" href="eventos.html">Eventos</a>
   <a class="cell lnk" aria-current="page" href="casa.html">A casa</a>
   <a class="cell status mono" href="casa.html#visitar"><span class="dot" id="dot"></span><span class="st-l" id="statusTxt">Aberto hoje</span><span class="st-s" id="statusS">Aberto</span></a>
+  <div class="cell lang"><button type="button" id="langBtn" aria-expanded="false" aria-controls="langList" aria-label="Idioma: Português"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span id="langCur">PT</span></button><ul class="lang-list" id="langList" hidden><li><a href="#" data-lang="pt" lang="pt" aria-current="true"><b>PT</b>Português</a></li><li><a href="#" data-lang="en" lang="en"><b>EN</b>English</a></li><li><a href="#" data-lang="es" lang="es"><b>ES</b>Español</a></li><li><a href="#" data-lang="fr" lang="fr"><b>FR</b>Français</a></li><li><a href="#" data-lang="de" lang="de"><b>DE</b>Deutsch</a></li><li><a href="#" data-lang="it" lang="it"><b>IT</b>Italiano</a></li></ul></div>
 </header>
 
 <div class="menu-ov" id="menuOv" aria-hidden="true">
@@ -36,6 +37,7 @@
     <a href="casa.html" aria-current="page"><small>04</small>A casa</a>
     <a href="casa.html#visitar"><small>05</small>Visitar</a>
   </nav>
+  <div class="ov-lang" aria-label="Idioma"><a href="#" data-lang="pt" lang="pt" aria-current="true">PT</a><a href="#" data-lang="en" lang="en">EN</a><a href="#" data-lang="es" lang="es">ES</a><a href="#" data-lang="fr" lang="fr">FR</a><a href="#" data-lang="de" lang="de">DE</a><a href="#" data-lang="it" lang="it">IT</a></div>
   <div class="ov-grid">
     <div><h4 class="mono">Encontra-nos</h4><p>Av. António Augusto de Aguiar 23B<br>1050-012 Lisboa</p></div>
     <div><h4 class="mono">Horário</h4><p>Seg–Dom · 9h–17h<br>Sex–Sáb · bar até às 22h</p></div>
@@ -278,13 +280,20 @@
     </div>
     <div id="stepDone" hidden>
       <div class="done">
-        <div class="ok" aria-hidden="true">✓</div>
-        <div class="mono">Pedido enviado</div>
+        <div class="ok" id="dIcon" aria-hidden="true">…</div>
+        <div class="mono" id="dHead">Falta só carregar em enviar no WhatsApp</div>
         <div class="code" id="dCode">TL-0000</div>
         <p class="small" id="dWhen"></p>
         <ul id="dLines"></ul>
-        <p class="small">Mostra este código ao balcão. Pagas ao levantar.</p>
-        <button class="pill pink" type="button" id="newOrder">Nova encomenda</button>
+        <div id="dWait">
+          <p class="small">Abrimos o WhatsApp com a mensagem pronta. Só fica feito depois de a enviares.</p>
+          <div class="d-acts"><button class="pill pink" type="button" id="dSent">Já enviei ✓</button><button class="pill" type="button" id="dAgain">Abrir o WhatsApp de novo</button></div>
+          <button class="d-back" type="button" id="dBack">← Voltar ao carrinho</button>
+        </div>
+        <div id="dOk" hidden>
+          <p class="small">Mostra este código ao balcão. Pagas ao levantar.</p>
+          <button class="pill pink" type="button" id="newOrder">Nova encomenda</button>
+        </div>
       </div>
     </div>
   </div>
