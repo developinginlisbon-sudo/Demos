@@ -195,7 +195,7 @@
 
   /* eventos full-bleed */
   .ev{position:relative; color:#fff; padding:clamp(90px, 16vw, 170px) var(--pad); overflow:hidden; text-align:center}
-  .ev .bg{position:absolute; inset:0; background:url(ig/sala-luz.jpg) center 35%/cover}
+  .ev .bg{position:absolute; inset:0; background:url(ig/sala-luz.webp) center 35%/cover}
   .ev .bg::after{content:""; position:absolute; inset:0; background:linear-gradient(#1b130e, rgba(27,19,14,0) 90px), radial-gradient(120% 90% at 50% 50%, rgba(10,25,23,.55), rgba(10,25,23,.85))}
   .ev > *:not(.bg){position:relative}
   .ev h2{--c:#fff}

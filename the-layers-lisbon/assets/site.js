@@ -87,6 +87,13 @@
       es.forEach(function(e){ if (e.isIntersecting){ if (vid.paused && !userPaused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) vid.play().catch(function(){}); } else if (!vid.paused) vid.pause(); });
     }, {threshold:0}).observe(vid);
     vt.addEventListener('click', function(){ userPaused = vid.paused; });
+    /* fontes do vídeo só depois da página carregar: abre mais rápido */
+    var loadVid = function(){
+      vid.querySelectorAll('source[data-src]').forEach(function(s){ s.src = s.getAttribute('data-src'); s.removeAttribute('data-src'); });
+      vid.preload = 'auto'; vid.load();
+      if (!userPaused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && vid.getBoundingClientRect().bottom > 0) vid.play().catch(function(){});
+    };
+    if (document.readyState === 'complete') setTimeout(loadVid, 200); else addEventListener('load', function(){ setTimeout(loadVid, 200); });
     }
   }
 
