@@ -749,3 +749,48 @@
     .hero-txt{padding:60px 56px 30px}
   }
   .spinner{display:none !important}
+
+  /* ===== autocolantes recortados (die-cut) ===== */
+  .stk{--bg:var(--yellow); --fg:var(--ink); position:relative; display:inline-grid; place-items:center; align-content:center; text-align:center; color:var(--fg); line-height:1; vertical-align:middle; flex:none;
+    filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(2px 3px 0 rgba(20,19,18,.25))}
+  .stk b{font:800 13px/1 var(--disp); text-transform:uppercase; letter-spacing:.01em; position:relative; z-index:1}
+  .stk i{font:400 19px/.9 "Layers Script", cursive; color:var(--orange); transform:rotate(-7deg); position:relative; z-index:1}
+  /* selo postal com picotado */
+  .stk.stamp{width:72px; height:80px; border:6px solid transparent; padding:2px; gap:1px;
+    background:linear-gradient(var(--bg) 0 0) padding-box, radial-gradient(circle, #0000 3px, var(--bg) 3.5px) -4.5px -4.5px/9px 9px border-box; transform:rotate(-6deg)}
+  .stk.stamp::after{content:""; position:absolute; inset:3px; border:1.5px dashed rgba(20,19,18,.6)}
+  .stk.stamp b{font-size:18px}
+  .stk.stamp.pk{--bg:var(--pink)} .stk.stamp.pk i{color:var(--ink)}
+  /* bilhete com recortes */
+  .stk.ticket{--bg:var(--pink); height:46px; padding:0 22px; gap:4px; border-radius:6px; transform:rotate(3deg);
+    background:radial-gradient(circle at 0 50%, #0000 8px, var(--bg) 8.5px) left/51% 100% no-repeat, radial-gradient(circle at 100% 50%, #0000 8px, var(--bg) 8.5px) right/51% 100% no-repeat}
+  .stk.ticket::after{content:""; position:absolute; inset:5px 13px; border:1.5px dashed rgba(20,19,18,.5); border-radius:3px}
+  .stk.ticket b{font-size:12.5px; white-space:nowrap}
+  .stk.ticket small{font:700 7.5px/1 var(--mono); letter-spacing:.22em; text-transform:uppercase; position:relative; z-index:1}
+  /* selo redondo com texto a girar */
+  .stk.seal{--bg:var(--orange); --fg:#fff; width:82px; height:82px; border-radius:50%; background:var(--bg); transform:rotate(-8deg)}
+  .stk.seal svg{position:absolute; inset:0; width:100%; height:100%; animation:spin 20s linear infinite}
+  .stk.seal text{font:700 8.6px var(--mono); letter-spacing:1.6px; text-transform:uppercase; fill:#fff}
+  .stk.seal::after{content:""; position:absolute; inset:21px; border:1.5px dashed rgba(255,255,255,.85); border-radius:50%}
+  .stk.seal b{font-size:17px; color:#fff}
+  .gotit .ph .stk{position:absolute; right:-10px; top:-22px; z-index:2}
+  .srow .stk{transform:scale(.82) rotate(-4deg)} .srow .stk.ticket{transform:scale(.82) rotate(3deg)}
+  .mf-head .stk{margin:0 4px}
+  @media (max-width:420px){ .mf-head .stk{transform:scale(.78)} .mf-head .stk.seal{transform:scale(.78) rotate(-8deg)} }
+  @media (prefers-reduced-motion:reduce){ .stk.seal svg{animation:none} }
+
+  /* hero: branco pérola e vídeo a acabar em onda */
+  .hero-card{background:#fbf8f3; overflow:visible}
+  .hero{position:relative; z-index:2}
+  .hero-media{border:0; border-radius:0;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V90C88 97 77 99 64 95C50 91 37 87 23 92C13 95 6 97 0 95Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V90C88 97 77 99 64 95C50 91 37 87 23 92C13 95 6 97 0 95Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+  .hero-media .vid-toggle{bottom:auto}
+  .vid-toggle{z-index:4}
+  @media (min-width:900px){
+    .hero-media{margin:0 0 -64px 0}
+    .vid-toggle{top:auto; bottom:110px}
+  }
+  .srow .trk > span.stk{display:inline-grid; gap:1px; padding-right:0; margin-right:28px; font:inherit; color:var(--fg); text-transform:none; letter-spacing:0}
+  .srow .trk > span.stk.ticket{gap:4px}
+  .stk i{text-transform:none; letter-spacing:0}
