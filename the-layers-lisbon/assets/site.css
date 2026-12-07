@@ -7,7 +7,7 @@
   @font-face{font-family:"Layers Round"; src:url(fonts/nunito-800.woff2) format("woff2"); font-weight:300 900; font-display:swap}
   :root{
     /* paleta do cartaz “Your daily layers” */
-    --paper:#fae8d1; --paper-2:#f3dcc0; --ink:#141312; --ink-2:#5d5247;
+    --paper:#fcf7f0; --paper-2:#f1e9de; --ink:#141312; --ink-2:#5d5247;
     --teal:#3a7548; --teal-2:#2b5a37; --teal-3:#4a8658;
     --orange:#f87154; --pink:#f2a3c3; --yellow:#f5cd59; --lilac:#9084b3; --saucer:#aea3cf; --green:#3a7548; --blue:#4b93c2; --red:#b3191b;
     --line:rgba(28,27,25,.14);
@@ -873,3 +873,43 @@
   @media (max-width:699px){ .cc{max-width:380px} .cut{padding:5px 5px 16px} .cut::before{width:42px; margin-left:-21px; height:14px} }
   .cc .pill{display:flex; align-items:center; justify-content:center; height:auto; padding:11px 14px; width:auto; bottom:9%; color:#fff; font:700 clamp(9px, 1.6vw, 11px)/1 var(--mono); letter-spacing:.16em; text-transform:uppercase; white-space:nowrap; box-shadow:none; z-index:4}
   @media (max-width:699px){ .cc .pill{bottom:15%; left:2%; padding:9px 11px} .cc .stk.ticket{left:auto; right:6%} }
+
+  /* ===== ronda: menos enfeite, mais recorte ===== */
+  /* 1: sem sublinhado ondulado */
+  .ulink, .ulink:hover{background:none; border-bottom:0; padding-bottom:0}
+
+  /* 2: faixas em branco, letras azul / branco alternadas */
+  .stripes{border-top:2px solid var(--ink); border-bottom:2px solid var(--ink)}
+  .srow{background:#fff}
+  .srow.band2{background:#f1ece4; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink)}
+  .srow .trk > span{color:var(--blue)}
+  .srow .lb{color:var(--blue)}
+  .srow .lw{color:#fff; -webkit-text-stroke:1.6px var(--blue); paint-order:stroke fill}
+  .srow img{background:#fff}
+
+  /* 3: estado com ícone em vez da bola */
+  .dot, .dot.on, .chipline .dot{width:17px; height:17px; border-radius:0; box-shadow:none; animation:none; background:#9a958c;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M235.54%2C150.21a104.84%2C104.84%2C0%2C0%2C1-37%2C52.91A104%2C104%2C0%2C0%2C1%2C32%2C120%2C103.09%2C103.09%2C0%2C0%2C1%2C52.88%2C57.48a104.84%2C104.84%2C0%2C0%2C1%2C52.91-37%2C8%2C8%2C0%2C0%2C1%2C10%2C10%2C88.08%2C88.08%2C0%2C0%2C0%2C109.8%2C109.8%2C8%2C8%2C0%2C0%2C1%2C10%2C10Z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M235.54%2C150.21a104.84%2C104.84%2C0%2C0%2C1-37%2C52.91A104%2C104%2C0%2C0%2C1%2C32%2C120%2C103.09%2C103.09%2C0%2C0%2C1%2C52.88%2C57.48a104.84%2C104.84%2C0%2C0%2C1%2C52.91-37%2C8%2C8%2C0%2C0%2C1%2C10%2C10%2C88.08%2C88.08%2C0%2C0%2C0%2C109.8%2C109.8%2C8%2C8%2C0%2C0%2C1%2C10%2C10Z'/%3E%3C/svg%3E") center/contain no-repeat}
+  .dot.on, .chipline .dot.on{background:var(--orange); animation:sip 2.4s var(--ease) infinite; transform-origin:50% 90%;
+    -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M208%2C80H32a8%2C8%2C0%2C0%2C0-8%2C8v48a96.3%2C96.3%2C0%2C0%2C0%2C32.54%2C72H32a8%2C8%2C0%2C0%2C0%2C0%2C16H208a8%2C8%2C0%2C0%2C0%2C0-16H183.46a96.59%2C96.59%2C0%2C0%2C0%2C27-40.09A40%2C40%2C0%2C0%2C0%2C248%2C128v-8A40%2C40%2C0%2C0%2C0%2C208%2C80Zm24%2C48a24%2C24%2C0%2C0%2C1-17.2%2C23%2C95.78%2C95.78%2C0%2C0%2C0%2C1.2-15V97.38A24%2C24%2C0%2C0%2C1%2C232%2C120ZM112%2C56V24a8%2C8%2C0%2C0%2C1%2C16%2C0V56a8%2C8%2C0%2C0%2C1-16%2C0Zm32%2C0V24a8%2C8%2C0%2C0%2C1%2C16%2C0V56a8%2C8%2C0%2C0%2C1-16%2C0ZM80%2C56V24a8%2C8%2C0%2C0%2C1%2C16%2C0V56a8%2C8%2C0%2C0%2C1-16%2C0Z'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M208%2C80H32a8%2C8%2C0%2C0%2C0-8%2C8v48a96.3%2C96.3%2C0%2C0%2C0%2C32.54%2C72H32a8%2C8%2C0%2C0%2C0%2C0%2C16H208a8%2C8%2C0%2C0%2C0%2C0-16H183.46a96.59%2C96.59%2C0%2C0%2C0%2C27-40.09A40%2C40%2C0%2C0%2C0%2C248%2C128v-8A40%2C40%2C0%2C0%2C0%2C208%2C80Zm24%2C48a24%2C24%2C0%2C0%2C1-17.2%2C23%2C95.78%2C95.78%2C0%2C0%2C0%2C1.2-15V97.38A24%2C24%2C0%2C0%2C1%2C232%2C120ZM112%2C56V24a8%2C8%2C0%2C0%2C1%2C16%2C0V56a8%2C8%2C0%2C0%2C1-16%2C0Zm32%2C0V24a8%2C8%2C0%2C0%2C1%2C16%2C0V56a8%2C8%2C0%2C0%2C1-16%2C0ZM80%2C56V24a8%2C8%2C0%2C0%2C1%2C16%2C0V56a8%2C8%2C0%2C0%2C1-16%2C0Z'/%3E%3C/svg%3E")}
+  .hero .chipline .dot.on{background:var(--yellow)}
+  @keyframes sip{0%,70%,100%{transform:rotate(0)} 80%{transform:rotate(-12deg)} 90%{transform:rotate(6deg)}}
+  @media (prefers-reduced-motion:reduce){ .dot.on{animation:none} }
+
+  /* 5: atalhos como separadores de pasta */
+  .jump{gap:0 4px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; border-bottom:2px solid var(--ink); padding:10px 2px 0; margin-bottom:34px}
+  .jump::-webkit-scrollbar{display:none}
+  .jump a, .jump a:nth-child(odd), .jump a:nth-child(even){flex:none; transform:none; border:2px solid var(--ink); border-bottom:0; border-radius:12px 12px 0 0; padding:12px 16px 10px; background:var(--c, #fff); white-space:nowrap; position:relative; top:0; transition:top .2s var(--ease), padding .2s var(--ease)}
+  .jump a:nth-child(1){--c:var(--yellow)} .jump a:nth-child(2){--c:var(--pink)} .jump a:nth-child(3){--c:#c9c0e0} .jump a:nth-child(4){--c:#a9d0ea}
+  @media (hover:hover){ .jump a:hover{background:var(--c); border-style:solid; padding-bottom:16px; margin-top:-6px} }
+
+  /* 6: cartões sem desenhos, vantagens em talão */
+  .ohead{height:62px}
+  .perks-o{display:grid; gap:0; margin:4px 0 20px}
+  .perks-o span, .perks-o span:nth-child(n){display:flex; align-items:baseline; gap:8px; transform:none; border:0; border-bottom:1.5px dotted var(--ink); border-radius:0; background:none; padding:9px 0 7px; font:700 10.5px/1 var(--mono); letter-spacing:.14em}
+  .perks-o span::after{content:"✓"; margin-left:auto; font:800 14px/1 var(--disp); color:var(--orange)}
+
+  /* 7: linha preta a separar a prova */
+  .pv{border-top:2px solid var(--ink); border-bottom:2px solid var(--ink)}
+  .srow:not(.band2) .trk > span{display:inline-block; padding:0 .45em; white-space:pre}
+  .srow:not(.band2) .trk > span i.sc{display:inline-block; margin:0 .1em}
