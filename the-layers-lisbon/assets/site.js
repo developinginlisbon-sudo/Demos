@@ -318,7 +318,7 @@
   }
   PV.forEach(function(d, i){
     var dish = typeof d[0] === 'string' ? MENU[d[0]] : d[0], li = document.createElement('li');
-    li.innerHTML = '<button class="pv-t" type="button" aria-pressed="false" aria-label="' + dish.n + '"><img src="assets/menu/' + d[1] + '.jpg" alt="" loading="lazy">' + (i % 5 === 2 ? '<span class="tg">' + d[2] + '</span>' : '') + '</button>';
+    li.innerHTML = '<button class="pv-t" type="button" aria-pressed="false" aria-label="' + dish.n + '"><img src="assets/menu/' + d[1] + '.webp" alt="" loading="lazy" decoding="async">' + (i % 5 === 2 ? '<span class="tg">' + d[2] + '</span>' : '') + '</button>';
     var t = li.firstChild;
     t.addEventListener('click', function(){ pvShow(i, t); });
     t.addEventListener('mouseenter', function(){ if (matchMedia('(hover:hover) and (min-width:900px)').matches) pvShow(i, t); });
