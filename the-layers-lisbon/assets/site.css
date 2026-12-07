@@ -954,3 +954,45 @@
   @media (hover:hover){ .stp .sub:hover, .stp.on .add:hover{background:var(--yellow)} }
   .stp.on{overflow:hidden; padding:2px; gap:2px}
   .stp.on .sub, .stp.on .add{width:30px; height:30px; border-radius:5px}
+
+  /* ===== Mimo: seis fontes feitas à mão ===== */
+  @font-face{font-family:"MimoNotes"; src:url(fonts/mimo/MimoNotes-Regular.woff2) format("woff2"); font-weight:400; font-style:normal; font-display:swap}
+  @font-face{font-family:"MimoScratch"; src:url(fonts/mimo/MimoScratch-Regular.woff2) format("woff2"); font-weight:400; font-style:normal; font-display:swap}
+  @font-face{font-family:"MimoGoop"; src:url(fonts/mimo/MimoGoop-Regular.woff2) format("woff2"); font-weight:400; font-style:normal; font-display:swap}
+  @font-face{font-family:"MimoBounce"; src:url(fonts/mimo/MimoBounce-Regular.woff2) format("woff2"); font-weight:400; font-style:normal; font-display:swap}
+  @font-face{font-family:"MimoBubbleOutline"; src:url(fonts/mimo/MimoBubbleOutline-Regular.woff2) format("woff2"); font-weight:400; font-style:normal; font-display:swap}
+  @font-face{font-family:"MimoScratchOutline"; src:url(fonts/mimo/MimoScratchOutline-Regular.woff2) format("woff2"); font-weight:400; font-style:normal; font-display:swap}
+  :root{--m-notes:"MimoNotes", var(--disp); --m-scratch:"MimoScratch", var(--disp); --m-goop:"MimoGoop", var(--disp); --m-bounce:"MimoBounce", var(--disp); --m-bubble:"MimoBubbleOutline", var(--disp); --m-scro:"MimoScratchOutline", var(--disp)}
+  .o, .tag, .sc, .stk i, .srow .lb, .srow .lw, .pc-b b, .cc .scr, .cc .pill, .ocard h3{font-weight:400; font-style:normal; font-synthesis:none}
+
+  /* contornos verdadeiros em vez de traço CSS */
+  .o{font-family:var(--m-bubble); -webkit-text-stroke:0; color:var(--c, var(--ink)); letter-spacing:.01em}
+  .story h2 .o, .hs h2 .o{color:var(--lilac)}
+  .hero h1 .o{color:var(--ink)}
+  h3.d.o{font-size:clamp(30px, 5vw, 44px); color:var(--orange)}
+
+  /* etiquetas: notas escritas à mão em vez de cápsulas */
+  .tag, .tag.or, .tag.gr{clip-path:none; background:none; padding:0 0 0 6px; border-radius:0; display:inline-block; vertical-align:-.1em;
+    font-family:var(--m-scratch); font-size:21px; line-height:1; letter-spacing:.02em; color:#d9578f; transform:rotate(-5deg)}
+  .tag::before{content:"\2190\00a0"; font-family:var(--m-notes); font-size:.85em}
+  .tag.or{color:var(--orange)} .tag.gr{color:#3d8c4f; transform:rotate(4deg)}
+
+  /* escrita à mão no lugar do script */
+  .sc{font-family:var(--m-scratch); font-size:1.05em; letter-spacing:.02em}
+  .stk i{font-family:var(--m-scratch); font-size:17px; letter-spacing:.02em}
+
+  /* faixas: letras cheias e em contorno a alternar */
+  .srow .lb{font-family:var(--m-goop); color:var(--blue); letter-spacing:.01em}
+  .srow .lw{font-family:var(--m-bubble); color:var(--blue); -webkit-text-stroke:0}
+  .srow:not(.band2) .trk > span{font-size:clamp(28px, 4.6vw, 46px)}
+
+  /* cartões e colagem */
+  .pc-b b{font-family:var(--m-goop); letter-spacing:.01em}
+  .cc .scr{font-family:var(--m-scratch); font-size:clamp(24px, 4vw, 32px)}
+  .cc .pill{font-family:var(--m-notes); font-size:clamp(15px, 2.2vw, 19px); letter-spacing:.06em}
+  .ocard h3{font-family:var(--m-bounce); font-size:clamp(24px, 2.4vw, 30px); letter-spacing:.01em; line-height:1.05}
+  .cc .scr{right:5%; top:5%; font-size:clamp(18px, 2.6vw, 24px); color:var(--ink); transform:rotate(-6deg); text-align:center; line-height:.95}
+  .stk.stamp i{font-size:13px; letter-spacing:.06em; margin-bottom:1px}
+  .srow .trk > span i.sc{font-family:var(--m-goop); font-weight:400}
+  .menu-ov nav a{font-family:var(--m-scro); font-weight:400; font-synthesis:none; -webkit-text-stroke:0; color:var(--ink); letter-spacing:.01em}
+  .menu-ov nav a:hover, .menu-ov nav a:focus-visible{font-family:var(--m-goop)}
