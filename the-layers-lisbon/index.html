@@ -136,7 +136,9 @@
   .story h2 .o{-webkit-text-stroke-color:var(--lilac)}
   .story .txt{max-width:560px; margin:34px auto 0; display:grid; gap:14px; color:var(--ink-2); font-size:16px}
   .story .txt b{color:var(--ink)}
-  .cup{width:min(62vw, 250px); height:auto; margin:0 auto 34px; display:block; overflow:visible}
+  .cup{width:min(66vw, 280px); height:auto; margin:0 auto 38px; display:block}
+  .art-card{background:#fff; border:1.5px solid var(--ink); border-radius:32px; box-shadow:8px 8px 0 var(--ink)}
+  .story .cup{transform:rotate(-3deg)}
   .cup .steam path{animation:steam 3.2s ease-in-out infinite; transform-box:fill-box; transform-origin:bottom}
   .cup .steam path:nth-child(2){animation-delay:.6s} .cup .steam path:nth-child(3){animation-delay:1.2s}
   @keyframes steam{0%{opacity:0; transform:translateY(10px) scaleY(.6)}40%{opacity:1}100%{opacity:0; transform:translateY(-14px) scaleY(1.1)}}
@@ -258,8 +260,8 @@
   .pz-steam path{animation:steam 3s ease-in-out infinite; transform-box:fill-box; transform-origin:bottom}
   .pz-steam path:nth-child(2){animation-delay:1s}
   /* slow mornings */
-  .pz-plate .art{max-width:460px; width:88%; justify-self:end; margin-right:-6%}
-  .pz-plate .plate{transform-origin:210px 200px; transform:rotate(-40deg) scale(.8); opacity:0; transition:transform 1.4s var(--ease), opacity .8s ease}
+  .pz-plate .art{max-width:460px; width:88%; justify-self:end; margin-right:8px}
+  .pz-plate .plate{width:100%; height:auto; display:block; transform-origin:center; transform:rotate(-40deg) scale(.8); opacity:0; transition:transform 1.4s var(--ease), opacity .8s ease}
   .pz-plate .art.in .plate{transform:none; opacity:1}
   .yolk{animation:yolk 4s ease-in-out infinite; transform-box:fill-box; transform-origin:center}
   @keyframes yolk{50%{transform:scale(1.06)}}
@@ -279,7 +281,7 @@
   }
   /* ---------- prato a prato (split) ---------- */
   .pv{display:grid; grid-template-columns:1fr; background:var(--yellow); position:relative}
-  .pv-panel{order:-1; position:sticky; top:0; z-index:5; background:#eef2ee; padding:84px var(--pad) 18px; border-bottom:1.5px solid var(--ink)}
+  .pv-panel{order:-1; position:sticky; top:0; z-index:5; background:#fff; padding:84px var(--pad) 18px; border-bottom:1.5px solid var(--ink)}
   .pv-bar{position:absolute; left:0; right:0; top:0; height:8px; display:flex; gap:6px}
   .pv-bar i{flex:1; background:repeating-linear-gradient(90deg, var(--c) 0 14px, transparent 14px 20px)}
   .pv-top{display:none}
@@ -318,7 +320,7 @@
     .pv-top a{color:var(--ink); text-decoration:none; text-align:center}
     .pv-top a:hover{color:var(--orange)}
     .pv-top img{height:30px}
-    .pv-doodle{display:block; width:min(80%, 460px); height:auto}
+    .pv-doodle{display:block; width:min(86%, 520px); height:auto}
     .pv-name{font-size:clamp(48px, 5.6vw, 92px); min-height:0; justify-content:center; text-align:center; margin-top:10px}
     .pv-ing{justify-content:center; max-width:520px; margin:22px auto 26px; min-height:0; font-size:11px}
     .pv-act{justify-content:center}
@@ -513,16 +515,7 @@
 
   <!-- HISTÓRIA -->
   <section class="s story center" id="historia">
-    <svg class="cup reveal" viewBox="0 0 320 250" role="img" aria-label="Ilustração de uma chávena verde com café, como no cartaz do The Layers">
-      <g class="steam" fill="none" stroke="#9084b3" stroke-width="5" stroke-linecap="round" opacity=".7">
-        <path d="M110 58 c-10 -14 10 -22 0 -38"/><path d="M150 52 c-10 -14 10 -22 0 -38"/><path d="M190 58 c-10 -14 10 -22 0 -38"/>
-      </g>
-      <ellipse cx="150" cy="226" rx="128" ry="18" fill="#aea3cf"/>
-      <path d="M256 96 a46 46 0 1 1 0 92 a46 46 0 1 1 0 -92z M256 120 a22 22 0 1 0 0 44 a22 22 0 1 0 0 -44z" fill="#3a7548" fill-rule="evenodd"/>
-      <path d="M38 88 C38 170 90 206 150 206 C210 206 262 170 262 88 Z" fill="#3a7548"/>
-      <rect x="110" y="196" width="80" height="30" fill="#3a7548"/>
-      <ellipse class="coffee" cx="150" cy="88" rx="112" ry="20" fill="#f87154"/>
-    </svg>
+    <img class="cup art-card reveal" src="assets/art/bebidas.webp" width="1100" height="1375" alt="Ilustração: matcha gelado com palhinha e uma chávena de espresso">
     <div class="eyebrow center mono reveal">A nossa história</div>
     <h2 class="d reveal"><span class="o">Uma história</span><span class="it">em camadas</span></h2>
     <div class="txt reveal">
@@ -597,20 +590,7 @@
       <p class="pz-sub reveal">Brunch at The Layers</p>
     </div>
     <div class="art reveal">
-      <svg viewBox="0 0 420 420" role="img" aria-label="Ilustração: prato verde com uma tosta, um ovo estrelado e duas folhas">
-        <ellipse cx="280" cy="370" rx="150" ry="46" fill="#aea3cf"/>
-        <g class="plate">
-          <circle cx="210" cy="200" r="176" fill="#386b46"/>
-          <g transform="translate(176 150) rotate(-45)">
-            <path d="M-96 8 A96 96 0 0 1 96 8 Z" fill="#fb6d41"/>
-            <path d="M-96 0 A96 96 0 0 1 96 0 Z" fill="#f5b72f"/>
-          </g>
-          <path class="leaf" d="M288 112 C300 80 330 72 342 70 C338 92 322 118 290 124Z" fill="#9bb969"/>
-          <path class="leaf" d="M300 140 C326 126 352 130 362 134 C350 152 322 164 298 150Z" fill="#9bb969"/>
-          <path d="M210 222 C228 178 290 180 312 214 C340 220 352 262 330 290 C318 320 280 330 250 318 C214 328 184 304 186 274 C168 256 186 228 210 222Z" fill="#fbefdc"/>
-          <circle class="yolk" cx="262" cy="262" r="40" fill="#f26a3d"/>
-        </g>
-      </svg>
+      <img class="plate art-card" src="assets/art/prato.webp" width="1100" height="1100" alt="Ilustração: prato com ovo estrelado, tosta com rúcula e tomate">
     </div>
   </section>
 
@@ -623,20 +603,7 @@
         <img src="assets/logo-the-layers.png" alt="The Layers">
         <a href="#visitar">Visitar<br>a casa</a><a href="#eventos">Eventos<br>&amp; pop-ups</a>
       </div>
-      <svg class="pv-doodle" viewBox="0 0 460 300" fill="none" stroke="#141312" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <!-- fatia de bolo em camadas -->
-        <path d="M40 200 L150 150 L150 230 L40 262 Z"/><path d="M40 200 C60 196 100 176 150 150"/><path d="M42 226 L150 190"/><path d="M42 246 L150 212"/><path d="M150 150 L196 170 L196 246 L150 230"/><path d="M82 168 c-4 -14 8 -22 14 -12"/>
-        <!-- chávena -->
-        <path d="M232 150 h96 c-2 48 -18 74 -48 74 s-46 -26 -48 -74 z"/><path d="M328 166 c22 -4 30 22 6 34 c-6 3 -12 4 -16 4"/><path d="M216 236 c28 10 100 10 128 0"/><path d="M262 132 c-10 -14 10 -22 0 -38"/><path d="M290 128 c-10 -14 10 -22 0 -38"/>
-        <!-- croissant -->
-        <path d="M352 82 c20 -34 72 -34 92 0 c-10 4 -20 2 -26 -6 c-6 14 -26 18 -40 10 c-8 8 -20 4 -26 -4z"/><path d="M390 58 l6 24"/><path d="M412 56 l-2 26"/>
-        <!-- ovo estrelado -->
-        <path d="M60 70 c10 -30 60 -34 74 -8 c18 6 16 36 -4 42 c-14 18 -56 16 -66 0 c-20 -4 -20 -28 -4 -34z"/><circle cx="96" cy="78" r="14"/>
-        <!-- laranja -->
-        <circle cx="400" cy="210" r="38"/><path d="M400 172 v76 M362 210 h76 M374 184 l52 52 M426 184 l-52 52"/>
-        <!-- grão de café -->
-        <ellipse cx="242" cy="66" rx="22" ry="30" transform="rotate(35 242 66)"/><path d="M226 86 c14 -6 4 -22 16 -30 s8 -18 18 -24"/>
-      </svg>
+      <img class="pv-doodle" src="assets/art/latte-tosta.webp" width="1100" height="733" alt="" aria-hidden="true">
       <div class="pv-info">
         <div class="pv-when" id="pvWhen">Prato a prato · toca numa foto</div>
         <h2 class="pv-name" id="pvName">Escolhe uma camada.</h2>
