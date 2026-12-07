@@ -794,3 +794,16 @@
   .srow .trk > span.stk{display:inline-grid; gap:1px; padding-right:0; margin-right:28px; font:inherit; color:var(--fg); text-transform:none; letter-spacing:0}
   .srow .trk > span.stk.ticket{gap:4px}
   .stk i{text-transform:none; letter-spacing:0}
+
+  /* grelha partilhada: barra e hero alinhados */
+  @media (min-width:900px){
+    .bar{grid-template-columns:var(--bar) repeat(6, minmax(0, 1fr))}
+    .bar .logo{padding:0 12px}
+    .bar .logo img{max-width:100%; height:auto; max-height:28px}
+    .bar .status{padding:0 10px; white-space:nowrap}
+    .hero-card{grid-template-columns:calc(var(--bar) + (100% - var(--bar)) / 2) 1fr}
+    .hero-media{margin:0 0 -64px -2px; border-left:2px solid var(--ink)}
+  }
+  @media (min-width:900px) and (max-width:1199px){
+    .bar .st-l{display:none} .bar .st-s{display:inline}
+  }
