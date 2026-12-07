@@ -1336,3 +1336,15 @@
   .visit .map .addr-chip{left:7%; right:7%; bottom:8%}
   .visit .info{--fr:url(art/frames/sk1.webp); padding:clamp(34px, 4vw, 48px)}
   .pz-ph-l .pz-pic{--fr:url(art/frames/sk2.webp); --fm:url(art/frames/sk2-fill.webp)}
+  /* telemovel: no lugar do "aberto", um botao de encomendar */
+  @media (max-width:899px){
+    .bar .status{display:none}
+    .bar .mbtn{order:0} .bar .logo{order:1} .bar .lang{order:3}
+    .bar .lnk[href$="#encomendar"]{display:flex; order:2; align-items:center; justify-content:center; gap:7px; padding:0 16px; background:var(--pink); color:var(--ink); font:800 11.5px/1 var(--disp); letter-spacing:.08em; text-transform:uppercase; white-space:nowrap}
+    .bar .lnk[href$="#encomendar"]::after{content:"→"; font-weight:800}
+    .bar .lnk[href$="#encomendar"]:active{background:var(--yellow)}
+  }
+  @media (max-width:359px){ .bar .lnk[href$="#encomendar"]{padding:0 10px; font-size:10.5px} .bar .lnk[href$="#encomendar"]::after{display:none} }
+  .pz-ph .pz-txt{background-image:url(art/frames/sk3.webp); padding:26px 30px}
+  .ocard{min-width:0; max-width:100%}
+  .pz-ph .pz-txt{padding:32px 36px 32px 60px}
