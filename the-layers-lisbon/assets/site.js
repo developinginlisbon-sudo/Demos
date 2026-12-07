@@ -100,7 +100,7 @@
     var checkBuf = function(){
       if (vReady) return;
       var d = vid.duration, b = vid.buffered, end = b.length ? b.end(b.length - 1) : 0;
-      if (vid.readyState >= 4 || (d && end >= Math.min(d - 0.2, 6))){ vReady = true; tryPlay(); }
+      if (d && end >= Math.min(d - 0.2, 3.5)){ vReady = true; tryPlay(); }
     };
     ['progress','canplaythrough','loadeddata'].forEach(function(ev){ vid.addEventListener(ev, checkBuf); });
     /* rede de segurança (iOS pode não encher o buffer sem play) */
