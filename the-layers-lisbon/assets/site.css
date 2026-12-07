@@ -996,3 +996,7 @@
   .srow .trk > span i.sc{font-family:var(--m-goop); font-weight:400}
   .menu-ov nav a{font-family:var(--m-scro); font-weight:400; font-synthesis:none; -webkit-text-stroke:0; color:var(--ink); letter-spacing:.01em}
   .menu-ov nav a:hover, .menu-ov nav a:focus-visible{font-family:var(--m-goop)}
+  /* faixas: uma só cor quente, igual nas letras cheias e em contorno */
+  .srow .lb, .srow .lw, .srow .trk > span{color:#e9583a}
+  .srow .trk > span i.sc{color:var(--ink) !important}
+  .stk.stamp i{color:var(--ink)}
