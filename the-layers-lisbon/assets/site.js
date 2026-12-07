@@ -104,7 +104,9 @@
     };
     ['progress','canplaythrough','loadeddata'].forEach(function(ev){ vid.addEventListener(ev, checkBuf); });
     /* rede de segurança (iOS pode não encher o buffer sem play) */
-    vid.addEventListener('loadeddata', function(){ setTimeout(function(){ if (!vReady){ vReady = true; tryPlay(); } }, 2500); }, {once:true});
+    var force = function(){ if (!vReady){ vReady = true; tryPlay(); } };
+    vid.addEventListener('suspend', function(){ if (vid.readyState >= 2) setTimeout(function(){ if (vid.networkState !== 2) force(); }, 300); });
+    vid.addEventListener('loadeddata', function(){ setTimeout(force, 9000); }, {once:true});
     vid.addEventListener('waiting', function(){ if (!vReady) vid.pause(); });
     new IntersectionObserver(function(es){
       es.forEach(function(e){ vInView = e.isIntersecting; if (e.isIntersecting) tryPlay(); else if (!vid.paused) vid.pause(); });
