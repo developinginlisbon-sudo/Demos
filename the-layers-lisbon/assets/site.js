@@ -125,8 +125,9 @@
   document.querySelectorAll('[data-add]').forEach(function(li){
     var id = li.getAttribute('data-add'), it = MENU[id]; if (!it) return;
     var buy = document.createElement('div'); buy.className = 'buy';
-    buy.innerHTML = '<span class="price">' + eur(it.p) + '</span><button class="add" type="button" aria-label="Adicionar ' + it.n + '">+</button>';
+    buy.innerHTML = '<span class="price">' + eur(it.p) + '</span><div class="stp"><button class="sub" type="button" aria-label="Tirar um ' + it.n + '">−</button><span class="q" aria-live="polite"></span><button class="add" type="button" aria-label="Adicionar ' + it.n + '">+</button></div>';
     li.appendChild(buy);
+    buy.querySelector('.sub').addEventListener('click', function(){ add(id, -1); });
     buy.querySelector('.add').addEventListener('click', function(){ add(id, 1); this.classList.remove('pop'); void this.offsetWidth; this.classList.add('pop'); });
   });
 
@@ -143,7 +144,7 @@
     fab.classList.toggle('show', n > 0 && !body.classList.contains('cart-open'));
     document.querySelectorAll('[data-add]').forEach(function(li){
       var b = li.querySelector('.add'); if (!b) return; var q = cart[li.getAttribute('data-add')] || 0;
-      b.classList.toggle('has', q > 0); b.innerHTML = q > 0 ? '<span class="q">' + q + '</span>' : '+';
+      li.querySelector('.stp').classList.toggle('on', q > 0); li.querySelector('.stp .q').textContent = q > 0 ? q : '';
     });
     var ul = document.getElementById('lines'); ul.innerHTML = '';
     Object.keys(cart).forEach(function(k){
