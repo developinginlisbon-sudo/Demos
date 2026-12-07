@@ -1074,3 +1074,26 @@
     .pv:not(.picked) .pv-when{font:400 26px/1 var(--m-scratch); letter-spacing:.02em; text-transform:uppercase}
     .pv:not(.picked) .pv-when::before{content:"← "}
   }
+
+  /* parede: texturas (grão estático, sem custo de animação) */
+  :root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  /* 1 · feltro com grão e moldura de carvalho com veios */
+  .fr.f1{border:11px solid transparent; border-radius:10px;
+    background:var(--grain) padding-box, repeating-linear-gradient(180deg, #1d1c1b 0 6px, #111 6px 8px) padding-box,
+      var(--grain) border-box, repeating-linear-gradient(92deg, #b98b5b 0 3px, #a8794a 3px 5px, #c49868 5px 9px, #ad7f50 9px 11px) border-box}
+  /* 2 · acrílico fumado com reflexo e grão */
+  .fr.f2{background:linear-gradient(125deg, rgba(255,255,255,.10) 0 18%, transparent 34%), var(--grain), radial-gradient(120% 90% at 50% 40%, #2a1d30, #160f19)}
+  /* 3 · papel de riso: grão, meio-tom e vinco */
+  .fr.f3{background:linear-gradient(90deg, transparent 49.6%, rgba(20,19,18,.06) 50%, transparent 50.4%), radial-gradient(rgba(248,113,84,.22) 1px, transparent 1.4px) 0 0/7px 7px, var(--grain), linear-gradient(180deg, #f7d66d, #f0c548)}
+  /* 4 · passe-partout com fibra e moldura de nogueira */
+  .fr.f4{border:12px solid transparent;
+    background:var(--grain) padding-box, radial-gradient(circle, #fffdf8, #f3ede3) padding-box,
+      var(--grain) border-box, repeating-conic-gradient(from 10deg, #3a2a20 0 4deg, #2a1e17 4deg 7deg, #453226 7deg 11deg) border-box;
+    box-shadow:inset 0 0 0 1px rgba(20,19,18,.25), inset 0 2px 6px rgba(20,19,18,.18), 0 18px 30px -16px rgba(20,19,18,.5)}
+  :root{--grain-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .fr.f3{background:linear-gradient(90deg, transparent 49.6%, rgba(20,19,18,.06) 50%, transparent 50.4%), radial-gradient(rgba(248,113,84,.18) 1px, transparent 1.4px) 0 0/7px 7px, var(--grain-l), linear-gradient(180deg, #f7d66d, #f0c548)}
+  .fr.f4{background:var(--grain-l) padding-box, radial-gradient(circle, #fffdf8, #f3ede3) padding-box,
+      var(--grain) border-box, repeating-conic-gradient(from 10deg, #3a2a20 0 4deg, #2a1e17 4deg 7deg, #453226 7deg 11deg) border-box}
+  .fr.f1{background:var(--grain-l) padding-box, repeating-linear-gradient(180deg, #1d1c1b 0 6px, #111 6px 8px) padding-box,
+      var(--grain-l) border-box, repeating-linear-gradient(92deg, #b98b5b 0 3px, #a8794a 3px 5px, #c49868 5px 9px, #ad7f50 9px 11px) border-box}
+  .fr.f2{background:linear-gradient(125deg, rgba(255,255,255,.10) 0 18%, transparent 34%), var(--grain-l), radial-gradient(120% 90% at 50% 40%, #2a1d30, #160f19)}
