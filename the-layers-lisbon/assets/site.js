@@ -433,7 +433,7 @@
     a.classList.add('notranslate');
     a.onclick = function(e){ e.preventDefault(); go(l); };
   });
-  document.querySelectorAll('.srow, .logo, .bp-route, .bp-q').forEach(function(x){ x.classList.add('notranslate'); });
+  document.querySelectorAll('.srow, .logo, .bp-route, .bp-q, .dd q').forEach(function(x){ x.classList.add('notranslate'); });
   if (cur !== 'pt'){
     document.documentElement.lang = cur;
     var CARTA = {en:'Menu', es:'Carta', fr:'Carte', de:'Speisekarte', it:'Menù'};
@@ -502,6 +502,15 @@
     fix(); addEventListener('load', function(){ fix(); setTimeout(fix, 300); setTimeout(fix, 900); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fix);
   }
+  /* link para a propria pagina (sem #): sobe ao topo de imediato, sem recarregar */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented || a.target === '_blank') return;
+    var u = new URL(a.getAttribute('href'), location.href);
+    if (u.origin !== location.origin || u.pathname !== location.pathname || u.hash) return;
+    e.preventDefault();
+    if (document.body.classList.contains('menu-open')) document.getElementById('menuBtn').click();
+    window.scrollTo({top: 0, behavior: 'auto'});
+  });
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href*="#"]'); if (!a || e.defaultPrevented) return;
     var u = new URL(a.getAttribute('href'), location.href);
@@ -509,8 +518,8 @@
     var id = decodeURIComponent(u.hash.slice(1)); if (!document.getElementById(id)) return;
     e.preventDefault(); history.pushState(null, '', u.hash);
     var b = document.body;
-    if (b.classList.contains('menu-open')){ document.getElementById('menuBtn').click(); setTimeout(function(){ go(id, true); }, 60); }
-    else go(id, true);
+    if (b.classList.contains('menu-open')){ document.getElementById('menuBtn').click(); setTimeout(function(){ go(id, false); }, 60); }
+    else go(id, false);
   });
 })();
 

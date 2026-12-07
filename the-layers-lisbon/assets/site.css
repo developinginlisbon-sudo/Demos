@@ -1377,3 +1377,17 @@
   .visit .map .addr-chip strong{color:var(--ink)}
   .visit .map .addr-chip .ulink{color:var(--orange)}
   @media (max-width:600px){ .visit .map .addr-chip{border-width:9px; border-image-width:9px; padding:4px 8px; bottom:6%; left:6%; right:6%} .visit .map .addr-chip strong{font-size:12px; line-height:1.3} .visit .map .addr-chip .ulink{font-size:10px; margin-top:4px} }
+  .wall h2 .x, .wall h2 .x .ch{color:#fff}
+  .dd q{max-width:100%; overflow-wrap:break-word; hyphens:auto}
+  /* fotos do cabecalho cabem sempre no ecra */
+  @media (min-width:900px){ .mix{height:min(clamp(420px, 46vw, 640px), calc(100svh - var(--bar) - 150px)); min-height:380px} }
+  /* sem deslizes estranhos ao mudar de pagina: o JS so anima as ancoras da mesma pagina */
+  html{scroll-behavior:auto}
+  /* paredes: cada moldura do tamanho da coluna, texto proporcional a moldura (cabe em qualquer lingua) */
+  .frames > .dd{min-width:0; width:100%; height:auto; container-type:inline-size; box-sizing:border-box}
+  .dd q{font-size:clamp(14px, 10.5cqw, 30px)}
+  .dd .sc{font-size:clamp(12px, 7.5cqw, 22px)}
+  .d-hatch q{font-size:clamp(13px, 9cqw, 26px)} .d-hatch .sc{font-size:clamp(11px, 6.2cqw, 17px)}
+  .dd small{font-size:clamp(7px, 3.4cqw, 10px)}
+  @media (min-width:900px){ .dd q{font-size:clamp(14px, 12.5cqw, 32px)} .d-hatch q{font-size:clamp(13px, 10.5cqw, 28px)} }
+  .dd q{hyphens:manual; -webkit-hyphens:manual; overflow-wrap:normal; text-wrap:balance} @media (min-width:900px){ .d-stack q{font-size:clamp(14px, 11cqw, 30px)} }
