@@ -418,22 +418,30 @@
   }
 })();
 
-/* idiomas: o site original é em português; os outros abrem a mesma página pelo Google Tradutor */
+/* idiomas: o site é escrito em português; as outras 5 línguas são traduzidas na própria página (Google), sem sair do site */
 (function(){
-  var ORIG = 'developinginlisbon-sudo.github.io', host = location.hostname, inTr = /\.translate\.goog$/.test(host);
-  var cur = inTr ? (new URLSearchParams(location.search).get('_x_tr_tl') || 'pt') : 'pt';
-  function url(l){
-    var path = location.pathname, hash = location.hash;
-    if (l === 'pt') return inTr ? 'https://' + ORIG + path + hash : path + hash;
-    var tHost = ORIG.replace(/-/g, '--').replace(/\./g, '-') + '.translate.goog';
-    path = '/Demos/the-layers-lisbon' + path.replace(/^.*\/the-layers-lisbon/, '');
-    return 'https://' + tHost + path + '?_x_tr_sl=pt&_x_tr_tl=' + l + '&_x_tr_hl=' + l + hash;
+  var m = document.cookie.match(/googtrans=\/pt\/([a-z]{2})/), cur = m ? m[1] : 'pt';
+  function setCookie(v){
+    var exp = v ? '' : ';expires=Thu, 01 Jan 1970 00:00:00 GMT', h = location.hostname;
+    document.cookie = 'googtrans=' + (v || '') + ';path=/' + exp;
+    if (h.indexOf('.') > 0) document.cookie = 'googtrans=' + (v || '') + ';path=/;domain=.' + h.split('.').slice(-2).join('.') + exp;
   }
+  function go(l){ if (l === cur) return; setCookie(l === 'pt' ? '' : '/pt/' + l); location.reload(); }
   document.querySelectorAll('[data-lang]').forEach(function(a){
-    var l = a.getAttribute('data-lang'); a.href = url(l);
+    var l = a.getAttribute('data-lang'); a.href = '#';
     if (l === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-    a.translate = false; a.classList.add('notranslate');
+    a.classList.add('notranslate');
+    a.onclick = function(e){ e.preventDefault(); go(l); };
   });
+  document.querySelectorAll('.srow, .logo, .bp-route, .bp-q').forEach(function(x){ x.classList.add('notranslate'); });
+  if (cur !== 'pt'){
+    document.documentElement.lang = cur;
+    var CARTA = {en:'Menu', es:'Carta', fr:'Carte', de:'Speisekarte', it:'Menù'};
+    document.querySelectorAll('.bar .lnk[href="menu.html"]').forEach(function(a){ a.textContent = CARTA[cur]; a.classList.add('notranslate'); });
+    window.gtInit = function(){ new google.translate.TranslateElement({pageLanguage:'pt', includedLanguages:'en,es,fr,de,it', autoDisplay:false}, 'gtEl'); };
+    var d = document.createElement('div'); d.id = 'gtEl'; d.hidden = true; document.body.appendChild(d);
+    var sc = document.createElement('script'); sc.src = 'https://translate.google.com/translate_a/element.js?cb=gtInit'; sc.async = true; document.body.appendChild(sc);
+  }
   var b = document.getElementById('langBtn'), ul = document.getElementById('langList');
   if (!b) return;
   document.getElementById('langCur').textContent = cur.toUpperCase();
