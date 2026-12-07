@@ -1421,3 +1421,15 @@
   @media (max-width:899px){ .hero-txt h1 .o{-webkit-text-stroke:.085em #fff; paint-order:stroke fill; letter-spacing:.04em} }
   @media (max-width:899px){ .hero-txt h1 .o{-webkit-text-stroke:.13em #fff; text-shadow:none; filter:drop-shadow(0 2px 8px rgba(0,0,0,.45)); letter-spacing:.07em} }
   @media (max-width:899px){ .hero-txt h1 .o{font-family:MimoBounce, var(--m-bubble); -webkit-text-stroke:0; letter-spacing:.02em; filter:none; text-shadow:0 2px 14px rgba(0,0,0,.5), 0 1px 2px rgba(0,0,0,.35)} }
+  /* barra: o aviso nunca passa da sua celula */
+  .bar .status{min-width:0; overflow:hidden}
+  .bar .status .st-l{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
+  /* parede no telemovel: texto da moldura em estrela afastado dos bicos */
+  @media (max-width:899px){ .d-zig{padding:20% 17%} .d-zig q{font-size:clamp(12px, 9.5cqw, 28px)} .d-zig small{max-width:100%; font-size:clamp(6.5px, 3cqw, 9px); letter-spacing:.08em} }
+  /* titulos dos cartazes nunca alargam a pagina (linguas com palavras longas) */
+  .pz-ph > div, .pz > div{min-width:0; max-width:100%}
+  .pz-h{max-width:100%; overflow-wrap:break-word}
+  @media (max-width:899px){ .pz-h{font-size:clamp(34px, 11vw, 64px)} .pz-ph{grid-template-columns:minmax(0, 1fr) !important} }
+  /* palavras compridas (alemao) partem com hifen em vez de alargar a pagina */
+  #temos li, #temos li b{overflow-wrap:break-word; hyphens:auto; -webkit-hyphens:auto; max-width:100%}
+  #temos ul{max-width:100%; min-width:0}

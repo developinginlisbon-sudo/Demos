@@ -28,9 +28,21 @@
     var txt = day ? 'Aberto · até às 17h' : bar ? 'Bar aberto · até às 22h' : (t.h < 9 ? 'Abre hoje às 9h' : 'Abre amanhã às 9h');
     var open = day || bar;
     ['dot','dot2'].forEach(function(id){ var d = $(id); if (d) d.classList.toggle('on', open); });
-    $('statusTxt').textContent = txt;
-    if ($('statusS')) $('statusS').textContent = day ? 'Aberto' : bar ? 'Bar aberto' : 'Fechado';
-    if ($('statusTxt2')) $('statusTxt2').textContent = open ? txt : 'Todos os dias · 9h–17h';
+    var short = day ? 'Aberto' : bar ? 'Bar aberto' : 'Fechado', every = 'Todos os dias · 9h–17h';
+    /* traduzido por nos (curto), para caber na barra em qualquer lingua */
+    var lm = document.cookie.match(/googtrans=\/pt\/([a-z]{2})/), L = lm ? lm[1] : 'pt';
+    var T = {
+      en:{'Aberto · até às 17h':'Open · until 5pm','Bar aberto · até às 22h':'Bar open · until 10pm','Abre hoje às 9h':'Opens today 9am','Abre amanhã às 9h':'Opens tomorrow 9am','Aberto':'Open','Bar aberto':'Bar open','Fechado':'Closed','Todos os dias · 9h–17h':'Every day · 9am–5pm'},
+      es:{'Aberto · até às 17h':'Abierto · hasta 17h','Bar aberto · até às 22h':'Bar abierto · hasta 22h','Abre hoje às 9h':'Abre hoy 9h','Abre amanhã às 9h':'Abre mañana 9h','Aberto':'Abierto','Bar aberto':'Bar abierto','Fechado':'Cerrado','Todos os dias · 9h–17h':'Todos los días · 9h–17h'},
+      fr:{'Aberto · até às 17h':'Ouvert · jusqu’à 17h','Bar aberto · até às 22h':'Bar ouvert · jusqu’à 22h','Abre hoje às 9h':'Ouvre à 9h','Abre amanhã às 9h':'Ouvre demain 9h','Aberto':'Ouvert','Bar aberto':'Bar ouvert','Fechado':'Fermé','Todos os dias · 9h–17h':'Tous les jours · 9h–17h'},
+      de:{'Aberto · até às 17h':'Offen · bis 17 Uhr','Bar aberto · até às 22h':'Bar offen · bis 22 Uhr','Abre hoje às 9h':'Öffnet heute 9 Uhr','Abre amanhã às 9h':'Öffnet morgen 9 Uhr','Aberto':'Offen','Bar aberto':'Bar offen','Fechado':'Zu','Todos os dias · 9h–17h':'Täglich · 9–17 Uhr'},
+      it:{'Aberto · até às 17h':'Aperto · fino alle 17','Bar aberto · até às 22h':'Bar aperto · fino alle 22','Abre hoje às 9h':'Apre oggi alle 9','Abre amanhã às 9h':'Apre domani alle 9','Aberto':'Aperto','Bar aberto':'Bar aperto','Fechado':'Chiuso','Todos os dias · 9h–17h':'Tutti i giorni · 9–17'}
+    }[L];
+    function tr(x){ return T && T[x] || x; }
+    ['statusTxt','statusS','statusTxt2'].forEach(function(id){ if ($(id)) $(id).classList.add('notranslate'); });
+    $('statusTxt').textContent = tr(txt);
+    if ($('statusS')) $('statusS').textContent = tr(short);
+    if ($('statusTxt2')) $('statusTxt2').textContent = tr(open ? txt : every);
     $('clock').textContent = 'São ' + String(t.h).padStart(2,'0') + ':' + t.m + ' em Lisboa · ' + (open ? 'estamos abertos' : 'voltamos às 9h');
     var hrs = $('hrs'); if (!hrs) return;
     hrs.querySelector('[data-k="day"]').classList.toggle('today', day);
