@@ -277,6 +277,55 @@
     .pz-pink .art{order:2}
     .pz-see{grid-template-columns:.8fr 1.2fr 1fr}
   }
+  /* ---------- prato a prato (split) ---------- */
+  .pv{display:grid; grid-template-columns:1fr; background:var(--yellow); position:relative}
+  .pv-panel{order:-1; position:sticky; top:0; z-index:5; background:#eef2ee; padding:84px var(--pad) 18px; border-bottom:1.5px solid var(--ink)}
+  .pv-bar{position:absolute; left:0; right:0; top:0; height:8px; display:flex; gap:6px}
+  .pv-bar i{flex:1; background:repeating-linear-gradient(90deg, var(--c) 0 14px, transparent 14px 20px)}
+  .pv-top{display:none}
+  .pv-name{font-family:var(--disp); font-weight:800; text-transform:uppercase; letter-spacing:-.02em; line-height:.92; font-size:clamp(28px, 8vw, 40px); margin:0; min-height:1.84em; display:flex; align-items:flex-end}
+  .pv-ing{display:flex; flex-wrap:wrap; gap:4px 18px; margin:10px 0 12px; padding:0; list-style:none; font:600 10.5px/1.5 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-2); min-height:3em}
+  .pv-act{display:flex; align-items:center; gap:14px}
+  .pv-price{font-family:var(--disp); font-weight:800; font-size:22px}
+  .pv-act .pill{padding:11px 18px}
+  .pv-act .pill[hidden]{display:none}
+  .pv-when{font:600 10px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--teal-2, var(--green))}
+  .pv-doodle{display:none}
+  .pv-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:8px; list-style:none; margin:0}
+  .pv-t{position:relative; aspect-ratio:1/1.08; border-radius:26px; overflow:hidden; cursor:pointer; background:var(--paper-2); border:0; padding:0; display:block; width:100%}
+  .pv-t img{width:100%; height:100%; object-fit:cover; transform:scale(1.14); transition:filter .35s, transform .6s var(--ease)}
+  .pv-t:hover img, .pv-t[aria-pressed="true"] img{transform:scale(1.2)}
+  .pv-t[aria-pressed="true"]{outline:3px solid var(--ink); outline-offset:-3px}
+  .pv-t .tg{position:absolute; left:10px; bottom:10px; font:600 9.5px var(--mono); letter-spacing:.12em; text-transform:uppercase; background:var(--paper); border-radius:999px; padding:5px 9px}
+  .pv-t.more{background:var(--pink); display:grid; place-items:center; text-align:center; color:var(--ink); text-decoration:none}
+  .pv-t.more span{font-family:var(--disp); font-weight:800; text-transform:uppercase; font-size:20px; line-height:1}
+  .pv-t.more small{display:block; margin-top:10px; font:600 10px var(--mono); letter-spacing:.14em}
+  .sticker{position:absolute; z-index:6; width:104px; height:104px; border-radius:50%; background:var(--blue); color:var(--ink); display:grid; place-items:center; text-align:center; font:600 9.5px/1.35 var(--mono); letter-spacing:.12em; text-transform:uppercase; text-decoration:none; transform:rotate(-14deg); transition:transform .4s var(--ease)}
+  .sticker:hover{transform:rotate(4deg) scale(1.06)}
+  .pv .sticker{right:16px; bottom:-52px}
+  .yum{position:fixed; z-index:80; left:0; top:0; width:84px; height:84px; margin:-42px 0 0 -42px; border-radius:50%; background:var(--lilac); color:var(--ink); display:grid; place-items:center; font:700 10px var(--mono); letter-spacing:.12em; text-transform:uppercase; pointer-events:none; opacity:0; transform:scale(.4); transition:opacity .2s, transform .3s var(--ease)}
+  .yum.on{opacity:1}
+  @media (hover:hover) and (min-width:900px){
+    .pv-grid:hover .pv-t:hover img{filter:blur(7px)}
+  }
+  @media (min-width:900px){
+    .pv{grid-template-columns:1fr 1fr}
+    .pv-grid{grid-column:1; grid-row:1} .pv-panel{grid-column:2; grid-row:1}
+    .pv-grid{grid-template-columns:repeat(3,1fr); gap:10px; padding:10px; order:1}
+    .pv-panel{order:2; height:100vh; height:100svh; border-bottom:0; border-left:1.5px solid var(--ink); padding:0 4vw; display:flex; flex-direction:column; justify-content:center; text-align:center; align-items:center}
+    .pv-bar{top:auto; bottom:0}
+    .pv-top{display:flex; position:absolute; top:0; left:0; right:0; justify-content:space-between; align-items:center; padding:92px 3vw 0; font:600 10.5px/1.25 var(--mono); letter-spacing:.14em; text-transform:uppercase}
+    .pv-top a{color:var(--ink); text-decoration:none; text-align:center}
+    .pv-top a:hover{color:var(--orange)}
+    .pv-top img{height:30px}
+    .pv-doodle{display:block; width:min(80%, 460px); height:auto}
+    .pv-name{font-size:clamp(48px, 5.6vw, 92px); min-height:0; justify-content:center; text-align:center; margin-top:10px}
+    .pv-ing{justify-content:center; max-width:520px; margin:22px auto 26px; min-height:0; font-size:11px}
+    .pv-act{justify-content:center}
+    .pv.picked .pv-doodle{display:none}
+    .pv:not(.picked) .pv-info{display:none}
+    .pv .sticker{position:sticky; grid-column:1/-1; grid-row:1; justify-self:center; align-self:start; top:calc(50vh - 56px); margin-top:40vh; width:112px; height:112px; z-index:7}
+  }
   /* ---------- encomendas ---------- */
   .buy{display:flex; flex-direction:column; align-items:flex-end; gap:8px}
   .add{width:36px; height:36px; border-radius:50%; border:1.5px solid var(--ink); background:transparent; cursor:pointer; font:800 18px/1 var(--disp); display:grid; place-items:center; transition:background .2s, transform .2s var(--ease)}
@@ -564,6 +613,41 @@
       </svg>
     </div>
   </section>
+
+  <!-- PRATO A PRATO (split) -->
+  <section class="pv" id="provar" aria-label="A carta, prato a prato">
+    <ul class="pv-grid" id="pvGrid"></ul>
+    <div class="pv-panel" aria-live="polite">
+      <div class="pv-top">
+        <a href="#carta">Ver a<br>carta</a><a href="#encomendar">Encomendar<br>take-away</a>
+        <img src="assets/logo-the-layers.png" alt="The Layers">
+        <a href="#visitar">Visitar<br>a casa</a><a href="#eventos">Eventos<br>&amp; pop-ups</a>
+      </div>
+      <svg class="pv-doodle" viewBox="0 0 460 300" fill="none" stroke="#141312" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <!-- fatia de bolo em camadas -->
+        <path d="M40 200 L150 150 L150 230 L40 262 Z"/><path d="M40 200 C60 196 100 176 150 150"/><path d="M42 226 L150 190"/><path d="M42 246 L150 212"/><path d="M150 150 L196 170 L196 246 L150 230"/><path d="M82 168 c-4 -14 8 -22 14 -12"/>
+        <!-- chávena -->
+        <path d="M232 150 h96 c-2 48 -18 74 -48 74 s-46 -26 -48 -74 z"/><path d="M328 166 c22 -4 30 22 6 34 c-6 3 -12 4 -16 4"/><path d="M216 236 c28 10 100 10 128 0"/><path d="M262 132 c-10 -14 10 -22 0 -38"/><path d="M290 128 c-10 -14 10 -22 0 -38"/>
+        <!-- croissant -->
+        <path d="M352 82 c20 -34 72 -34 92 0 c-10 4 -20 2 -26 -6 c-6 14 -26 18 -40 10 c-8 8 -20 4 -26 -4z"/><path d="M390 58 l6 24"/><path d="M412 56 l-2 26"/>
+        <!-- ovo estrelado -->
+        <path d="M60 70 c10 -30 60 -34 74 -8 c18 6 16 36 -4 42 c-14 18 -56 16 -66 0 c-20 -4 -20 -28 -4 -34z"/><circle cx="96" cy="78" r="14"/>
+        <!-- laranja -->
+        <circle cx="400" cy="210" r="38"/><path d="M400 172 v76 M362 210 h76 M374 184 l52 52 M426 184 l-52 52"/>
+        <!-- grão de café -->
+        <ellipse cx="242" cy="66" rx="22" ry="30" transform="rotate(35 242 66)"/><path d="M226 86 c14 -6 4 -22 16 -30 s8 -18 18 -24"/>
+      </svg>
+      <div class="pv-info">
+        <div class="pv-when" id="pvWhen">Prato a prato · toca numa foto</div>
+        <h2 class="pv-name" id="pvName">Escolhe uma camada.</h2>
+        <ul class="pv-ing" id="pvIng"><li>Brunch até ao fecho</li><li>Café de especialidade</li></ul>
+        <div class="pv-act"><span class="pv-price" id="pvPrice"></span><button class="pill ink" type="button" id="pvAdd" hidden>Adicionar +</button></div>
+      </div>
+      <div class="pv-bar" aria-hidden="true"><i style="--c:#7bd36a"></i><i style="--c:var(--orange)"></i><i style="--c:var(--pink)"></i><i style="--c:var(--lilac)"></i><i style="--c:var(--blue)"></i><i style="--c:var(--green)"></i></div>
+    </div>
+    <a class="sticker" href="#encomendar">Bolos para<br>o escritório?<br><br>Clica aqui</a>
+  </section>
+  <div class="yum" id="yum" aria-hidden="true">Que bom!</div>
 
   <!-- CARTA -->
   <section class="s" id="carta">
@@ -1089,6 +1173,57 @@
     er.style.color = 'var(--green)'; er.textContent = 'Pedido enviado. Respondemos com o preço e a confirmação.';
   });
   render();
+
+  /* prato a prato */
+  var PV = [
+    ['twist','twist','Brunch',['Omelete enrolada','Brioche tostado','Verdes','Pickles da casa']],
+    ['salmon','salmao','Brunch',['Salmão curado','Ricotta','Endro','Alcaparras']],
+    ['matcha','pv-matcha','Frio',['Matcha batido','Leite','Muito gelo']],
+    ['ovos','ovos','Brunch',['Ovos cozidos','Abacate','Fruta','Pão de fermentação lenta']],
+    ['icedlatte','d-iced-latte','Frio',['Espresso duplo','Leite gelado']],
+    ['salada','salada','Brunch',['Feijão branco','Molho verde','Tomate','Cebola em pickle']],
+    ['icedtea','d-iced-tea','Frio',['Chá de laranja','Laranja desidratada']],
+    ['granola','granola','Brunch',['Iogurte','Granola crocante','Pêssego','Maracujá']],
+    ['picante','pv-picante','Da estação',['Frutos vermelhos','Malagueta','Gelo']],
+    ['coldbrew','pv-cold-brew','Frio',['Extração a frio','12 horas','Suave']],
+    [{n:'Tuna tataki', p:'16€'},'tuna','Sex–Sáb · noite',['Atum selado','Legumes coloridos','Fatiado fino']],
+    [{n:'Cocktails', p:'desde 10€'},'cocktail','Sex–Sáb · noite',['Negroni','Margarita','Lychee gin tónico']],
+    [{n:'Amêndoa picante', p:'5€'},'amendoa','Sex–Sáb · noite',['Amêndoa tostada','Chili']],
+    [{n:'Vinho a copo', p:'desde 7,5€'},'spritz','Sex–Sáb · noite',['Branco','Pét-nat','Tinto','Laranja']]
+  ];
+  var pvGrid = document.getElementById('pvGrid'), pvSec = document.getElementById('provar'), pvCur = null;
+  function pvShow(i, tile){
+    var d = PV[i], dish = typeof d[0] === 'string' ? MENU[d[0]] : d[0];
+    pvSec.classList.add('picked');
+    document.getElementById('pvWhen').textContent = d[2];
+    document.getElementById('pvName').textContent = dish.n;
+    document.getElementById('pvIng').innerHTML = d[3].map(function(x){ return '<li>' + x + '</li>'; }).join('');
+    document.getElementById('pvPrice').textContent = typeof dish.p === 'number' ? eur(dish.p) : dish.p;
+    var b = document.getElementById('pvAdd'); b.hidden = typeof d[0] !== 'string'; pvCur = typeof d[0] === 'string' ? d[0] : null;
+    pvGrid.querySelectorAll('.pv-t').forEach(function(t){ t.setAttribute('aria-pressed', t === tile); });
+  }
+  PV.forEach(function(d, i){
+    var dish = typeof d[0] === 'string' ? MENU[d[0]] : d[0], li = document.createElement('li');
+    li.innerHTML = '<button class="pv-t" type="button" aria-pressed="false" aria-label="' + dish.n + '"><img src="assets/menu/' + d[1] + '.jpg" alt="" loading="lazy">' + (i % 5 === 2 ? '<span class="tg">' + d[2] + '</span>' : '') + '</button>';
+    var t = li.firstChild;
+    t.addEventListener('click', function(){ pvShow(i, t); });
+    t.addEventListener('mouseenter', function(){ if (matchMedia('(hover:hover) and (min-width:900px)').matches) pvShow(i, t); });
+    pvGrid.appendChild(li);
+  });
+  var more = document.createElement('li');
+  more.innerHTML = '<a class="pv-t more" href="#carta"><div><span>E muito<br>mais</span><small>A carta completa ↓</small></div></a>';
+  pvGrid.appendChild(more);
+  document.getElementById('pvAdd').onclick = function(){ if (pvCur){ add(pvCur, 1); this.textContent = 'Adicionado ✓'; var b = this; setTimeout(function(){ b.textContent = 'Adicionar +'; }, 1200); } };
+  /* autocolante que segue o cursor */
+  var yum = document.getElementById('yum');
+  if (matchMedia('(hover:hover)').matches){
+    pvGrid.addEventListener('mousemove', function(e){
+      var on = !!e.target.closest('.pv-t:not(.more)');
+      yum.classList.toggle('on', on);
+      yum.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px) scale(' + (on ? 1 : .4) + ') rotate(-10deg)';
+    });
+    pvGrid.addEventListener('mouseleave', function(){ yum.classList.remove('on'); });
+  }
 
   /* deck de fotos */
   var slides = [
