@@ -94,17 +94,29 @@
     }, {rootMargin:'120px 0px'});
     document.querySelectorAll('.spinner, .srow, .pz, .band').forEach(function(el){ offIO.observe(el); });
     if (vid){
-    var userPaused = false;
+    var userPaused = false, vReady = false, vInView = true;
+    /* só arranca com folga no buffer: nunca começa e depois trava */
+    var tryPlay = function(){ if (vReady && vInView && vid.paused && !userPaused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) vid.play().catch(function(){}); };
+    var checkBuf = function(){
+      if (vReady) return;
+      var d = vid.duration, b = vid.buffered, end = b.length ? b.end(b.length - 1) : 0;
+      if (vid.readyState >= 4 || (d && end >= Math.min(d - 0.2, 6))){ vReady = true; tryPlay(); }
+    };
+    ['progress','canplaythrough','loadeddata'].forEach(function(ev){ vid.addEventListener(ev, checkBuf); });
+    /* rede de segurança (iOS pode não encher o buffer sem play) */
+    vid.addEventListener('loadeddata', function(){ setTimeout(function(){ if (!vReady){ vReady = true; tryPlay(); } }, 2500); }, {once:true});
+    vid.addEventListener('waiting', function(){ if (!vReady) vid.pause(); });
     new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting){ if (vid.paused && !userPaused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) vid.play().catch(function(){}); } else if (!vid.paused) vid.pause(); });
+      es.forEach(function(e){ vInView = e.isIntersecting; if (e.isIntersecting) tryPlay(); else if (!vid.paused) vid.pause(); });
     }, {threshold:0}).observe(vid);
     vt.addEventListener('click', function(){ userPaused = vid.paused; });
     /* fontes do vídeo: versão leve no telemóvel */
     var loadVid = function(){
       var mob = window.matchMedia('(max-width:899px)').matches;
       vid.querySelectorAll('source[data-src]').forEach(function(s){ var u = s.getAttribute('data-src'); s.src = mob ? u.replace('hero.', 'hero-m.') : u; s.removeAttribute('data-src'); });
+      /* telemóvel: H.264 primeiro (descodificado pelo hardware, sem engasgos) */
+      if (mob){ var m4 = vid.querySelector('source[type="video/mp4"]'); if (m4) vid.insertBefore(m4, vid.firstChild); }
       vid.preload = 'auto'; vid.load();
-      if (!userPaused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && vid.getBoundingClientRect().bottom > 0) vid.play().catch(function(){});
     };
     /* começa já (não espera pelas outras imagens): o poster é o 1.º frame, a passagem é invisível */
     loadVid();
