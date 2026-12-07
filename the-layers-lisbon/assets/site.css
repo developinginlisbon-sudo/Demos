@@ -1003,3 +1003,9 @@
   .srow .lb, .srow .lw, .srow .trk > span{color:#df7c86}
   .poster img{display:block; width:100%; height:auto}
   .srow img{box-sizing:content-box; width:auto}
+  /* desenho recortado à mão, colado com fita */
+  .cutout{position:relative; display:block; transform:rotate(-4deg)}
+  .cutout img{filter:drop-shadow(1px 2px 0 rgba(20,19,18,.12)) drop-shadow(6px 10px 14px rgba(20,19,18,.18))}
+  .cutout::before, .cutout::after{content:""; position:absolute; z-index:2; width:86px; height:24px; background:rgba(245,205,89,.75)}
+  .cutout::before{top:2%; left:30%; transform:rotate(-12deg)}
+  .cutout::after{bottom:8%; right:6%; transform:rotate(28deg); background:rgba(242,163,195,.8)}
