@@ -1398,3 +1398,16 @@
   .stp.on .sub, .stp.on .add{width:36px; height:36px}
   /* separadores da carta: sombra a indicar que ha mais para o lado */
   @media (max-width:699px){ .menu-frame .tabs, .tabs{-webkit-mask:linear-gradient(90deg, #000 85%, transparent); mask:linear-gradient(90deg, #000 85%, transparent)} .tabs.at-end{-webkit-mask:none; mask:none} }
+  /* telemovel: video de ponta a ponta, o texto sobe e come o fim do video (que desvanece para o fundo) */
+  @media (max-width:899px){
+    .hero-media{margin:0; height:64svh; border:0; border-radius:0;
+      -webkit-mask:linear-gradient(180deg, #000 58%, rgba(0,0,0,.55) 78%, transparent 100%); mask:linear-gradient(180deg, #000 58%, rgba(0,0,0,.55) 78%, transparent 100%)}
+    .hero-media::after{background:none}
+    .hero-txt{margin-top:-130px; position:relative; z-index:3; padding-top:0}
+  }
+  @media (max-width:899px){
+    .hero-media{-webkit-mask:linear-gradient(180deg, #000 52%, rgba(0,0,0,.45) 76%, transparent 96%); mask:linear-gradient(180deg, #000 52%, rgba(0,0,0,.45) 76%, transparent 96%)}
+    .hero-txt{margin-top:-120px}
+    .hero-txt h1 .o{color:#fff; -webkit-text-fill-color:#fff; filter:drop-shadow(0 2px 10px rgba(251,248,243,.9))}
+  }
+  .jump a:focus-visible, .jump a:nth-child(n):focus-visible{outline:2px solid var(--ink); outline-offset:3px}

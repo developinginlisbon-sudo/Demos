@@ -489,7 +489,9 @@
   function off(){ var b = document.querySelector('.bar'); return (b ? b.getBoundingClientRect().height : 64) + 12; }
   function go(id, smooth){
     var t = id && document.getElementById(id); if (!t) return false;
-    var y = t.getBoundingClientRect().top + scrollY - off();
+    var ty = 0, tf = getComputedStyle(t).transform;
+    if (tf && tf !== 'none' && window.DOMMatrix) ty = new DOMMatrix(tf).m42;
+    var y = t.getBoundingClientRect().top - ty + scrollY - off();
     window.scrollTo({top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto'});
     return true;
   }
