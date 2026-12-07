@@ -655,3 +655,73 @@
   .jump a:hover{background:var(--yellow); border-style:solid}
   #cakeForm{scroll-margin-top:90px}
   .ev{padding-top:clamp(130px, 18vw, 190px)}
+
+  /* ===== barra-esqueleto (substitui os botões soltos) ===== */
+  :root{--bar:58px}
+  html{scroll-padding-top:calc(var(--bar) + 12px)}
+  body{padding-top:calc(var(--bar) + env(safe-area-inset-top))}
+  .bar{position:fixed; z-index:60; top:0; left:0; right:0; padding-top:env(safe-area-inset-top); height:calc(var(--bar) + env(safe-area-inset-top)); display:grid; grid-template-columns:var(--bar) 1fr auto; background:var(--paper); border-bottom:2px solid var(--ink)}
+  .bar .cell{display:flex; align-items:center; justify-content:center; height:var(--bar); padding:0 16px; color:var(--ink); text-decoration:none; background:transparent; border:0; border-right:2px solid var(--ink); font:700 11px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; cursor:pointer; transition:background .2s}
+  .bar .cell:last-child{border-right:0}
+  @media (hover:hover){ .bar .cell:hover{background:var(--yellow)} }
+  .bar .mbtn{padding:0}
+  .bar .logo{border-right:2px solid var(--ink)}
+  .bar .logo img{height:22px; width:auto}
+  .bar .logo:hover{background:transparent}
+  .bar .logo:hover img{transform:rotate(-2deg) scale(1.04)}
+  .bar .logo img{transition:transform .25s var(--ease)}
+  .bar .lnk{display:none}
+  .bar .lnk[aria-current="page"]{background:var(--ink); color:var(--paper)}
+  .bar .status{gap:8px; padding:0 14px}
+  .bar .st-l{display:none}
+  .menu-open .bar .mbtn{background:var(--yellow)}
+  .menu-ov{padding-top:calc(var(--bar) + 40px)}
+  .menu-open .menu-ov{clip-path:circle(150% at 29px 29px)}
+  @media (min-width:900px){
+    :root{--bar:64px}
+    .bar{grid-template-columns:var(--bar) 1fr 1fr auto 1fr 1fr auto}
+    .bar .lnk{display:flex}
+    .bar .logo{padding:0 clamp(28px, 4vw, 64px)}
+    .bar .logo img{height:28px}
+    .bar .st-l{display:inline}
+    .bar .st-s{display:none}
+    .bar .status{padding:0 22px}
+  }
+
+  /* o hero pendura-se da barra */
+  .hero{padding:0 10px 10px}
+  .hero-card{min-height:calc(100svh - var(--bar) - 10px); border:2px solid var(--ink); border-top:0; border-radius:0 0 26px 26px}
+  .vid-toggle{top:14px}
+  .spinner{top:64px}
+  @media (min-width:900px){
+    .hero-txt{padding:80px 56px 56px}
+    .hero-media{margin:0 0 14px 0; border-radius:0 0 18px 0; border-left:2px solid var(--ink)}
+    .vid-toggle{top:auto}
+  }
+
+  /* outras páginas debaixo da barra */
+  .page-h{padding-top:clamp(56px, 9vw, 110px)}
+  .ev{padding-top:clamp(80px, 12vw, 140px)}
+  .pv-top{display:none !important}
+  .pv-panel{top:var(--bar); padding-top:18px}
+  @media (min-width:900px){ .pv-panel{height:calc(100vh - var(--bar))} }
+
+  /* telemóvel: menos texto */
+  @media (max-width:699px){
+    .hero p.lead, .hero .chipline, .spinner{display:none}
+    .hero h1{font-size:clamp(34px, 10.4vw, 48px)}
+    .hero h1 .o:nth-child(2){display:none}
+    .hero .ctas{margin-top:22px}
+    .hs-txt > div.reveal{display:none}
+    .hs h2{margin-bottom:6px}
+    .hs .hs-sign{margin:10px 0 22px}
+    .go-t span{display:none}
+    .go-card{grid-template-columns:72px 1fr auto; padding:10px 14px 10px 10px}
+    .irow > div:nth-child(n+3){display:none}
+    .pz-txt, .pz-sub, .carta-head p, .ig-head p, .wall .sub, .ev > p, .order-sec .pz-txt, .ocard > p:not(.small), .poster-cap, .visit .info > div:nth-child(n+3){display:none}
+    .items .item p{display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden}
+    .deck-copy .slide-t{font-size:15px}
+  }
+  .bar .status{border:0; box-shadow:none; border-radius:0; background:transparent}
+  main > section.s:first-child{padding-top:clamp(44px, 7vw, 80px)}
+  @media (max-width:699px){ .hero h1{font-size:clamp(28px, 8.6vw, 42px)} }

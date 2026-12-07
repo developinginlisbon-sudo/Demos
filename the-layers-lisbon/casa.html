@@ -17,14 +17,16 @@
 </head>
 <body data-page="casa">
 
-<!-- navegação flutuante -->
-<div class="fnav">
-  <button class="brand" id="menuBtn" aria-expanded="false" aria-controls="menuOv" aria-label="Abrir menu">
-    <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
-    <img src="assets/logo-sm.webp" alt="The Layers" width="480" height="105">
-  </button>
-  <a class="status mono" href="#visitar"><span class="dot" id="dot"></span><span id="statusTxt">Aberto hoje</span></a>
-</div>
+<!-- barra -->
+<header class="bar">
+  <button class="cell mbtn" id="menuBtn" aria-expanded="false" aria-controls="menuOv" aria-label="Abrir menu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <a class="cell lnk" href="menu.html">Carta</a>
+  <a class="cell lnk" href="menu.html#encomendar">Encomendar</a>
+  <a class="cell logo" href="index.html" aria-label="The Layers · início"><img src="assets/logo-sm.webp" alt="The Layers" width="480" height="105"></a>
+  <a class="cell lnk" href="eventos.html">Eventos</a>
+  <a class="cell lnk" aria-current="page" href="casa.html">A casa</a>
+  <a class="cell status mono" href="casa.html#visitar"><span class="dot" id="dot"></span><span class="st-l" id="statusTxt">Aberto hoje</span><span class="st-s" id="statusS">Aberto</span></a>
+</header>
 
 <div class="menu-ov" id="menuOv" aria-hidden="true">
   <nav aria-label="Páginas">

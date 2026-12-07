@@ -29,6 +29,7 @@
     var open = day || bar;
     ['dot','dot2'].forEach(function(id){ var d = $(id); if (d) d.classList.toggle('on', open); });
     $('statusTxt').textContent = txt;
+    if ($('statusS')) $('statusS').textContent = day ? 'Aberto' : bar ? 'Bar aberto' : 'Fechado';
     if ($('statusTxt2')) $('statusTxt2').textContent = open ? txt : 'Todos os dias · 9h–17h';
     $('clock').textContent = 'São ' + String(t.h).padStart(2,'0') + ':' + t.m + ' em Lisboa · ' + (open ? 'estamos abertos' : 'voltamos às 9h');
     var hrs = $('hrs'); if (!hrs) return;
