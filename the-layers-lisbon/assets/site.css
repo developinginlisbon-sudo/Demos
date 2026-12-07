@@ -1466,7 +1466,8 @@
   .card:nth-child(4n+3){--fr:url(art/frames/sk1.webp); --fm:url(art/frames/sk1-fill.webp)}
   /* telemovel: voltam os botoes de encomendar e as redes sociais na visita */
   @media (max-width:899px){ .visit .info > div:nth-child(n+3){display:block} }
-  /* "camada" (Escolhe a tua camada): tons suaves, quase monocromáticos */
-  #explorar .x{text-shadow:-.015em .015em 0 #e8a993, -.03em .03em 0 #e8a993, -.045em .045em 0 #e8a993, -.06em .06em 0 #e8a993, -.072em .072em 0 #e8a993, -.085em .085em 0 var(--ink)}
-  #explorar .x .ch{color:#f7d3c4}
-  #explorar .x .ch:nth-child(even){color:#f2c2af}
+  /* minimalista: palavras em destaque com corpo branco, contorno preto e sombra (sem arco-íris; o logo mantém as cores) */
+  .x{color:#fff; -webkit-text-stroke:.05em var(--ink); paint-order:stroke fill;
+     text-shadow:-.02em .02em 0 #d8cfc3, -.04em .04em 0 #d8cfc3, -.06em .06em 0 #d8cfc3, -.075em .075em 0 #d8cfc3, -.09em .09em 0 var(--ink)}
+  .x .ch{color:#fff}
+  .ocard::before{background:var(--ink)}
