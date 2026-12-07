@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch · Website The Layers</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f4ec; --grid:rgba(40,80,160,.07); --pen:#1f3f8f; --ink:#1b1b1b; --mute:#6b6b6b;
+    --hl:#ffe36e; --teal:#1f5a55; --orange:#f08a2c; --pink:#e98bb0;
+    --hand:"Caveat", cursive; --sans:"Archivo", system-ui, sans-serif; --mono:"JetBrains Mono", monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; color:var(--ink); font-family:var(--sans); line-height:1.45;
+    background:var(--paper);
+    background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:22px 22px;}
+  .wrap{max-width:1080px; margin:0 auto; padding:32px 18px 80px}
+  .mono{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase}
+  .hand{font-family:var(--hand); color:var(--pen)}
+  mark{background:linear-gradient(transparent 45%, var(--hl) 45% 88%, transparent 88%); color:inherit; padding:0 2px}
+
+  header.top{display:grid; gap:18px; margin-bottom:40px}
+  header.top h1{margin:0; font-weight:800; font-size:clamp(34px,7vw,64px); letter-spacing:-.04em; line-height:.95}
+  header.top h1 small{display:block; font-family:var(--hand); font-weight:700; color:var(--pen); font-size:.55em; letter-spacing:0; margin-top:8px}
+  .msg{background:#fff; border:2px solid var(--ink); border-radius:18px; padding:20px 22px; box-shadow:6px 6px 0 var(--ink); max-width:720px; font-size:15px}
+  .msg p{margin:0 0 10px}
+  .msg p:last-child{margin:0}
+  .msg .who{display:flex; align-items:center; gap:10px; margin-bottom:12px; color:var(--mute)}
+  .msg .who b{width:30px; height:30px; border-radius:50%; background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7); display:inline-block}
+
+  .promises{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px}
+  .chip{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; border:1.5px solid currentColor; border-radius:999px; padding:5px 10px; white-space:nowrap; background:#fff}
+  .c1{color:#b5361b} .c2{color:#1f6b45} .c3{color:#6a3fb5} .c4{color:#1f3f8f} .c5{color:#a8650c}
+
+  .legend{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:28px 0 8px}
+
+  .row{display:grid; grid-template-columns:1fr; gap:18px; padding:28px 0; border-top:2px dashed rgba(31,63,143,.25); align-items:start}
+  @media (min-width:820px){ .row{grid-template-columns:380px 1fr; gap:44px} }
+
+  /* phone wireframe block */
+  .wf{background:#fff; border:2px solid var(--ink); border-radius:22px; overflow:hidden; position:relative}
+  .wf .n{position:absolute; top:10px; left:10px; z-index:3; background:var(--ink); color:#fff; border-radius:999px; padding:3px 9px}
+  .ph{background:#ddd center/cover no-repeat; position:relative}
+  .ph::after{content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .box{border:1.5px dashed #9a9a9a; border-radius:10px; padding:10px; color:var(--mute); font-size:12px; text-align:center}
+  .line{height:8px; background:#e6e6e6; border-radius:4px; margin:6px 0}
+  .line.s{width:60%} .line.m{width:80%}
+  .btn{display:inline-block; border:1.5px solid var(--ink); border-radius:999px; padding:6px 12px; font-size:11px; font-weight:600; background:#fff}
+  .btn.d{background:var(--ink); color:#fff}
+  .btn.o{background:var(--orange); border-color:var(--orange); color:#fff}
+  .pad{padding:14px}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+  .strip{display:flex; gap:6px; overflow:hidden}
+  .strip .ph{flex:none; width:96px; aspect-ratio:9/13; border-radius:10px}
+  .wordmark{font-weight:800; letter-spacing:-.03em; line-height:.9}
+  .wordmark sup{font-size:.4em; font-weight:600; vertical-align:top; margin-right:2px; letter-spacing:0; position:relative; top:.25em}
+  .tabsw{display:flex; gap:6px; margin:10px 0}
+  .tabsw span{font-size:11px; border:1.5px solid var(--ink); border-radius:999px; padding:4px 10px}
+  .tabsw span.on{background:var(--ink); color:#fff}
+  .mi{display:flex; justify-content:space-between; font-size:12.5px; padding:6px 0; border-bottom:1px solid #eee}
+  .mi b{font-weight:600}
+
+  /* notes */
+  .note h2{margin:0 0 6px; font-size:24px; letter-spacing:-.02em}
+  .note .why{font-family:var(--hand); font-size:24px; line-height:1.15; color:var(--pen); margin:6px 0 12px}
+  .note ul{margin:8px 0 0; padding-left:18px; font-size:14.5px}
+  .note li{margin:4px 0}
+  .quote{border-left:4px solid var(--hl); background:#fffbe3; padding:8px 12px; margin:12px 0; font-size:13.5px; font-style:italic; border-radius:0 8px 8px 0}
+  .src{font-size:12px; color:var(--mute); margin-top:10px}
+  .arrow{font-family:var(--hand); color:var(--pen); font-size:20px}
+
+  .sitemap{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:12px 0 0}
+  .sitemap span{background:#fff; border:1.5px solid var(--ink); border-radius:8px; padding:6px 10px; font-size:12.5px; font-weight:600}
+  .sitemap i{font-style:normal; color:var(--pen); font-family:var(--hand); font-size:20px}
+
+  .next{background:var(--ink); color:#fff; border-radius:22px; padding:24px; margin-top:36px}
+  .next h2{margin:0 0 10px}
+  .next ol{margin:0; padding-left:20px}
+  .next li{margin:6px 0}
+  .next .hand{color:var(--hl)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="mono" style="color:var(--mute)">Developing in Lisbon · sketch v1 · dezembro 2026</div>
+  <h1>Website The Layers<small>— o sketch, antes do design final</small></h1>
+
+  <div class="msg">
+    <div class="who"><b></b><span class="mono">A mensagem que enviámos · DM Instagram</span></div>
+    <p>Olá equipa da The Layers! 👋 […] Adoramos o vosso conceito e toda a vibe do espaço (<mark>o café de especialidade, o brunch e os bolos em camadas</mark> estão incríveis!).</p>
+    <p>Reparámos que o único link disponível no perfil direciona diretamente para a <mark>Uber Eats</mark>, o que significa que acabam por depender de uma plataforma de terceiros em vez de terem um <mark>espaço digital 100% vosso</mark> para apresentar <mark>a marca</mark>, <mark>a filosofia</mark> e <mark>o menu completo</mark>. Já pensaram em ter um website próprio que centralize a vossa identidade e <mark>facilite a experiência dos clientes</mark>?</p>
+    <p>[…] developinginlisbon@gmail.com</p>
+  </div>
+
+  <div>
+    <div class="hand" style="font-size:24px">O site tem de cumprir estas 5 promessas →</div>
+    <div class="promises">
+      <span class="chip c1">① 100% vosso</span>
+      <span class="chip c2">② a marca</span>
+      <span class="chip c3">③ a filosofia</span>
+      <span class="chip c4">④ menu completo</span>
+      <span class="chip c5">⑤ experiência do cliente</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="mono" style="color:var(--mute)">Mapa do site · uma página, mobile-first</div>
+    <div class="sitemap">
+      <span>Início</span><i>→</i><span>Filosofia</span><i>→</i><span>Menu dia / noite</span><i>→</i><span>Bebidas</span><i>→</i><span>Novidades & eventos</span><i>→</i><span>O espaço</span><i>→</i><span>Visitar & encomendar</span>
+    </div>
+  </div>
+</header>
+
+<!-- 01 HERO -->
+<div class="row">
+  <div class="wf">
+    <span class="n mono">01</span>
+    <div class="ph" style="aspect-ratio:9/12; background-image:url(assets/ig/sala-luz.jpg)">
+      <div style="position:absolute; inset:auto 0 0 0; padding:16px; background:linear-gradient(transparent, rgba(0,0,0,.75)); color:#fff">
+        <div class="wordmark" style="font-size:44px"><sup>the</sup>LAYERS</div>
+        <div style="font-size:13px; opacity:.9; margin:4px 0 10px">the world is a layer cake.</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap"><span class="btn d" style="border-color:#fff">Ver menu</span><span class="btn" style="color:var(--ink)">Como chegar</span><span class="btn o">● Aberto até às 17h</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">
+    <div class="promises"><span class="chip c2">② a marca</span><span class="chip c5">⑤ experiência</span></div>
+    <h2>Início · vídeo de fundo</h2>
+    <p class="why">Em 3 segundos: quem são, que estão abertos e onde fica.</p>
+    <ul>
+      <li>Vídeo curto e silencioso dos Reels (fachada, sala, pratos), em loop.</li>
+      <li>O logótipo real <b>the LAYERS</b> e a frase da placa da porta: <i>“the world is a layer cake”</i>.</li>
+      <li>Estado ao vivo: <b>Aberto agora · fecha às 17h</b> (sexta e sábado: “bar até às 22h”).</li>
+      <li>Botões: Ver menu · Como chegar. Sem Uber Eats aqui em cima: a marca vem primeiro.</li>
+    </ul>
+    <div class="src">Material: Reels de 13/07, 10/10 e 20/11 · placa “the LAYERS / the world is a layer cake”</div>
+  </div>
+</div>
+
+<!-- 02 FILOSOFIA -->
+<div class="row">
+  <div class="wf">
+    <span class="n mono">02</span>
+    <div class="pad" style="padding-top:44px">
+      <div style="font-weight:800; font-size:26px; letter-spacing:-.03em; line-height:1">Tudo é feito<br><span class="hand" style="font-size:34px">camada a camada.</span></div>
+      <div class="line m"></div><div class="line"></div><div class="line s"></div>
+      <div class="grid2" style="margin-top:10px">
+        <div class="ph" style="aspect-ratio:3/4; border-radius:10px; background-image:url(assets/ig/horario.jpg)"></div>
+        <div class="ph" style="aspect-ratio:3/4; border-radius:10px; background-image:url(assets/ig/mural-portatil.jpg)"></div>
+      </div>
+      <div class="box" style="margin-top:10px">2019 → 2023 → 2024 → hoje</div>
+    </div>
+  </div>
+  <div class="note">
+    <div class="promises"><span class="chip c3">③ a filosofia</span><span class="chip c2">② a marca</span></div>
+    <h2>Filosofia · a história das camadas</h2>
+    <p class="why">É o que o Uber Eats nunca vai contar por eles.</p>
+    <ul>
+      <li>O Eugene, de Kyiv para Lisboa: cada projeto é uma nova camada sobre as anteriores.</li>
+      <li>Linha do tempo curta, com a citação dele em destaque.</li>
+      <li>A placa da porta, “the world is a layer cake”, como lema, e o mural ilustrado da sala.</li>
+    </ul>
+    <div class="quote">“Cada projeto que inicio é como se fosse uma nova camada sobre as outras, que se complementam.” — Eugene (NiT, 2024)</div>
+  </div>
+</div>
+
+<!-- 03 MENU -->
+<div class="row">
+  <div class="wf">
+    <span class="n mono">03</span>
+    <div class="pad" style="padding-top:44px">
+      <div style="font-weight:800; font-size:24px; letter-spacing:-.03em">Menu completo</div>
+      <div class="tabsw"><span class="on">☀︎ Dia · 9–17h</span><span>☾ Noite · sex–sáb</span></div>
+      <div class="strip" style="margin-bottom:8px">
+        <div class="ph" style="background-image:url(assets/ig/twist.jpg)"></div>
+        <div class="ph" style="background-image:url(assets/ig/salmao.jpg)"></div>
+        <div class="ph" style="background-image:url(assets/ig/ovos.jpg)"></div>
+        <div class="ph" style="background-image:url(assets/ig/granola.jpg)"></div>
+      </div>
+      <div class="mi"><b>The Twist <span class="chip c1" style="font-size:8.5px; padding:2px 6px">novo</span></b><span>—</span></div>
+      <div class="mi"><b>Salmon toast</b><span>14€</span></div>
+      <div class="mi"><b>Ovos, abacate & pão</b><span>11€</span></div>
+      <div class="mi"><b>Iogurte, granola & pêssego</b><span>—</span></div>
+      <div class="mi"><b>Salada verde de feijão branco</b><span>—</span></div>
+      <div class="box" style="margin-top:8px">Café · Brunch · Doces · Bebidas frias</div>
+    </div>
+  </div>
+  <div class="note">
+    <div class="promises"><span class="chip c4">④ menu completo</span><span class="chip c1">① 100% vosso</span></div>
+    <h2>Menu · dia e noite</h2>
+    <p class="why">Hoje o menu só existe no Uber Eats, em stories e num papel na mesa. Passa a viver aqui.</p>
+    <ul>
+      <li><b>Dia (9h–17h):</b> café, brunch e doces. Pratos dos Reels “menu updates”: The Twist (omelete enrolada, brioche, pickles da casa), salmon toast, ovos com abacate, granola, salada.</li>
+      <li><b>Noite · Cocktails · Bites · Wine (sex–sáb, 17h–22h):</b> o menu em papel do vídeo, inteiro e com preços:
+        <ul>
+          <li>Easy bites: azeitonas da Sicília com laranja 4€, sardinhas com pão 8€, pistácio wasabi 5€, amêndoa chili 5€, tábua de queijos 15€, tâmara com chocolate 3,5€</li>
+          <li>Dips 9€ · Tuna tataki 16€ · Combos 23–25€</li>
+          <li>Cocktails desde 10€ (Negroni, Berry Margarita, Dr. Pepper Negroni, Lychee G&T…) · vinho a copo desde 7,5€ (branco, pét-nat, tinto, laranja) · cerveja Dois Corvos</li>
+        </ul>
+      </li>
+      <li>Cada prato com foto. Fácil de atualizar quando o menu muda.</li>
+    </ul>
+    <div class="src">Fonte: menu em papel (Reel de 10/10) · Reels de 13/07 e 20/11 · preços de dia: NiT 2024, a confirmar</div>
+  </div>
+</div>
+
+<!-- 04 BEBIDAS -->
+<div class="row">
+  <div class="wf">
+    <span class="n mono">04</span>
+    <div class="pad" style="padding-top:44px">
+      <div style="font-weight:800; font-size:22px; letter-spacing:-.03em">Bebidas em rotação</div>
+      <div class="strip" style="margin-top:10px">
+        <div class="ph" style="background-image:url(assets/ig/matcha.jpg); border-radius:50%; width:84px; aspect-ratio:1"></div>
+        <div class="ph" style="background-image:url(assets/ig/hibisco.jpg); border-radius:50%; width:84px; aspect-ratio:1"></div>
+        <div class="ph" style="background-image:url(assets/ig/iced-latte.jpg); border-radius:50%; width:84px; aspect-ratio:1"></div>
+        <div class="ph" style="background-image:url(assets/ig/iced-tea.jpg); border-radius:50%; width:84px; aspect-ratio:1"></div>
+      </div>
+      <div class="box" style="margin-top:10px">deslizar ← → · cada copo “toca” como um disco</div>
+    </div>
+  </div>
+  <div class="note">
+    <div class="promises"><span class="chip c2">② a marca</span></div>
+    <h2>Bebidas · o “gira-discos”</h2>
+    <p class="why">Copiamos a ideia do Reel deles: copos vistos de cima, a rodar como vinis.</p>
+    <ul>
+      <li>Matcha, iced latte, chá gelado com laranja, a bebida vermelha (hibisco ou frutos vermelhos), matcha mango.</li>
+      <li>Carrossel que gira ao deslizar, com o nome de cada bebida como se fosse uma faixa.</li>
+      <li>Na prateleira há sacos de café da <b>Foundation</b>. Confirmar com eles a torrefação e dar-lhe destaque.</li>
+    </ul>
+    <div class="src">Material: Reel de 30/09 (copos de cima) · Reel de 24/06 (matcha mango)</div>
+  </div>
+</div>
+
+<!-- 05 EVENTOS -->
+<div class="row">
+  <div class="wf">
+    <span class="n mono">05</span>
+    <div class="pad" style="padding-top:44px">
+      <div style="font-weight:800; font-size:22px; letter-spacing:-.03em">Novidades & eventos</div>
+      <div class="grid2" style="margin-top:10px">
+        <div class="ph" style="aspect-ratio:3/4; border-radius:10px; background-image:url(assets/ig/pancake-popup.jpg)"></div>
+        <div class="ph" style="aspect-ratio:3/4; border-radius:10px; background-image:url(assets/ig/novidade.jpg)"></div>
+      </div>
+      <div class="box" style="margin-top:8px">“Meet new people over breakfast” · newsletter / avisos</div>
+    </div>
+  </div>
+  <div class="note">
+    <div class="promises"><span class="chip c1">① 100% vosso</span><span class="chip c5">⑤ experiência</span></div>
+    <h2>Novidades & eventos</h2>
+    <p class="why">Hoje os pop-ups só vivem 24h nas stories. Aqui ficam com data e morada.</p>
+    <ul>
+      <li>Exemplo real: <b>Pancake Brunch pop-up</b> com a Sasha Podrasoff (26–27 set, 10h–16h).</li>
+      <li>“New at The Layers”: pratos novos, como o The Twist.</li>
+      <li>Pequeno-almoço “Meet new people over breakfast” (o cartaz está na parede).</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 06 ESPAÇO -->
+<div class="row">
+  <div class="wf">
+    <span class="n mono">06</span>
+    <div class="pad" style="padding-top:44px">
+      <div style="font-weight:800; font-size:22px; letter-spacing:-.03em">Fica o tempo que quiseres</div>
+      <div class="grid3" style="margin-top:10px">
+        <div class="ph" style="aspect-ratio:3/4; border-radius:8px; background-image:url(assets/ig/cao-sofa.jpg)"></div>
+        <div class="ph" style="aspect-ratio:3/4; border-radius:8px; background-image:url(assets/ig/mural.jpg)"></div>
+        <div class="ph" style="aspect-ratio:3/4; border-radius:8px; background-image:url(assets/ig/balcao.jpg)"></div>
+      </div>
+      <div class="grid3" style="margin-top:8px">
+        <div class="box">🐶 pet</div><div class="box">💻 laptop</div><div class="box">🌱 vegan</div>
+      </div>
+    </div>
+  </div>
+  <div class="note">
+    <div class="promises"><span class="chip c2">② a marca</span><span class="chip c5">⑤ experiência</span></div>
+    <h2>O espaço · a “vibe”</h2>
+    <p class="why">A vibe de que falámos na mensagem, mostrada em fotos.</p>
+    <ul>
+      <li>O cão a dormir no cadeirão, gente a trabalhar ao portátil debaixo do mural, candeeiros laranja, chão de azulejo.</li>
+      <li>Esplanada com mesas verdes na avenida.</li>
+      <li>Ícones: pet friendly · laptop friendly · vegan · esplanada · acessível.</li>
+    </ul>
+    <div class="src">Material: carrossel de 25/11 · Reels</div>
+  </div>
+</div>
+
+<!-- 07 VISITAR -->
+<div class="row">
+  <div class="wf">
+    <span class="n mono">07</span>
+    <div class="pad" style="padding-top:44px">
+      <div style="font-weight:800; font-size:20px; letter-spacing:-.03em">Av. António Augusto de Aguiar 23B</div>
+      <div class="mi"><b>Seg – Dom</b><span>9h – 17h</span></div>
+      <div class="mi"><b>Sex – Sáb · bar</b><span>17h – 22h</span></div>
+      <div class="box" style="margin:10px 0; height:90px; display:grid; place-items:center">[ mapa ]</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap"><span class="btn d">Como chegar</span><span class="btn">Ligar</span><span class="btn">Reservar grupo</span><span class="btn o">Encomendar</span></div>
+    </div>
+  </div>
+  <div class="note">
+    <div class="promises"><span class="chip c5">⑤ experiência</span><span class="chip c1">① 100% vosso</span></div>
+    <h2>Visitar & encomendar</h2>
+    <p class="why">O Uber Eats continua, mas como um botão entre vários, não como a porta de entrada.</p>
+    <ul>
+      <li>Horário com o dia de hoje destacado, mapa e um toque para ligar.</li>
+      <li>“Encomendar” abre o Uber Eats. Ao lado: reservar mesa para grupos / pedir por telefone.</li>
+      <li>Rodapé: @thelayers.lisbon. O link na bio passa a ser o site.</li>
+    </ul>
+    <div class="arrow">↳ responde à frase “depender de uma plataforma de terceiros”</div>
+  </div>
+</div>
+
+<div class="next">
+  <h2>Próximos passos</h2>
+  <ol>
+    <li>Aprovar este sketch (ordem das secções e conteúdo).</li>
+    <li>Design final com a identidade deles: logótipo “the LAYERS”, verde-petróleo das mesas, laranja dos candeeiros, branco dos azulejos.</li>
+    <li>Montar o vídeo da hero a partir dos Reels e ligar o menu completo.</li>
+    <li>Enviar o link à equipa: <span class="hand" style="font-size:22px">“isto é o que conseguimos criar para vocês”</span>.</li>
+  </ol>
+</div>
+
+</div>
+</body>
+</html>
