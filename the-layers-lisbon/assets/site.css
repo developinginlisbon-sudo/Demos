@@ -920,3 +920,21 @@
   .bar .dot.on{--l1:var(--pink); --l2:var(--yellow); --l3:var(--blue); animation:stack 3s var(--ease) infinite}
   @keyframes stack{0%,60%,100%{background-position:0 0} 70%{background-position:0 -1.5px} 80%{background-position:0 0}}
   @media (prefers-reduced-motion:reduce){ .bar .dot.on{animation:none} }
+
+  /* menos espaço entre camadas */
+  section.s{padding-top:clamp(44px, 7vw, 84px); padding-bottom:clamp(44px, 7vw, 84px)}
+  .pz{padding-top:clamp(48px, 7vw, 84px); padding-bottom:clamp(48px, 7vw, 84px)}
+  .wall{padding-top:clamp(48px, 7vw, 80px); padding-bottom:clamp(48px, 7vw, 80px)}
+  .ev{padding-bottom:clamp(56px, 9vw, 100px)}
+  .ev{padding-top:clamp(56px, 8vw, 96px)}
+  .hs{padding-top:clamp(36px, 5vw, 64px); padding-bottom:clamp(36px, 5vw, 64px)}
+  .hs-art img{max-height:min(62vh, 520px); width:auto; max-width:100%}
+  .go{padding-top:clamp(36px, 5vw, 64px)}
+  .poster-foot{padding-top:clamp(44px, 6vw, 80px); gap:clamp(40px, 7vw, 80px)}
+  .page-h{padding-top:clamp(36px, 5vw, 64px)}
+  main > section.s:first-child{padding-top:clamp(32px, 5vw, 56px)}
+  /* estado: losango simples */
+  .bar .dot, .bar .dot.on{width:8px; height:8px; border-radius:0; background:none; border:1.5px solid #9a958c; transform:rotate(45deg); animation:none}
+  .bar .dot.on{background:var(--orange); border-color:var(--orange)}
+  .wlink b, .wlink:hover b{background:none; padding-bottom:4px}
+  .hs{padding-top:clamp(24px, 3vw, 40px); padding-bottom:clamp(28px, 4vw, 48px)}
