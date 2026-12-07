@@ -1442,3 +1442,16 @@
   .visit .map .addr-chip{border-image-source:url(art/frames/sk1-b.webp); border-width:14px; border-image-width:14px}
   .visit .info{border-image-source:url(art/frames/sk1-b.webp)}
   @media (max-width:600px){ .visit .map .addr-chip{border-width:11px; border-image-width:11px} }
+  /* notas dentro da foto */
+  .mix-note.in-fig, .pz-note.in-fig{position:absolute; z-index:4; margin:0; justify-self:auto; align-self:auto; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.5), 0 2px 14px rgba(0,0,0,.55); white-space:nowrap; pointer-events:none}
+  .mix-note.in-fig{left:9%; right:auto; top:auto; bottom:9%; font-size:clamp(17px, 1.7vw, 26px); transform:rotate(-4deg)}
+  .pz-note.in-fig{left:10%; top:7%; right:auto; bottom:auto; font-size:clamp(18px, 1.9vw, 28px); transform:rotate(-4deg)}
+  /* titulo da casa: letras brancas cheias (mesma letra, versao cheia) */
+  .mix h1 .o{font-family:MimoBounce, var(--m-bubble); color:#fff; -webkit-text-fill-color:#fff; -webkit-text-stroke:0; text-shadow:0 2px 14px rgba(0,0,0,.5), 0 1px 2px rgba(0,0,0,.35); letter-spacing:.02em}
+  /* caixas de texto dos cartazes: moldura nitida (border-image, traco grosso) em vez da imagem esticada */
+  .pz-ph .pz-txt{background-image:none !important; border:18px solid transparent; border-image:url(art/frames/sk1-b.webp) 52 / 18px stretch; padding:18px 22px}
+  .pz-pink.pz-ph .pz-txt{background-color:#fccdcc}
+  .mix-note.in-fig{top:9%; bottom:auto; left:10%}
+  @media (min-width:900px){ .pz-ph > div{max-width:min(760px, 62%)} }
+  @media (max-width:899px){ .mix-note.in-fig{font-size:14px; left:12%; top:10%} .pz-note.in-fig{font-size:18px} }
+  @media (max-width:899px){ .mix-note.in-fig{white-space:normal; right:10%; line-height:1.1} }
