@@ -725,3 +725,27 @@
   .bar .status{border:0; box-shadow:none; border-radius:0; background:transparent}
   main > section.s:first-child{padding-top:clamp(44px, 7vw, 80px)}
   @media (max-width:699px){ .hero h1{font-size:clamp(28px, 8.6vw, 42px)} }
+  /* topo em branco */
+  .bar{background:#fff}
+  .hero{background:#fff}
+  /* cápsula creme que acaba nas camadas */
+  .hero{padding:0}
+  .hero-card{background:#f6e6cc; color:var(--ink); border:0; border-radius:0; min-height:0; display:block}
+  .hero h1{--c:var(--ink)}
+  .hero h1 .o{-webkit-text-stroke-color:var(--ink)}
+  .hero p.lead{color:var(--ink-2)}
+  .hero p.lead b{color:var(--ink)}
+  .hero .chipline{color:var(--ink-2)}
+  .hero .ulink{color:var(--ink)}
+  .spinner{color:var(--ink)}
+  .hero-media{position:relative; inset:auto; height:58svh; margin:0 10px; border:2px solid var(--ink); border-top:0; border-radius:0 0 22px 22px; overflow:hidden}
+  .hero-media video, .hero-media img{position:absolute; inset:0}
+  .hero-media::after{background:linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,.18))}
+  .hero-txt{padding:26px 22px 6px}
+  .hero-drink{margin-top:-1px}
+  @media (min-width:900px){
+    .hero-card{display:grid; grid-template-columns:1.05fr .95fr; min-height:calc(100svh - var(--bar) - clamp(60px, 7vw, 100px))}
+    .hero-media{height:auto; margin:0 14px 0 0; border:2px solid var(--ink); border-top:0; border-radius:0 0 22px 22px}
+    .hero-txt{padding:60px 56px 30px}
+  }
+  .spinner{display:none !important}
