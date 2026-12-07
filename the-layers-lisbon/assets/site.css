@@ -1348,3 +1348,9 @@
   .pz-ph .pz-txt{background-image:url(art/frames/sk3.webp); padding:26px 30px}
   .ocard{min-width:0; max-width:100%}
   .pz-ph .pz-txt{padding:32px 36px 32px 60px}
+  /* cabecalho da casa: as fotos nunca passam da altura do bloco */
+  .mix{grid-template-rows:minmax(0, 1fr)}
+  .mix > figure{min-height:0; min-width:0; height:100%}
+  .mix > figure > img{position:absolute; inset:0; width:100%; height:100%}
+  @media (max-width:899px){ .mix{grid-template-rows:minmax(0, 1.5fr) minmax(0, 1fr)} }
+  .mix .m2 img{object-position:50% 65%}
