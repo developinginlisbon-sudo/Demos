@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu & encomendas · The Layers Lisboa</title>
+<meta name="description" content="A carta do The Layers: brunch, café de especialidade, doces e a carta da noite. Encomenda take-away sem comissões e bolos inteiros.">
+<meta name="theme-color" content="#fae8d1">
+<meta property="og:title" content="The Layers · Coffeehouse em Lisboa">
+<meta property="og:description" content="Café, brunch e bolos em camadas. Todos os dias em São Sebastião.">
+<meta property="og:image" content="assets/hero-poster.jpg">
+<meta property="og:locale" content="pt_PT">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/montserrat-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body data-page="menu">
+
+<!-- navegação flutuante -->
+<div class="fnav">
+  <button class="brand" id="menuBtn" aria-expanded="false" aria-controls="menuOv" aria-label="Abrir menu">
+    <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+    <img src="assets/logo-sm.webp" alt="The Layers" width="480" height="105">
+  </button>
+  <a class="status mono" href="casa.html#visitar"><span class="dot" id="dot"></span><span id="statusTxt">Aberto hoje</span></a>
+</div>
+
+<div class="menu-ov" id="menuOv" aria-hidden="true">
+  <nav aria-label="Páginas">
+    <a href="index.html"><small>01</small>Início</a>
+    <a href="menu.html" aria-current="page"><small>02</small>Menu &amp; encomendas</a>
+    <a href="eventos.html"><small>03</small>Eventos</a>
+    <a href="casa.html"><small>04</small>A casa</a>
+    <a href="casa.html#visitar"><small>05</small>Visitar</a>
+  </nav>
+  <div class="ov-grid">
+    <div><h4 class="mono">Encontra-nos</h4><p>Av. António Augusto de Aguiar 23B<br>1050-012 Lisboa</p></div>
+    <div><h4 class="mono">Horário</h4><p>Seg–Dom · 9h–17h<br>Sex–Sáb · bar até às 22h</p></div>
+    <div><h4 class="mono">Telefone</h4><p><a href="tel:+351926115089">+351 926 115 089</a></p></div>
+    <div><h4 class="mono">Segue-nos</h4><p><a href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener">@thelayers.lisbon</a></p></div>
+    <div class="clock mono" id="clock">São --:-- em Lisboa</div>
+  </div>
+</div>
+
+<main>
+  <!-- CARTA -->
+  <section class="s" id="carta">
+    <div class="carta-head">
+      <div>
+        <div class="eyebrow mono reveal">Carta</div>
+        <h2 class="d reveal"><span class="it">As nossas</span><span class="x">camadas</span></h2>
+      </div>
+      <p class="reveal">Brunch até ao fecho, café de especialidade e doces da casa. À sexta e ao sábado, a casa ganha mais uma camada: cocktails, petiscos e vinho a copo.</p>
+    </div>
+
+    <nav class="jump reveal" aria-label="Nesta página">
+      <a href="#monta">Monta o teu ↓</a><a href="#encomendar">Encomendar take-away ↓</a><a href="#cakeForm">Bolos inteiros ↓</a><a href="#provar">Prato a prato ↓</a>
+    </nav>
+
+    <div class="menu-frame">
+      <div class="mf-head"><span class="badge">Av. A. A.<br>Aguiar</span><img src="assets/logo-the-layers.webp" alt="" width="1570" height="342"><span class="badge pk">Desde<br>2024</span></div>
+      <div class="tabs" role="tablist" aria-label="Carta">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p-brunch" id="t-brunch">Brunch</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-bebidas" id="t-bebidas">Café & bebidas</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-doces" id="t-doces">Doces</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-noite" id="t-noite">☾ Noite</button>
+      </div>
+
+      <!-- brunch -->
+      <div class="panel on" id="p-brunch" role="tabpanel" aria-labelledby="t-brunch">
+        <div class="cat"><h3 class="d o">Pratos</h3><span class="n mono">06</span></div>
+        <ul class="items">
+          <li class="item" data-add="twist"><div class="thumb"><img src="assets/menu/twist.jpg" alt="" loading="lazy"></div><div><h4>The Twist <span class="tag or">Novo</span></h4><p>Omelete enrolada, brioche de leite tostado, verdes e pickles da casa.</p></div></li>
+          <li class="item" data-add="salmon"><div class="thumb"><img src="assets/menu/salmao.jpg" alt="" loading="lazy"></div><div><h4>Salmon toast</h4><p>Salmão curado sobre ricotta, endro, alcaparras e sementes tostadas.</p></div></li>
+          <li class="item" data-add="ovos"><div class="thumb"><img src="assets/menu/ovos.jpg" alt="" loading="lazy"></div><div><h4>Ovos, abacate & pão</h4><p>Ovos cozidos, abacate, fruta, manteiga, dips e pão de fermentação lenta.</p></div></li>
+          <li class="item" data-add="salada"><div class="thumb"><img src="assets/menu/salada.jpg" alt="" loading="lazy"></div><div><h4>Salada de feijão branco</h4><p>Molho verde de ervas, tomate e cebola roxa em pickle.</p></div></li>
+          <li class="item" data-add="granola"><div class="thumb"><img src="assets/menu/granola.jpg" alt="" loading="lazy"></div><div><h4>Iogurte & granola</h4><p>Granola crocante, pêssego e maracujá.</p></div></li>
+          <li class="item" data-add="papas"><div class="thumb ph" style="--c1:var(--paper);--c2:var(--pink);--c3:var(--paper);--c4:#e8d9bf"></div><div><h4>Papas de aveia e coco <span class="tag gr">Vegan</span></h4><p>Com pistácio e frutos vermelhos.</p></div></li>
+        </ul>
+      </div>
+
+      <!-- bebidas -->
+      <div class="panel" id="p-bebidas" role="tabpanel" aria-labelledby="t-bebidas">
+        <div class="cat"><h3 class="d o">Quentes</h3><span class="n mono">06</span></div>
+        <ul class="items">
+          <li class="item" data-add="capuorange"><div class="thumb ph" style="--c1:#3b2416;--c2:#ffa52f;--c3:#3b2416;--c4:#ffa52f"></div><div><h4>Capuorange <span class="tag or">Assinatura</span></h4><p>Espresso sobre sumo de laranja. Um clássico ucraniano, em camadas.</p></div></li>
+          <li class="item" data-add="caramel"><div class="thumb ph" style="--c1:#f6ead8;--c2:#c98a4b;--c3:#f6ead8;--c4:#8a5a33"></div><div><h4>Latte salted caramel <span class="tag">Favorito</span></h4><p>Espresso, leite cremoso e caramelo salgado.</p></div></li>
+          <li class="item" data-add="cappuccino"><div class="thumb ph" style="--c1:#f6ead8;--c2:#a8794d;--c3:#f6ead8;--c4:#a8794d"></div><div><h4>Cappuccino</h4><p>Dose dupla e espuma fina. Leite de vaca ou vegetal.</p></div></li>
+          <li class="item" data-add="latte"><div class="thumb ph" style="--c1:#f6ead8;--c2:#c9a27a;--c3:#f6ead8;--c4:#c9a27a"></div><div><h4>Latte</h4><p>Suave e cremoso. Também em descafeinado.</p></div></li>
+          <li class="item" data-add="espresso"><div class="thumb ph" style="--c1:#3b2416;--c2:#6b4026;--c3:#3b2416;--c4:#6b4026"></div><div><h4>Espresso</h4><p>Grão de especialidade, tirado ao balcão.</p></div></li>
+          <li class="item" data-add="v60"><div class="thumb ph" style="--c1:#f3ede2;--c2:#7a4b2c;--c3:#f3ede2;--c4:#7a4b2c"></div><div><h4>Filtro V60</h4><p>Para quem gosta de café com tempo.</p></div></li>
+        </ul>
+        <div class="cat"><h3 class="d o">Frios</h3><span class="n mono">05</span></div>
+        <ul class="items">
+          <li class="item" data-add="matcha"><div class="thumb spin"><img src="assets/menu/d-matcha.jpg" alt="" loading="lazy"></div><div><h4>Iced matcha latte</h4><p>Matcha batido, leite e muito gelo.</p></div></li>
+          <li class="item" data-add="icedlatte"><div class="thumb spin"><img src="assets/menu/d-iced-latte.jpg" alt="" loading="lazy"></div><div><h4>Iced latte</h4><p>Espresso duplo sobre leite gelado.</p></div></li>
+          <li class="item" data-add="icedtea"><div class="thumb spin"><img src="assets/menu/d-iced-tea.jpg" alt="" loading="lazy"></div><div><h4>Chá gelado de laranja</h4><p>Com rodela de laranja desidratada.</p></div></li>
+          <li class="item" data-add="coldbrew"><div class="thumb spin"><img src="assets/menu/d-cold-brew.jpg" alt="" loading="lazy"></div><div><h4>Cold brew</h4><p>Extração a frio, lenta e suave.</p></div></li>
+          <li class="item" data-add="picante"><div class="thumb spin"><img src="assets/menu/d-picante.jpg" alt="" loading="lazy"></div><div><h4>Vermelho picante <span class="tag">Da estação</span></h4><p>A bebida da estação, com malagueta. Pergunta ao balcão.</p></div></li>
+        </ul>
+      </div>
+
+      <!-- doces -->
+      <div class="panel" id="p-doces" role="tabpanel" aria-labelledby="t-doces">
+        <div class="cat"><h3 class="d o">Da casa</h3><span class="n mono">07</span></div>
+        <ul class="items">
+          <li class="item" data-add="waffle"><div class="thumb ph" style="--c1:#f3d9a8;--c2:#f6ead8;--c3:#f3d9a8;--c4:#f6ead8"></div><div><h4>Waffle cake <span class="tag or">Em camadas</span></h4><p>Waffles empilhados com creme. O bolo mais “layers” da casa.</p></div></li>
+          <li class="item" data-add="basque"><div class="thumb ph" style="--c1:#5b3a22;--c2:#f2e0b8;--c3:#f2e0b8;--c4:#e9c98a"></div><div><h4>Basque cheesecake</h4><p>Queimado por fora, cremoso por dentro.</p></div></li>
+          <li class="item" data-add="carrot"><div class="thumb ph" style="--c1:#f6ead8;--c2:#c8763a;--c3:#f6ead8;--c4:#c8763a"></div><div><h4>Carrot cake</h4><p>Especiado, com cobertura de queijo-creme.</p></div></li>
+          <li class="item" data-add="bun"><div class="thumb ph" style="--c1:#e0b27a;--c2:#b97a3e;--c3:#e0b27a;--c4:#b97a3e"></div><div><h4>Cinnamon bun</h4><p>Saído do forno pela manhã.</p></div></li>
+          <li class="item" data-add="ck-limao"><div class="thumb ph" style="--c1:var(--yellow);--c2:#6b4026;--c3:#f6ead8;--c4:#6b4026"></div><div><h4>Cookie de limão</h4><p>Feito na casa.</p></div></li>
+          <li class="item" data-add="ck-nutella"><div class="thumb ph" style="--c1:#8a5a33;--c2:#6b4026;--c3:#f6ead8;--c4:#6b4026"></div><div><h4>Cookie de Nutella</h4><p>Feito na casa.</p></div></li>
+          <li class="item" data-add="ck-choco"><div class="thumb ph" style="--c1:#f6ead8;--c2:#e9d7b5;--c3:#f6ead8;--c4:#e9d7b5"></div><div><h4>Cookie de chocolate branco</h4><p>Feito na casa.</p></div></li>
+        </ul>
+      </div>
+
+      <!-- noite -->
+      <div class="panel" id="p-noite" role="tabpanel" aria-labelledby="t-noite">
+        <div class="noite-h"><strong>Cocktails · Bites · Wine</strong><span class="mono" style="color:var(--orange)">Sex–Sáb · 17h–22h</span></div>
+
+        <div class="cat"><h3 class="d o">Easy bites</h3><span class="n mono">06</span></div>
+        <ul class="items">
+          <li class="item"><div class="thumb"><img src="assets/menu/amendoa.jpg" alt="" loading="lazy"></div><div><h4>Amêndoa picante</h4><p>Tostada com chili.</p></div><span class="price">5€</span></li>
+          <li class="item np"><div><h4>Azeitonas verdes da Sicília</h4><p>Com raspa de laranja.</p></div><span class="price">4€</span></li>
+          <li class="item np"><div><h4>Sardinhas com pão</h4><p>Em conserva, com pão de fermentação lenta.</p></div><span class="price">8€</span></li>
+          <li class="item np"><div><h4>Pistácio wasabi</h4><p>Crocante e com um toque picante.</p></div><span class="price">5€</span></li>
+          <li class="item np"><div><h4>Tábua de queijos</h4><p>Seleção da casa.</p></div><span class="price">15€</span></li>
+          <li class="item np"><div><h4>Tâmara com chocolate</h4><p>Para fechar.</p></div><span class="price">3,5€</span></li>
+        </ul>
+
+        <div class="cat"><h3 class="d o">Dips & main</h3><span class="n mono">03</span></div>
+        <ul class="items">
+          <li class="item"><div class="thumb"><img src="assets/menu/tuna.jpg" alt="" loading="lazy"></div><div><h4>Tuna tataki</h4><p>Atum selado, fatiado fino, com legumes coloridos.</p></div><span class="price">16€</span></li>
+          <li class="item np"><div><h4>Patê de frango com pão</h4><p>Dip da casa.</p></div><span class="price">9€</span></li>
+          <li class="item np"><div><h4>Dip de gorgonzola com pão</h4><p>Cremoso e intenso.</p></div><span class="price">9€</span></li>
+        </ul>
+
+        <div class="cat"><h3 class="d o">Combos</h3><span class="n mono">03</span></div>
+        <ul class="items">
+          <li class="item np"><div><h4>Azeitonas + gorgonzola + tuna tataki</h4><p>Azeitonas da Sicília, dip de gorgonzola com pão e tuna tataki.</p></div><span class="price">25€</span></li>
+          <li class="item np"><div><h4>Sardinhas + pistácio + queijos</h4><p>Sardinhas com pão, pistácio wasabi e tábua de queijos.</p></div><span class="price">24€</span></li>
+          <li class="item np"><div><h4>Patê + queijos + tâmara</h4><p>Patê de frango com pão, tábua de queijos e tâmara com chocolate.</p></div><span class="price">23€</span></li>
+        </ul>
+
+        <div class="cat"><h3 class="d o">Para beber</h3><span class="n mono">03</span></div>
+        <ul class="items">
+          <li class="item"><div class="thumb"><img src="assets/menu/cocktail.jpg" alt="" loading="lazy"></div><div><h4>Cocktails</h4><p>Negroni, gin tónico, margarita, berry margarita, Dr. Pepper negroni, lychee gin tónico.</p></div><span class="price">desde 10€</span></li>
+          <li class="item"><div class="thumb"><img src="assets/menu/spritz.jpg" alt="" loading="lazy"></div><div><h4>Vinho a copo</h4><p>Branco, pét-nat, tinto e laranja. Leva a garrafa e poupa.</p></div><span class="price">desde 7,5€</span></li>
+          <li class="item np"><div><h4>Espirituosas & cerveja</h4><p>Vermute 7 · gin 8 · whiskey 8 · tequila 5 · mezcal 8 · Dois Corvos ou sidra Galipette 6</p></div><span class="price"></span></li>
+        </ul>
+      </div>
+
+      <p class="note mono">Menu sujeito a alterações · pergunta-nos pelas opções vegan e sem glúten</p>
+      <p class="mf-quote"><span class="sc">“Café, brunch</span> e bolos em camadas!”</p>
+    </div>
+
+    <!-- MONTA O TEU (24th: build your own) -->
+    <div class="byo reveal" id="monta">
+      <div class="byo-side"><svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h30M24 4l9 8-9 8"/></svg>Monta o teu</div>
+      <div class="byo-body">
+        <div class="byo-step" data-step="drink"><h4><span class="n">1</span><span class="sc">Primeiro,</span><span class="what">escolhe o café</span></h4><div class="opts"></div></div>
+        <div class="byo-step" data-step="milk"><h4><span class="n">2</span><span class="sc">Depois,</span><span class="what">o leite</span></h4><div class="opts"></div></div>
+        <div class="byo-step" data-step="sweet"><h4><span class="n">3</span><span class="sc">Por fim,</span><span class="what">a camada doce</span></h4><div class="opts"></div></div>
+        <div class="byo-out"><p id="byoTxt">Latte com leite de vaca<span>+ Cinnamon bun</span></p><button class="pill ink" type="button" id="byoAdd">Adicionar · 8€</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENCOMENDAR -->
+  <section class="s order-sec" id="encomendar">
+    <div class="eyebrow mono reveal">Encomendar</div>
+    <h2 class="pz-h reveal">Pede antes.<br>Levanta sem fila.</h2>
+    <p class="pz-txt reveal">Encomenda diretamente à casa: sem comissões de apps, sem taxas escondidas e com o menu completo. Pagas ao levantar.</p>
+
+    <div class="ocards">
+      <div class="ocard reveal">
+        <span class="mono k">01 · Take-away</span>
+        <h3>Escolhe, diz a hora, passa cá</h3>
+        <div class="perks-o"><span>Sem comissões</span><span>Pronto à hora</span><span>Pagas ao balcão</span></div>
+        <p>Adiciona pratos, bebidas e doces com o <b>+</b> da carta. Escolhes a hora de levantamento e o pedido chega-nos por WhatsApp.</p>
+        <button class="pill ink" type="button" id="startOrder">Começar encomenda <span class="ar">→</span></button>
+      </div>
+
+      <form class="ocard reveal" id="cakeForm" novalidate>
+        <span class="mono k">02 · Bolos inteiros</span>
+        <h3>Para aniversários e escritórios</h3>
+        <div class="field"><label for="ck">Bolo</label>
+          <select id="ck" required><option>Basque cheesecake</option><option>Carrot cake</option><option>Waffle cake (em camadas)</option></select></div>
+        <div class="row2">
+          <div class="field"><label for="cks">Tamanho</label><select id="cks"><option>6–8 fatias</option><option>10–12 fatias</option></select></div>
+          <div class="field"><label for="ckd">Data</label><input id="ckd" type="date" required></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="ckn">Nome</label><input id="ckn" autocomplete="name" required></div>
+          <div class="field"><label for="ckp">Telefone</label><input id="ckp" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        </div>
+        <div class="err" id="ckErr" role="alert"></div>
+        <button class="pill pink" type="submit">Pedir orçamento <span class="ar">→</span></button>
+        <p class="small" style="margin:12px 0 0">Com 48h de antecedência · confirmamos o preço por mensagem.</p>
+      </form>
+
+      <div class="ocard dark reveal">
+        <span class="mono k">03 · Entrega</span>
+        <h3>Em casa ou no escritório?</h3>
+        <p>Para entregas continuamos na Uber Eats. Se estiveres por perto, levanta tu: é mais rápido e mais barato.</p>
+        <a class="pill ghost" href="https://www.ubereats.com/pt/search?q=The%20Layers%20Lisboa" target="_blank" rel="noopener">Entrega pela Uber Eats ↗</a>
+      </div>
+    </div>
+  </section>
+
+    <!-- PRATO A PRATO (split) -->
+  <section class="pv" id="provar" aria-label="A carta, prato a prato">
+    <ul class="pv-grid" id="pvGrid"></ul>
+    <div class="pv-panel" aria-live="polite">
+      <div class="pv-top">
+        <a href="#carta">Ver a<br>carta</a><a href="#encomendar">Encomendar<br>take-away</a>
+        <img src="assets/logo-the-layers.webp" alt="The Layers" width="1570" height="342" loading="lazy">
+        <a href="casa.html#visitar">Visitar<br>a casa</a><a href="eventos.html#eventos">Eventos<br>&amp; pop-ups</a>
+      </div>
+      <img class="pv-doodle" src="assets/art/latte-tosta.webp" width="1100" height="733" loading="lazy" alt="" aria-hidden="true">
+      <div class="pv-info">
+        <div class="pv-when" id="pvWhen">Prato a prato · toca numa foto</div>
+        <h2 class="pv-name" id="pvName">Escolhe uma camada.</h2>
+        <ul class="pv-ing" id="pvIng"><li>Brunch até ao fecho</li><li>Café de especialidade</li></ul>
+        <div class="pv-act"><span class="pv-price" id="pvPrice"></span><button class="pill ink" type="button" id="pvAdd" hidden>Adicionar +</button></div>
+      </div>
+      <div class="pv-bar" aria-hidden="true"><i style="--c:#7bd36a"></i><i style="--c:var(--orange)"></i><i style="--c:var(--pink)"></i><i style="--c:var(--lilac)"></i><i style="--c:var(--blue)"></i><i style="--c:var(--green)"></i></div>
+    </div>
+    <a class="sticker" href="#encomendar">Bolos para<br>o escritório?<br><br>Clica aqui</a>
+  </section>
+  <div class="yum" id="yum" aria-hidden="true">Que bom!</div>
+
+  
+</main>
+
+<!-- carrinho -->
+<div class="cart-fab" id="cartFab"><button type="button" id="fabBtn" aria-label="Abrir a tua encomenda"><span class="n" id="fabN">0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="fabT">0€</span></button></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drH" aria-hidden="true">
+  <div class="dr-head"><span class="grab" aria-hidden="true"></span><h3 id="drH">A tua encomenda</h3><button class="x-btn" id="drClose" aria-label="Fechar">✕</button></div>
+  <div class="dr-body" id="drBody">
+    <div id="stepCart">
+      <ul class="lines" id="lines"></ul>
+      <div class="empty" id="empty" hidden>Ainda não escolheste nada.<br><a class="pill pink" href="#carta" id="toMenu">Ver a carta →</a></div>
+      <div id="checkout">
+        <div class="seg" role="group" aria-label="Como queres receber">
+          <button type="button" id="mPick" aria-pressed="true">Levantar no balcão</button>
+          <button type="button" id="mDel" aria-pressed="false">Entrega</button>
+        </div>
+        <div id="pickForm">
+          <div class="field"><label for="oTime">Hora de levantamento</label><select id="oTime"></select></div>
+          <div class="row2">
+            <div class="field"><label for="oName">Nome</label><input id="oName" autocomplete="name"></div>
+            <div class="field"><label for="oPhone">Telefone</label><input id="oPhone" type="tel" inputmode="tel" autocomplete="tel"></div>
+          </div>
+          <div class="field"><label for="oNote">Notas</label><textarea id="oNote" placeholder="Leite de aveia, sem cebola, para levar…"></textarea></div>
+          <div class="tot"><span class="mono">Total · pagas ao levantar</span><strong id="oTot">0€</strong></div>
+          <div class="err" id="oErr" role="alert"></div>
+          <button class="pill send" type="button" id="oSend"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>Enviar pedido por WhatsApp</button>
+          <p class="demo-note">Sem comissões · confirmamos em poucos minutos</p>
+        </div>
+        <div id="delForm" hidden>
+          <div class="deliver">
+            <p>As entregas são feitas pela <b>Uber Eats</b>. Lá encontras a mesma carta, com a taxa de entrega da app.</p>
+            <a class="pill" href="https://www.ubereats.com/pt/search?q=The%20Layers%20Lisboa" target="_blank" rel="noopener">Abrir na Uber Eats ↗</a>
+          </div>
+          <p class="demo-note">Estás perto? Muda para “Levantar no balcão” e poupa a taxa.</p>
+        </div>
+      </div>
+    </div>
+    <div id="stepDone" hidden>
+      <div class="done">
+        <div class="ok" aria-hidden="true">✓</div>
+        <div class="mono">Pedido enviado</div>
+        <div class="code" id="dCode">TL-0000</div>
+        <p class="small" id="dWhen"></p>
+        <ul id="dLines"></ul>
+        <p class="small">Mostra este código ao balcão. Pagas ao levantar.</p>
+        <button class="pill pink" type="button" id="newOrder">Nova encomenda</button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<footer class="poster-foot">
+  <div class="stripes" aria-hidden="true"><div class="srow"><div class="trk"><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span></div></div><div class="srow band2 rev"><div class="trk"><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.webp" alt="" width="1570" height="342" loading="lazy"><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.webp" alt="" width="1570" height="342" loading="lazy"><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.webp" alt="" width="1570" height="342" loading="lazy"><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.webp" alt="" width="1570" height="342" loading="lazy"><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.webp" alt="" width="1570" height="342" loading="lazy"><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.webp" alt="" width="1570" height="342" loading="lazy"><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.webp" alt="" width="1570" height="342" loading="lazy"><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.webp" alt="" width="1570" height="342" loading="lazy"><span class="badge yl">Desde<br>2024</span></span></div></div><div class="srow rev"><div class="trk"><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span><span>Café <i class="sc" style="color:var(--ink)">&amp;</i> brunch</span><span>Bolos em camadas</span><span>Vinho à sexta</span></div></div><div class="srow band2"><div class="trk"><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.webp" alt="" width="1570" height="342" loading="lazy"><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.webp" alt="" width="1570" height="342" loading="lazy"><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.webp" alt="" width="1570" height="342" loading="lazy"><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.webp" alt="" width="1570" height="342" loading="lazy"><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.webp" alt="" width="1570" height="342" loading="lazy"><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.webp" alt="" width="1570" height="342" loading="lazy"><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.webp" alt="" width="1570" height="342" loading="lazy"><span class="badge yl">Desde<br>2024</span></span><span><span class="badge pk">São<br>Sebastião</span><img src="assets/logo-the-layers.webp" alt="" width="1570" height="342" loading="lazy"><span class="badge yl">Desde<br>2024</span></span></div></div></div>
+  <img class="pf-logo reveal" src="assets/logo-the-layers.webp" alt="The Layers" width="1570" height="342" loading="lazy">
+  <div class="pf-row">
+    <p class="pf-tag reveal">Your daily<br>layers.</p>
+    <p class="pf-meta reveal">Lisboa<br>Coffee / Brunch / Wine</p>
+  </div>
+  <div class="legal mono">
+    <span>© 2026 The Layers · Av. António Augusto de Aguiar 23B</span>
+    <span>Demo criada por <a href="https://developinginlisbon.com" target="_blank" rel="noopener">Developing in Lisbon</a> · não é o site oficial</span>
+  </div>
+</footer>
+</body>
+</html>
