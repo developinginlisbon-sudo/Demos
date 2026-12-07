@@ -1411,3 +1411,10 @@
     .hero-txt h1 .o{color:#fff; -webkit-text-fill-color:#fff; filter:drop-shadow(0 2px 10px rgba(251,248,243,.9))}
   }
   .jump a:focus-visible, .jump a:nth-child(n):focus-visible{outline:2px solid var(--ink); outline-offset:3px}
+  /* telemovel: "Cafe, brunch" a branco por cima do video */
+  @media (max-width:899px){
+    .hero-media{-webkit-mask:linear-gradient(180deg, #000 74%, rgba(0,0,0,.6) 88%, transparent 100%); mask:linear-gradient(180deg, #000 74%, rgba(0,0,0,.6) 88%, transparent 100%)}
+    .hero-media::after{background:linear-gradient(180deg, transparent 50%, rgba(0,0,0,.45) 80%, rgba(0,0,0,.2) 100%)}
+    .hero-txt{margin-top:-150px}
+    .hero-txt h1 .o{color:#fff; -webkit-text-fill-color:#fff; -webkit-text-stroke:0 transparent; filter:none; text-shadow:0 2px 16px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.4)}
+  }
