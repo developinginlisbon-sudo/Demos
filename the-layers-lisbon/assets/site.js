@@ -438,6 +438,38 @@
     document.documentElement.lang = cur;
     var CARTA = {en:'Menu', es:'Carta', fr:'Carte', de:'Speisekarte', it:'Menù'};
     document.querySelectorAll('.bar .lnk[href="menu.html"]').forEach(function(a){ a.textContent = CARTA[cur]; a.classList.add('notranslate'); });
+    /* faixas animadas: as letras estao separadas, por isso traduzimos nos */
+    var BANDS = {
+      'café & brunch':    {en:'Coffee & brunch', es:'Café y brunch', fr:'Café & brunch', de:'Kaffee & Brunch', it:'Caffè & brunch'},
+      'bolos em camadas': {en:'Layer cakes', es:'Tartas por capas', fr:'Gâteaux à étages', de:'Schichttorten', it:'Torte a strati'},
+      'vinho à sexta':    {en:'Wine on Fridays', es:'Vino los viernes', fr:'Vin le vendredi', de:'Freitags Wein', it:'Vino il venerdì'},
+      'todos os dias':    {en:'every day', es:'todos los días', fr:'tous les jours', de:'jeden Tag', it:'tutti i giorni'},
+      'cães bem-vindos':  {en:'dogs welcome', es:'perros bienvenidos', fr:'chiens bienvenus', de:'Hunde willkommen', it:'cani benvenuti'},
+      'wi-fi & tomadas':  {en:'wi-fi & sockets', es:'wi-fi y enchufes', fr:'wi-fi & prises', de:'WLAN & Steckdosen', it:'wi-fi & prese'}
+    };
+    document.querySelectorAll('.srow .bw').forEach(function(sp){
+      var t = BANDS[sp.textContent.trim().toLowerCase()]; if (t && t[cur]) sp.textContent = t[cur];
+    });
+    document.querySelectorAll('.srow .trk > span').forEach(function(sp){
+      var key = sp.textContent.replace(/\s+/g, ' ').trim().toLowerCase(), t = BANDS[key] && BANDS[key][cur];
+      if (!t) return;
+      var letters = sp.querySelectorAll('.lw, .lb');
+      if (!letters.length){ sp.textContent = t; return; }
+      var cls = [].map.call(letters, function(l){ return l.className; }), amp = sp.querySelector('.sc'), html = '', k = 0;
+      t.split('').forEach(function(ch){
+        if (ch === ' ') html += ' ';
+        else if (ch === '&' && amp){ html += amp.outerHTML; }
+        else html += '<span class="' + cls[k++ % cls.length] + '">' + ch.replace('&', '&amp;') + '</span>';
+      });
+      sp.innerHTML = html;
+    });
+    /* horas (9h–17h) ficam como estao: o tradutor parte-as */
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), re = /\d{1,2}h\s?[–-]\s?\d{1,2}h/, nodes = [], n;
+    while ((n = tw.nextNode())) if (re.test(n.nodeValue) && !n.parentNode.closest('script,style,.notranslate')) nodes.push(n);
+    nodes.forEach(function(t){
+      var m2 = t.nodeValue.match(re), r = t.splitText(m2.index); r.splitText(m2[0].length);
+      var w = document.createElement('span'); w.className = 'notranslate'; r.parentNode.replaceChild(w, r); w.appendChild(r);
+    });
     window.gtInit = function(){ new google.translate.TranslateElement({pageLanguage:'pt', includedLanguages:'en,es,fr,de,it', autoDisplay:false}, 'gtEl'); };
     var d = document.createElement('div'); d.id = 'gtEl'; d.hidden = true; document.body.appendChild(d);
     var sc = document.createElement('script'); sc.src = 'https://translate.google.com/translate_a/element.js?cb=gtInit'; sc.async = true; document.body.appendChild(sc);
