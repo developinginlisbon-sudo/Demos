@@ -12,8 +12,8 @@
 <meta property="og:locale" content="pt_PT">
 <link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/montserrat-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=e369ab0d">
-<script src="assets/site.js?v=e369ab0d" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=504104b3">
+<script src="assets/site.js?v=504104b3" defer></script>
 </head>
 <body data-page="casa">
 
@@ -164,27 +164,51 @@
       <div class="vgrid">
         <a class="map reveal" href="https://www.google.com/maps/search/?api=1&query=The+Layers+Av.+Ant%C3%B3nio+Augusto+de+Aguiar+23B+Lisboa" target="_blank" rel="noopener" aria-label="Abrir a localização no Google Maps">
           <svg viewBox="0 0 400 340" aria-hidden="true">
-            <rect width="400" height="340" fill="#f6f1e8"/>
-            <g stroke="#ffffff" stroke-width="10" fill="none">
-              <path d="M-10 60 H420"/><path d="M-10 150 H420"/><path d="M-10 250 H420"/>
-              <path d="M70 -10 V350"/><path d="M300 -10 V350"/><path d="M360 -10 V350"/>
+            <defs>
+              <pattern id="blk" width="44" height="36" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="36" height="28" rx="4" fill="#ece4d6"/><rect x="9" y="9" width="12" height="9" rx="1.5" fill="#e4dac9"/><rect x="25" y="17" width="10" height="10" rx="1.5" fill="#e4dac9"/></pattern>
+              <pattern id="trees" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.6" fill="#b5d19f"/><circle cx="13" cy="12" r="3" fill="#a9c893"/></pattern>
+            </defs>
+            <rect width="400" height="340" fill="#f4eee4"/>
+            <rect width="400" height="340" fill="url(#blk)"/>
+            <path d="M-10 236 C40 226 90 232 128 250 C150 262 162 290 168 350 H-10Z" fill="#d7e8c9"/>
+            <path d="M-10 236 C40 226 90 232 128 250 C150 262 162 290 168 350 H-10Z" fill="url(#trees)" opacity=".9"/>
+            <path d="M262 -10 H410 V128 C370 134 320 126 286 112 C268 88 262 40 262 -10Z" fill="#d7e8c9"/>
+            <path d="M262 -10 H410 V128 C370 134 320 126 286 112 C268 88 262 40 262 -10Z" fill="url(#trees)" opacity=".9"/>
+            <path d="M318 64 C338 58 362 66 372 80 C356 90 334 90 318 82Z" fill="#a8d3e8"/>
+            <rect x="18" y="20" width="118" height="46" rx="5" fill="#e6dccb" stroke="#d6cab5"/>
+            <g fill="none" stroke="#fff" stroke-linecap="round">
+              <path d="M-10 92 C110 84 250 98 410 78" stroke-width="15"/>
+              <path d="M-10 196 C80 190 150 196 205 205 C260 214 330 214 410 206" stroke-width="10"/>
+              <path d="M58 -10 C62 80 66 160 74 240" stroke-width="9"/>
+              <path d="M330 140 C334 200 338 260 344 350" stroke-width="9"/>
+              <path d="M178 -10 C188 100 205 210 232 350" stroke-width="20"/>
             </g>
-            <path d="M0 210 C60 200 120 230 150 340 H0Z" fill="#f7d6e2"/>
-            <rect x="12" y="18" width="80" height="34" rx="4" fill="#ece3d3"/>
-            <g stroke="#eca6c6" stroke-width="14" fill="none" stroke-linecap="round" opacity=".85">
-              <path d="M190 -10 C200 90 215 190 238 350"/>
+            <path d="M-10 92 C110 84 250 98 410 78" fill="none" stroke="#f5cd59" stroke-width="3" stroke-dasharray="14 8"/>
+            <path d="M178 -10 C188 100 205 210 232 350" fill="none" stroke="#f2a3c3" stroke-width="5" stroke-linecap="round"/>
+            <g font-family="Layers Grotesk, sans-serif" font-weight="600" letter-spacing="1" fill="#5d5247">
+              <text x="30" y="47" font-size="8">EL CORTE INGLÉS</text>
+              <text x="296" y="30" font-size="7">JARDIM</text><text x="296" y="40" font-size="7">GULBENKIAN</text>
+              <text x="16" y="282" font-size="7.5">PARQUE EDUARDO VII</text>
+              <text x="252" y="74" font-size="7">AV. DE BERNA</text>
+              <text x="252" y="227" font-size="6.5">R. MARQUÊS DE FRONTEIRA</text>
+              <text transform="translate(190 4) rotate(84)" fill="#141312" font-size="6.5">AV. A. A. DE AGUIAR</text>
             </g>
-            <g stroke="#f5cd59" stroke-width="6" fill="none" opacity=".9"><path d="M-10 110 C120 100 260 120 410 96"/></g>
-            <text x="16" y="40" fill="#5d5247" font-family="Layers Grotesk, sans-serif" font-weight="600" font-size="8" letter-spacing="1">EL CORTE INGLÉS</text>
-            <text x="20" y="300" fill="#5d5247" font-family="Layers Grotesk, sans-serif" font-weight="600" font-size="8" letter-spacing="1">PARQUE EDUARDO VII</text>
-            <text x="255" y="90" fill="#5d5247" font-family="Layers Grotesk, sans-serif" font-weight="600" font-size="8" letter-spacing="1">AV. DE BERNA</text>
-            <text transform="translate(203 150) rotate(81)" fill="#1c1b19" font-family="Layers Grotesk, sans-serif" font-weight="600" font-size="7.5" letter-spacing="1">AV. A. A. DE AGUIAR</text>
-            <g font-family="Layers Grotesk, sans-serif" font-weight="600" font-size="8" fill="#141312"><circle cx="196" cy="58" r="8" fill="#a3171c"/><text x="193" y="61" fill="#fff">M</text><text x="208" y="61" letter-spacing="1">S. SEBASTIÃO</text>
-            <circle cx="232" cy="300" r="8" fill="#a3171c"/><text x="229" y="303" fill="#fff">M</text><text x="244" y="303" letter-spacing="1">PARQUE</text></g>
-            <g transform="translate(212 140)">
-              <circle r="22" fill="#fff" stroke="#1c1b19" stroke-width="2"/>
-              <image href="assets/logo-the-layers.webp" x="-18" y="-4.5" width="36" height="8"/>
-              <path d="M-6 21 L0 31 L6 21Z" fill="#fff" stroke="#1c1b19" stroke-width="2" stroke-linejoin="round"/>
+            <g font-family="Layers Grotesk, sans-serif" font-weight="700" font-size="8" fill="#141312">
+              <circle cx="184" cy="90" r="8.5" fill="#a3171c" stroke="#fff" stroke-width="2"/><text x="180.6" y="93" fill="#fff">M</text>
+              <rect x="134" y="102" width="74" height="14" rx="7" fill="#fff"/><text x="140" y="112" letter-spacing=".6">S. SEBASTIÃO</text>
+              <circle cx="228" cy="318" r="8.5" fill="#a3171c" stroke="#fff" stroke-width="2"/><text x="224.6" y="321" fill="#fff">M</text>
+            </g>
+            <path d="M190 96 C196 120 200 140 204 160" fill="none" stroke="#f87154" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>
+            <text x="92" y="150" font-family="MimoScratch, Layers Script, cursive" font-size="15" fill="#f87154" transform="rotate(-6 92 150)">4 min a pé →</text>
+            <g transform="translate(30 132)" font-family="Layers Grotesk, sans-serif" font-weight="700" font-size="8" fill="#141312">
+              <circle r="13" fill="#fff" stroke="#141312" stroke-width="1.5"/><path d="M0 -9 L4 3 L0 1 L-4 3Z" fill="#f87154"/><text x="-3" y="11" font-size="6.5">N</text>
+            </g>
+            <g transform="translate(206 168)">
+              <circle r="30" fill="#f87154" opacity=".18"/>
+              <path d="M0 34 C-6 24 -26 14 -26 -4 A26 26 0 0 1 26 -4 C26 14 6 24 0 34Z" fill="#fff" stroke="#141312" stroke-width="2.2" transform="translate(0 -26)"/>
+              <image href="assets/logo-the-layers.webp" x="-20" y="-34.5" width="40" height="8.7"/>
+              <text x="0" y="-15" text-anchor="middle" font-family="Layers Grotesk, sans-serif" font-weight="700" font-size="6" letter-spacing=".8" fill="#141312">23B</text>
+              <circle r="3" fill="#141312"/>
             </g>
           </svg>
           <div class="addr-chip">
