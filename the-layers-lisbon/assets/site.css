@@ -1433,3 +1433,12 @@
   /* palavras compridas (alemao) partem com hifen em vez de alargar a pagina */
   #temos li, #temos li b{overflow-wrap:break-word; hyphens:auto; -webkit-hyphens:auto; max-width:100%}
   #temos ul{max-width:100%; min-width:0}
+  /* molduras pequenas mais grossas (versao "marcador" das mesmas molduras) */
+  .order .pill::after{border-image-source:url(art/frames/sk2-b.webp); border-width:10px; border-image-width:10px}
+  .order .pill.pink::after{border-image-source:url(art/frames/sk3-b.webp)}
+  .socials a{border-image-source:url(art/frames/sk1-b.webp); border-width:10px; border-image-width:10px}
+  .socials a:nth-child(1){border-image-source:url(art/frames/sk3-b.webp)}
+  .socials a:nth-child(2){border-image-source:url(art/frames/sk2-b.webp)}
+  .visit .map .addr-chip{border-image-source:url(art/frames/sk1-b.webp); border-width:14px; border-image-width:14px}
+  .visit .info{border-image-source:url(art/frames/sk1-b.webp)}
+  @media (max-width:600px){ .visit .map .addr-chip{border-width:11px; border-image-width:11px} }
