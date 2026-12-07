@@ -242,6 +242,42 @@
   .socials a{width:42px; height:42px; border-radius:50%; border:1px solid rgba(251,247,240,.35); display:grid; place-items:center}
   .order{display:flex; gap:10px; flex-wrap:wrap}
   .order .pill.ghost{color:var(--paper)}
+  /* ---------- secções-cartaz (campanha the LAYERS) ---------- */
+  .pz{padding:clamp(80px, 13vw, 140px) var(--pad); display:grid; gap:28px; align-items:center; position:relative; overflow:hidden}
+  .pz-h{margin:0; font-family:var(--disp); font-weight:800; text-transform:uppercase; font-size:clamp(44px, 12vw, 104px); line-height:.95; letter-spacing:-.02em; color:var(--ink)}
+  .pz-sub{margin:18px 0 0; font-family:var(--disp); font-weight:800; text-transform:uppercase; letter-spacing:.12em; font-size:clamp(12px, 3.2vw, 17px)}
+  .pz-txt{max-width:40ch; color:var(--ink-2); margin:18px 0 0}
+  .pz svg{width:100%; height:auto; display:block; overflow:visible}
+  .pz .ctas{display:flex; gap:18px; align-items:center; flex-wrap:wrap; margin-top:26px}
+  /* come in */
+  .pz-pink{background:#fccdcc}
+  .pz-pink .art{max-width:440px; width:100%; justify-self:center}
+  .lamp{transform-origin:200px 0; animation:swing 5s ease-in-out infinite}
+  @keyframes swing{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+  .lamp-glow{animation:glow 5s ease-in-out infinite}
+  @keyframes glow{50%{opacity:.55}}
+  .pz-steam path{animation:steam 3s ease-in-out infinite; transform-box:fill-box; transform-origin:bottom}
+  .pz-steam path:nth-child(2){animation-delay:1s}
+  /* slow mornings */
+  .pz-plate .art{max-width:460px; width:88%; justify-self:end; margin-right:-6%}
+  .pz-plate .plate{transform-origin:210px 200px; transform:rotate(-40deg) scale(.8); opacity:0; transition:transform 1.4s var(--ease), opacity .8s ease}
+  .pz-plate .art.in .plate{transform:none; opacity:1}
+  .yolk{animation:yolk 4s ease-in-out infinite; transform-box:fill-box; transform-origin:center}
+  @keyframes yolk{50%{transform:scale(1.06)}}
+  .leaf{transform-box:fill-box; transform-origin:bottom left; animation:leaf 4.5s ease-in-out infinite}
+  .leaf:nth-of-type(2){animation-delay:.8s}
+  @keyframes leaf{50%{transform:rotate(-8deg)}}
+  /* see you */
+  .pz-see{border-top:1px solid var(--line)}
+  .pz-see .logo-s{width:min(70%, 320px); height:auto}
+  .pz-see .art{max-width:420px; width:100%; justify-self:center}
+  .wine{transform-box:fill-box; transform-origin:50% 0; animation:slosh 4s ease-in-out infinite}
+  @keyframes slosh{0%,100%{transform:skewY(2deg)}50%{transform:skewY(-2deg)}}
+  @media (min-width:900px){
+    .pz{grid-template-columns:1fr 1fr; gap:60px}
+    .pz-pink .art{order:2}
+    .pz-see{grid-template-columns:.8fr 1.2fr 1fr}
+  }
   .poster-foot{padding:clamp(110px, 18vw, 180px) var(--pad) 28px; display:grid; gap:clamp(60px, 12vw, 120px)}
   .pf-logo{width:min(100%, 760px); height:auto; margin:0 auto}
   .pf-row{display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap}
@@ -366,8 +402,39 @@
     <div class="sign reveal">“the world is a layer cake.”</div>
   </section>
 
+  <!-- CARTAZ: come in, stay a while -->
+  <section class="pz pz-pink" id="ficar" aria-labelledby="ficar-h">
+    <div class="art reveal">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Ilustração: duas cadeiras, uma lilás e uma verde, à volta de uma mesa redonda com uma chávena, debaixo de um candeeiro amarelo">
+        <ellipse cx="200" cy="372" rx="182" ry="22" fill="#ceadc6" opacity=".85"/>
+        <g class="lamp"><line x1="200" y1="0" x2="200" y2="70" stroke="#141312" stroke-width="3"/><circle class="lamp-glow" cx="200" cy="104" r="52" fill="#f3b74e" opacity=".25"/><circle cx="200" cy="104" r="34" fill="#f3b74e"/></g>
+        <!-- cadeira lilás -->
+        <path d="M44 170 C34 128 52 96 86 96 C122 96 136 128 132 170 L138 238 C178 232 206 244 204 262 C202 282 150 290 100 286 C70 284 56 268 54 248 Z" fill="#aa8cbb"/>
+        <g stroke="#141312" stroke-width="5" stroke-linecap="round"><line x1="78" y1="284" x2="62" y2="370"/><line x1="160" y1="284" x2="176" y2="370"/></g>
+        <!-- cadeira verde -->
+        <g transform="translate(400 0) scale(-1 1)">
+          <path d="M44 170 C34 128 52 96 86 96 C122 96 136 128 132 170 L138 238 C178 232 206 244 204 262 C202 282 150 290 100 286 C70 284 56 268 54 248 Z" fill="#2f7a3f"/>
+          <g stroke="#141312" stroke-width="5" stroke-linecap="round"><line x1="78" y1="284" x2="62" y2="370"/><line x1="160" y1="284" x2="176" y2="370"/></g>
+        </g>
+        <!-- mesa -->
+        <rect x="196" y="240" width="8" height="122" fill="#141312"/>
+        <ellipse cx="200" cy="364" rx="44" ry="10" fill="#141312"/>
+        <ellipse cx="200" cy="240" rx="104" ry="22" fill="#fdf3e4"/>
+        <!-- chávena -->
+        <g class="pz-steam" fill="none" stroke="#ef8869" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M200 196 c-6 -8 6 -12 0 -22"/><path d="M214 198 c-6 -8 6 -12 0 -22"/></g>
+        <path d="M222 214 a10 10 0 1 1 0 18 M222 219 a5 5 0 1 0 0 8" fill="none" stroke="#ef8869" stroke-width="5"/>
+        <path d="M188 206 H226 C226 228 216 238 207 238 C198 238 188 228 188 206Z" fill="#ef8869"/>
+      </svg>
+    </div>
+    <div>
+      <h2 class="pz-h reveal" id="ficar-h">Come in.<br>Stay a while.</h2>
+      <p class="pz-txt reveal">Mesas grandes, Wi‑Fi grátis, tomadas e café de especialidade até ao fecho. Traz o portátil, um livro ou o cão. Ninguém te apressa.</p>
+      <p class="pz-sub reveal">Lisboa</p>
+    </div>
+  </section>
+
   <!-- BANDA: o espaço (deck) -->
-  <div class="band" id="espaco">
+  <div class="band" id="espaco" style="margin-top:0">
     <div class="deck-wrap">
       <div class="deck-copy">
         <svg class="ill" viewBox="0 0 120 100" fill="none" stroke="#fbf7f0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -390,6 +457,32 @@
       </div>
     </div>
   </div>
+
+  <!-- CARTAZ: slow mornings -->
+  <section class="pz pz-plate" id="brunch" aria-labelledby="brunch-h">
+    <div>
+      <h2 class="pz-h reveal" id="brunch-h">Slow<br>mornings.</h2>
+      <p class="pz-txt reveal">Tostas de fermentação lenta, ovos, abacate, granola e o The Twist acabado de sair. Servido das 9h às 17h, todos os dias. Sem pressa.</p>
+      <div class="ctas reveal"><a class="pill ink" href="#carta">Ver o brunch <span class="ar">→</span></a></div>
+      <p class="pz-sub reveal">Brunch at The Layers</p>
+    </div>
+    <div class="art reveal">
+      <svg viewBox="0 0 420 420" role="img" aria-label="Ilustração: prato verde com uma tosta, um ovo estrelado e duas folhas">
+        <ellipse cx="280" cy="370" rx="150" ry="46" fill="#aea3cf"/>
+        <g class="plate">
+          <circle cx="210" cy="200" r="176" fill="#386b46"/>
+          <g transform="translate(176 150) rotate(-45)">
+            <path d="M-96 8 A96 96 0 0 1 96 8 Z" fill="#fb6d41"/>
+            <path d="M-96 0 A96 96 0 0 1 96 0 Z" fill="#f5b72f"/>
+          </g>
+          <path class="leaf" d="M288 112 C300 80 330 72 342 70 C338 92 322 118 290 124Z" fill="#9bb969"/>
+          <path class="leaf" d="M300 140 C326 126 352 130 362 134 C350 152 322 164 298 150Z" fill="#9bb969"/>
+          <path d="M210 222 C228 178 290 180 312 214 C340 220 352 262 330 290 C318 320 280 330 250 318 C214 328 184 304 186 274 C168 256 186 228 210 222Z" fill="#fbefdc"/>
+          <circle class="yolk" cx="262" cy="262" r="40" fill="#f26a3d"/>
+        </g>
+      </svg>
+    </div>
+  </section>
 
   <!-- CARTA -->
   <section class="s" id="carta">
@@ -522,6 +615,29 @@
       <a href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener" aria-label="Instagram: novidade na esplanada"><img src="assets/ig/novidade.jpg" alt="" loading="lazy"></a>
       <a href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener" aria-label="Instagram: café na sala"><img src="assets/ig/cliente-cafe.jpg" alt="" loading="lazy"></a>
       <a href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener" aria-label="Instagram: salmon toast"><img src="assets/ig/salmao.jpg" alt="" loading="lazy"></a>
+    </div>
+  </section>
+
+  <!-- CARTAZ: see you at the layers -->
+  <section class="pz pz-see" aria-labelledby="see-h">
+    <img class="logo-s reveal" src="assets/logo-the-layers.png" alt="The Layers" width="1570" height="342" loading="lazy">
+    <div>
+      <h2 class="pz-h reveal" id="see-h" style="font-size:clamp(36px, 9vw, 72px)">See you<br>at The Layers.</h2>
+      <p class="pz-sub reveal">Coffee / Brunch / Wine</p>
+    </div>
+    <div class="art reveal">
+      <svg viewBox="0 0 450 260" role="img" aria-label="Ilustração: chávena verde, copo de vinho rosa e um meio-círculo lilás">
+        <path d="M282 244 A82 82 0 0 1 446 244 Z" fill="#aea3cf"/>
+        <ellipse cx="96" cy="236" rx="96" ry="13" fill="#aea3cf"/>
+        <path d="M176 140 a30 30 0 1 1 0 60 a30 30 0 1 1 0 -60z M176 155 a15 15 0 1 0 0 30 a15 15 0 1 0 0 -30z" fill="#2f7a3f" fill-rule="evenodd"/>
+        <path d="M14 140 C14 196 50 222 92 222 C134 222 170 196 170 140Z" fill="#2f7a3f"/>
+        <rect x="68" y="214" width="48" height="20" fill="#2f7a3f"/>
+        <ellipse cx="92" cy="140" rx="78" ry="14" fill="#f36f4f"/>
+        <ellipse cx="240" cy="244" rx="62" ry="9" fill="#f6b6cf"/>
+        <rect x="236" y="150" width="8" height="94" fill="#f6b6cf"/>
+        <path d="M178 0 H302 C306 70 286 150 240 150 C194 150 174 70 178 0Z" fill="#f6b6cf"/>
+        <path class="wine" d="M182 52 H298 C294 108 276 138 240 138 C204 138 186 108 182 52Z" fill="#f36f4f"/>
+      </svg>
     </div>
   </section>
 
