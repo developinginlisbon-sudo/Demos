@@ -1001,3 +1001,5 @@
   .srow .trk > span i.sc{color:var(--ink) !important}
   .stk.stamp i{color:var(--ink)}
   .srow .lb, .srow .lw, .srow .trk > span{color:#df7c86}
+  .poster img{display:block; width:100%; height:auto}
+  .srow img{box-sizing:content-box; width:auto}
