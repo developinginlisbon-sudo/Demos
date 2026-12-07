@@ -820,3 +820,7 @@
   .oic{width:56px; height:56px; color:var(--ink); flex:none; transition:transform .35s var(--ease)}
   .ocard:hover .oic{transform:rotate(-6deg) translateY(-2px)}
   .ocard h3{margin-top:0}
+  /* ícones Phosphor (MIT) e sem recortes */
+  .ohead::before, .ohead::after{display:none}
+  .oic{width:44px; height:44px}
+  .oic path[opacity]{fill:var(--acc); opacity:1}
