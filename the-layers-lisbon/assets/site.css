@@ -1418,3 +1418,6 @@
     .hero-txt{margin-top:-150px}
     .hero-txt h1 .o{color:#fff; -webkit-text-fill-color:#fff; -webkit-text-stroke:0 transparent; filter:none; text-shadow:0 2px 16px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.4)}
   }
+  @media (max-width:899px){ .hero-txt h1 .o{-webkit-text-stroke:.085em #fff; paint-order:stroke fill; letter-spacing:.04em} }
+  @media (max-width:899px){ .hero-txt h1 .o{-webkit-text-stroke:.13em #fff; text-shadow:none; filter:drop-shadow(0 2px 8px rgba(0,0,0,.45)); letter-spacing:.07em} }
+  @media (max-width:899px){ .hero-txt h1 .o{font-family:MimoBounce, var(--m-bubble); -webkit-text-stroke:0; letter-spacing:.02em; filter:none; text-shadow:0 2px 14px rgba(0,0,0,.5), 0 1px 2px rgba(0,0,0,.35)} }
