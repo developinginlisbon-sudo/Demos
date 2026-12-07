@@ -13,14 +13,16 @@
 <link rel="icon" href="assets/logo-the-layers.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
+  @font-face{font-family:"Layers Grotesk"; src:url(assets/fonts/inter-tight-800.woff2) format("woff2"); font-weight:700 900; font-display:swap}
+  @font-face{font-family:"Layers Grotesk"; src:url(assets/fonts/inter-tight-600.woff2) format("woff2"); font-weight:500 650; font-display:swap}
   :root{
     --paper:#fbf7f0; --paper-2:#f3ede2; --ink:#1c1b19; --ink-2:#5a5650;
     --teal:#1c4643; --teal-2:#14332f; --teal-3:#2a5b57;
     --orange:#f2703f; --pink:#eca6c6; --yellow:#f0cf4f; --lilac:#8f7ea1; --green:#4f8752; --blue:#4b8fbf; --red:#a3171c;
     --line:rgba(28,27,25,.14);
-    --disp:"Archivo", system-ui, sans-serif;
+    --disp:"Layers Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
     --serif:"Instrument Serif", Georgia, serif;
     --sans:"Inter", system-ui, sans-serif;
     --mono:"JetBrains Mono", ui-monospace, monospace;
@@ -37,12 +39,14 @@
   .it{font-family:var(--serif); font-style:italic; font-weight:400; text-transform:none; letter-spacing:-.01em}
 
   /* ---------- display type: outline + extruded (eco do logótipo) ---------- */
-  .d{font-family:var(--disp); font-stretch:125%; font-weight:850; text-transform:uppercase; letter-spacing:-.005em; line-height:.95; margin:0}
+  .d{font-family:var(--disp); font-weight:800; text-transform:uppercase; letter-spacing:-.015em; word-spacing:.06em; line-height:.98; margin:0}
   .d > span{display:block}
-  .o{color:transparent; -webkit-text-stroke:1.4px currentColor}
+  .o{color:transparent; -webkit-text-stroke:1.3px currentColor}
   .o{-webkit-text-stroke-color:var(--c, var(--ink))}
-  .x{color:var(--fill, var(--ink)); -webkit-text-stroke:1.2px var(--ink);
-     text-shadow:-1px 1px 0 var(--orange), -2px 2px 0 var(--orange), -3px 3px 0 var(--orange), -4px 4px 0 var(--orange), -5px 5px 0 var(--ink)}
+  /* letras como as do logótipo: cor por letra, contorno preto, extrusão laranja para baixo-esquerda */
+  .x{color:var(--ink); -webkit-text-stroke:.05em var(--ink); paint-order:stroke fill; letter-spacing:.012em; word-spacing:.12em; padding-left:.08em;
+     text-shadow:-.015em .015em 0 var(--orange), -.03em .03em 0 var(--orange), -.045em .045em 0 var(--orange), -.06em .06em 0 var(--orange), -.072em .072em 0 var(--orange), -.085em .085em 0 var(--ink)}
+  .x .ch{color:var(--lc)}
   .eyebrow{display:flex; align-items:center; gap:12px; color:var(--ink-2); margin-bottom:18px}
   .eyebrow.center{justify-content:center}
   .eyebrow.center::before, .eyebrow::after{content:""; width:28px; height:1px; background:currentColor; opacity:.5}
@@ -79,7 +83,7 @@
   .menu-open .burger i:nth-child(2){opacity:0}
   .menu-open .burger i:nth-child(3){transform:translateY(-5.8px) rotate(-45deg)}
   .menu-ov nav{display:grid; gap:4px}
-  .menu-ov nav a{font-family:var(--disp); font-stretch:125%; font-weight:850; text-transform:uppercase; text-decoration:none; font-size:clamp(36px, 10vw, 84px); line-height:1; color:transparent; -webkit-text-stroke:1.3px var(--paper); transition:color .25s}
+  .menu-ov nav a{font-family:var(--disp); font-weight:800; letter-spacing:-.02em; text-transform:uppercase; text-decoration:none; font-size:clamp(36px, 10vw, 84px); line-height:1; color:transparent; -webkit-text-stroke:1.3px var(--paper); transition:color .25s}
   .menu-ov nav a:hover, .menu-ov nav a:focus-visible{color:var(--paper)}
   .menu-ov nav a small{font-family:var(--mono); font-size:10px; letter-spacing:.14em; -webkit-text-stroke:0; color:var(--pink); vertical-align:top; margin-right:10px; font-weight:400}
   .ov-grid{display:grid; gap:24px; grid-template-columns:1fr 1fr}
@@ -98,7 +102,6 @@
   .chipline{display:flex; align-items:center; gap:10px; margin-bottom:18px; color:rgba(251,247,240,.85)}
   .chipline .dot{background:#6cd48a}
   .hero h1{font-size:clamp(30px, 8.4vw, 74px); --c:var(--paper)}
-  .hero h1 .x{--fill:var(--paper)}
   .hero h1 > span{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .9s var(--ease)}
   .ready .hero h1 > span{opacity:1; transform:none}
   .ready .hero h1 > span:nth-child(2){transition-delay:.12s}
@@ -115,7 +118,7 @@
   /* ---------- strip ---------- */
   .strip{overflow:hidden; padding:18px 0; border-bottom:1px solid var(--line)}
   .strip .track{display:inline-flex; white-space:nowrap; animation:scroll 34s linear infinite}
-  .strip span{font-family:var(--disp); font-stretch:125%; font-weight:800; text-transform:uppercase; font-size:15px; letter-spacing:.02em; display:inline-flex; align-items:center; gap:22px; padding-right:22px}
+  .strip span{font-family:var(--disp); font-weight:800; text-transform:uppercase; font-size:15px; letter-spacing:.02em; display:inline-flex; align-items:center; gap:22px; padding-right:22px}
   .strip span i{width:12px; height:12px; border-radius:50%; display:inline-block; border:1.2px solid var(--ink)}
   @keyframes scroll{to{transform:translateX(-50%)}}
 
@@ -143,7 +146,7 @@
             mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V22C240 -4 480 -4 720 18s480 30 720 0v28z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
   .band::before{top:-45px}
   .band::after{bottom:-45px; transform:scaleY(-1)}
-  .band .bg-word{position:absolute; inset:0; overflow:hidden; pointer-events:none; opacity:.04; font-family:var(--disp); font-stretch:125%; font-weight:900; text-transform:uppercase; font-size:64px; line-height:1.05; word-spacing:10px; color:var(--paper)}
+  .band .bg-word{position:absolute; inset:0; overflow:hidden; pointer-events:none; opacity:.04; font-family:var(--disp); font-weight:900; text-transform:uppercase; font-size:64px; line-height:1.05; word-spacing:10px; color:var(--paper)}
 
   /* deck */
   .deck-wrap{display:grid; gap:40px; padding:56px var(--pad) 64px; position:relative}
@@ -164,7 +167,6 @@
   /* carta */
   .carta-head{display:grid; gap:24px; margin-bottom:34px}
   .carta-head h2 .it{font-size:.78em; display:block; margin:0 0 -.04em; color:var(--ink)}
-  .carta-head h2 .x{--fill:var(--yellow)}
   .carta-head p{margin:0; border-left:2px solid var(--ink); padding-left:18px; max-width:42ch; color:var(--ink-2)}
   .tabs{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin:0 calc(-1 * var(--pad)); padding:0 var(--pad) 4px}
   .tabs::-webkit-scrollbar{display:none}
@@ -183,7 +185,7 @@
   .thumb img{width:100%; height:100%; object-fit:cover}
   .thumb.spin img{animation:spin 14s linear infinite}
   .thumb.ph{background:repeating-linear-gradient(180deg, var(--c1) 0 25%, var(--c2) 25% 50%, var(--c3) 50% 75%, var(--c4) 75% 100%); box-shadow:inset 0 0 0 1.5px var(--ink), 0 8px 18px -8px rgba(0,0,0,.35)}
-  .item h4{margin:6px 0 4px; font-family:var(--disp); font-stretch:115%; font-weight:800; font-size:15.5px; text-transform:uppercase; letter-spacing:.01em; display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px}
+  .item h4{margin:6px 0 4px; font-family:var(--disp); font-weight:800; font-size:15.5px; text-transform:uppercase; letter-spacing:.01em; display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px}
   .item p{margin:0; font-family:var(--serif); font-style:italic; font-size:16px; line-height:1.35; color:var(--ink-2)}
   .tag{font-family:var(--mono); font-size:9px; letter-spacing:.12em; padding:3px 8px; border-radius:999px; background:var(--pink); font-weight:600; font-style:normal}
   .tag.or{background:var(--orange); color:#fff}
@@ -192,7 +194,7 @@
   .item.np{grid-template-columns:1fr auto}
   .note{margin-top:28px; color:var(--ink-2)}
   .noite-h{display:flex; gap:10px; align-items:center; flex-wrap:wrap; background:var(--teal); color:var(--paper); border-radius:18px; padding:16px 18px; margin-bottom:26px}
-  .noite-h strong{font-family:var(--disp); font-stretch:125%; font-weight:850; text-transform:uppercase; font-size:18px}
+  .noite-h strong{font-family:var(--disp); font-weight:850; text-transform:uppercase; font-size:18px}
 
   /* eventos full-bleed */
   .ev{position:relative; color:#fff; padding:clamp(90px, 16vw, 170px) var(--pad); overflow:hidden; text-align:center}
@@ -200,7 +202,6 @@
   .ev .bg::after{content:""; position:absolute; inset:0; background:radial-gradient(120% 90% at 50% 50%, rgba(10,25,23,.55), rgba(10,25,23,.85))}
   .ev > *:not(.bg){position:relative}
   .ev h2{--c:#fff}
-  .ev h2 .x{--fill:#fff}
   .ev p{max-width:46ch; margin:22px auto 28px; color:rgba(255,255,255,.88)}
   .ev .eyebrow{color:rgba(255,255,255,.75)}
   .poster{width:min(62vw, 250px); margin:40px auto 0; border-radius:14px; overflow:hidden; transform:rotate(-4deg); box-shadow:0 30px 60px -20px rgba(0,0,0,.7); border:5px solid #fff}
@@ -209,7 +210,6 @@
   /* instagram */
   .ig-head{display:grid; gap:24px; align-items:end}
   .ig-head h2{font-size:clamp(30px, 7.6vw, 74px); --c:var(--blue)}
-  .ig-head h2 .x{--fill:var(--blue)}
   .ig-head p{margin:0 0 16px; color:var(--ink-2); max-width:38ch}
   .ig-row{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(150px, 1fr); gap:12px; overflow-x:auto; margin:40px calc(-1 * var(--pad)) 0; padding:0 var(--pad) 8px; scroll-snap-type:x mandatory; scrollbar-width:none}
   .ig-row::-webkit-scrollbar{display:none}
@@ -226,7 +226,7 @@
   .map{position:relative; border-radius:22px; overflow:hidden; background:#23524e; aspect-ratio:4/3.4; display:block; text-decoration:none}
   .map svg{width:100%; height:100%; display:block}
   .addr-chip{position:absolute; left:14px; bottom:14px; right:14px; background:rgba(20,51,47,.92); border-radius:14px; padding:14px 16px}
-  .addr-chip strong{display:block; font-family:var(--disp); font-stretch:115%; font-weight:800; text-transform:uppercase; font-size:14px; line-height:1.25}
+  .addr-chip strong{display:block; font-family:var(--disp); font-weight:800; text-transform:uppercase; font-size:14px; line-height:1.25}
   .addr-chip .ulink{display:inline-block; margin-top:8px; color:var(--pink)}
   .info{border:1px solid rgba(251,247,240,.18); border-radius:22px; padding:24px; display:grid; gap:20px; background:rgba(0,0,0,.08)}
   .info h4{margin:0 0 6px; color:rgba(251,247,240,.5); font-weight:400}
@@ -347,7 +347,6 @@
 
   <!-- BANDA: o espaço (deck) -->
   <div class="band" id="espaco">
-    <div class="bg-word" aria-hidden="true">layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers layers</div>
     <div class="deck-wrap">
       <div class="deck-copy">
         <svg class="ill" viewBox="0 0 120 100" fill="none" stroke="#fbf7f0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -631,6 +630,19 @@
         var on = o === t; o.setAttribute('aria-selected', on);
         document.getElementById(o.getAttribute('aria-controls')).classList.toggle('on', on);
       });
+    });
+  });
+
+  /* letras do logótipo */
+  var PAL = ['var(--lilac)','var(--yellow)','var(--red)','var(--pink)','var(--green)','var(--blue)'];
+  document.querySelectorAll('.x').forEach(function(el){
+    var n = 0, txt = el.textContent; el.setAttribute('aria-label', txt); el.textContent = '';
+    txt.split(/(\s+)/).forEach(function(word){
+      if (!word) return;
+      if (/^\s+$/.test(word)){ el.appendChild(document.createTextNode(' ')); return; }
+      var w = document.createElement('span'); w.style.whiteSpace = 'nowrap'; w.setAttribute('aria-hidden','true');
+      word.split('').forEach(function(ch){ var c = document.createElement('span'); c.className = 'ch'; c.textContent = ch; c.style.setProperty('--lc', PAL[(n++) % PAL.length]); w.appendChild(c); });
+      el.appendChild(w);
     });
   });
 
