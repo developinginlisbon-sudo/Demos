@@ -1268,3 +1268,9 @@
   .pz-ph .pz-txt{padding:26px 32px}
   #brunch .pz-pic img{object-position:50% 50%}
   .pz-ph .pz-txt{padding:28px 30px 28px 46px}
+  /* coluna do idioma com largura fixa, para o video alinhar com a divisoria da barra */
+  :root{--lw:76px}
+  @media (min-width:900px){
+    .bar{grid-template-columns:var(--bar) repeat(6, minmax(0, 1fr)) var(--lw)}
+    .hero-card{grid-template-columns:calc(var(--bar) + (100% - var(--bar) - var(--lw)) / 2) 1fr}
+  }
