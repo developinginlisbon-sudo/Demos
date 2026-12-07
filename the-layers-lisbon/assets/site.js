@@ -482,9 +482,20 @@
       var m2 = t.nodeValue.match(re), r = t.splitText(m2.index); r.splitText(m2[0].length);
       var w = document.createElement('span'); w.className = 'notranslate'; r.parentNode.replaceChild(w, r); w.appendChild(r);
     });
+    /* a pagina fica escondida ate a traducao estar feita: nunca se ve o portugues a piscar */
+    (function(){
+      var root = document.documentElement, ref = document.querySelector('.bar .lnk[href="casa.html"]'), t0 = Date.now();
+      function show(){ document.dispatchEvent(new Event('trdone')); root.classList.remove('tr-wait'); }
+      (function wait(){
+        var done = root.classList.contains('translated-ltr') && (!ref || ref.textContent.trim().toLowerCase() !== 'a casa');
+        if (done) return setTimeout(show, 60);
+        if (Date.now() - t0 > 3000) return show();
+        setTimeout(wait, 40);
+      })();
+    })();
     window.gtInit = function(){ new google.translate.TranslateElement({pageLanguage:'pt', includedLanguages:'en,es,fr,de,it', autoDisplay:false}, 'gtEl'); };
     var d = document.createElement('div'); d.id = 'gtEl'; d.hidden = true; document.body.appendChild(d);
-    var sc = document.createElement('script'); sc.src = 'https://translate.google.com/translate_a/element.js?cb=gtInit'; sc.async = true; document.body.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = 'https://translate.google.com/translate_a/element.js?cb=gtInit'; sc.async = true; sc.onerror = function(){ document.documentElement.classList.remove('tr-wait'); }; document.body.appendChild(sc);
   }
   var b = document.getElementById('langBtn'), ul = document.getElementById('langList');
   if (!b) return;
@@ -515,6 +526,7 @@
     var fix = function(){ if (!userMoved) go(h); };
     fix(); addEventListener('load', function(){ fix(); setTimeout(fix, 300); setTimeout(fix, 900); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fix);
+    document.addEventListener('trdone', function(){ fix(); setTimeout(fix, 150); });
   }
   /* link para a propria pagina (sem #): sobe ao topo de imediato, sem recarregar */
   document.addEventListener('click', function(e){
