@@ -370,10 +370,10 @@
 
   /* deck de fotos */
   var slides = [
-    {img:'assets/ig/horario.jpg', alt:'Placa da porta: the LAYERS, the world is a layer cake', t:'Na porta está escrito <b>“the world is a layer cake”</b>. Cá dentro, levamos isso à letra.'},
-    {img:'assets/ig/sala-luz.jpg', alt:'Sala com candeeiros laranja e chão de azulejo', t:'Candeeiros laranja, azulejo branco e mesas grandes. Uma <b>sala de estar</b> no meio da avenida.'},
-    {img:'assets/ig/mural-portatil.jpg', alt:'Cliente ao portátil debaixo do mural ilustrado', t:'Traz o portátil: <b>Wi‑Fi grátis</b>, tomadas e café para a tarde toda, debaixo do nosso mural.'},
-    {img:'assets/ig/cao-camisola.jpg', alt:'Cão de camisola na esplanada', t:'Os patudos também são <b>clientes da casa</b>. Há água fresca e festas garantidas.'}
+    {img:'assets/ig/horario.webp', alt:'Placa da porta: the LAYERS, the world is a layer cake', t:'Na porta está escrito <b>“the world is a layer cake”</b>. Cá dentro, levamos isso à letra.'},
+    {img:'assets/ig/sala-luz.webp', alt:'Sala com candeeiros laranja e chão de azulejo', t:'Candeeiros laranja, azulejo branco e mesas grandes. Uma <b>sala de estar</b> no meio da avenida.'},
+    {img:'assets/ig/mural-portatil.webp', alt:'Cliente ao portátil debaixo do mural ilustrado', t:'Traz o portátil: <b>Wi‑Fi grátis</b>, tomadas e café para a tarde toda, debaixo do nosso mural.'},
+    {img:'assets/ig/cao-camisola.webp', alt:'Cão de camisola na esplanada', t:'Os patudos também são <b>clientes da casa</b>. Há água fresca e festas garantidas.'}
   ];
   var deck = $('deck');
   if (deck){
@@ -474,6 +474,10 @@
     var a = e.target.closest && e.target.closest('a[href*="#"]'); if (!a || e.defaultPrevented) return;
     var u = new URL(a.getAttribute('href'), location.href);
     if (u.pathname !== location.pathname || !u.hash || u.hash === '#') return;
-    if (go(decodeURIComponent(u.hash.slice(1)), true)){ e.preventDefault(); history.pushState(null, '', u.hash); }
+    var id = decodeURIComponent(u.hash.slice(1)); if (!document.getElementById(id)) return;
+    e.preventDefault(); history.pushState(null, '', u.hash);
+    var b = document.body;
+    if (b.classList.contains('menu-open')){ document.getElementById('menuBtn').click(); setTimeout(function(){ go(id, true); }, 60); }
+    else go(id, true);
   });
 })();
