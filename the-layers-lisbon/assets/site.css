@@ -783,8 +783,8 @@
   .hero-card{background:#fbf8f3; overflow:visible}
   .hero{position:relative; z-index:2}
   .hero-media{border:0; border-radius:0;
-    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V90C88 97 77 99 64 95C50 91 37 87 23 92C13 95 6 97 0 95Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
-            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V90C88 97 77 99 64 95C50 91 37 87 23 92C13 95 6 97 0 95Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V88C90 96 78 99 65 95C52 91 40 87 28 91C17 95 9 97 4 94C1.5 92.5 0 90 0 86Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V88C90 96 78 99 65 95C52 91 40 87 28 91C17 95 9 97 4 94C1.5 92.5 0 90 0 86Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
   .hero-media .vid-toggle{bottom:auto}
   .vid-toggle{z-index:4}
   @media (min-width:900px){
@@ -1009,3 +1009,32 @@
   .cutout::before, .cutout::after{content:""; position:absolute; z-index:2; width:86px; height:24px; background:rgba(245,205,89,.75)}
   .cutout::before{top:2%; left:30%; transform:rotate(-12deg)}
   .cutout::after{bottom:8%; right:6%; transform:rotate(28deg); background:rgba(242,163,195,.8)}
+
+  /* ===== parede: objetos reais de café em vez de molduras desenhadas ===== */
+  .frames{gap:clamp(34px, 5vw, 56px) clamp(18px, 3vw, 34px); padding-top:30px}
+  .fr, .fr.f1, .fr.f2, .fr.f3, .fr.f4{border:0; border-image:none; outline:0; clip-path:none; border-radius:0; transform-origin:50% -30px; box-shadow:0 18px 30px -16px rgba(20,19,18,.45)}
+  .fr::before, .fr::after{display:block}
+  /* 1 · quadro de letras de feltro, moldura de madeira */
+  .fr.f1{background:repeating-linear-gradient(180deg, #1d1c1b 0 6px, #121110 6px 8px); color:#fff; border:11px solid #b7895a; box-shadow:inset 0 0 0 1px rgba(0,0,0,.4), 0 18px 30px -16px rgba(20,19,18,.5)}
+  .fr.f1 q{color:#fff; letter-spacing:.06em; font-weight:700}
+  .fr.f1 .sc{color:var(--yellow)} .fr.f1 small{color:rgba(255,255,255,.6)}
+  /* fio e prego */
+  .fr.f1::before, .fr.f4::before{top:-42px; width:76px; height:42px; background:linear-gradient(to top right, transparent calc(50% - 1px), #6b5a4a 50%, transparent calc(50% + 1px)) left/50% 100% no-repeat, linear-gradient(to top left, transparent calc(50% - 1px), #6b5a4a 50%, transparent calc(50% + 1px)) right/50% 100% no-repeat}
+  .fr.f1::after, .fr.f4::after{top:-48px; width:9px; height:9px; margin-left:-4.5px; background:radial-gradient(circle at 35% 35%, #d9d4cc, #6f6a63); box-shadow:0 1px 2px rgba(0,0,0,.4)}
+  /* 2 · néon em acrílico, pendurado por duas correntes */
+  .fr.f2{background:#1c1420; border-radius:14px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.08), 0 18px 34px -14px rgba(255,79,150,.45)}
+  .fr.f2 q{font-family:var(--m-notes); font-weight:400; font-size:clamp(22px, 4.2vw, 30px); letter-spacing:.04em; color:#ffe3ef; text-shadow:0 0 4px #ff8fc0, 0 0 12px #ff4f96, 0 0 26px #ff2f86}
+  .fr.f2 .sc{color:#fff4c4; text-shadow:0 0 4px #ffd84d, 0 0 14px #f5b400}
+  .fr.f2 small{color:rgba(255,227,239,.55)}
+  .fr.f2::before{top:-40px; left:18%; right:18%; width:auto; height:40px; transform:none; background:linear-gradient(#8a857e,#8a857e) left/1.5px 100% no-repeat, linear-gradient(#8a857e,#8a857e) right/1.5px 100% no-repeat}
+  .fr.f2::after{display:none}
+  /* 3 · cartaz de papel colado com fita */
+  .fr.f3{background:var(--yellow); color:var(--ink); padding:30px 22px; --r:-2.5deg}
+  .fr.f3 q{font-family:var(--m-goop); font-weight:400; font-size:clamp(22px, 4vw, 28px); letter-spacing:.01em}
+  .fr.f3 .sc{color:var(--orange)} .fr.f3 small{color:rgba(20,19,18,.6)}
+  .fr.f3::before, .fr.f3::after{top:-10px; width:64px; height:22px; margin:0; background:rgba(255,255,255,.62); box-shadow:0 1px 1px rgba(0,0,0,.06); border-radius:0}
+  .fr.f3::before{left:10px; transform:rotate(-8deg)} .fr.f3::after{left:auto; right:10px; transform:rotate(7deg)}
+  /* 4 · gravura emoldurada com passe-partout */
+  .fr.f4{background:#fff; border:10px solid #2b211b; box-shadow:inset 0 0 0 14px #fbf8f3, inset 0 0 0 15px rgba(20,19,18,.25), 0 18px 30px -16px rgba(20,19,18,.5); padding:36px 26px}
+  .fr.f4 q{font-family:var(--m-bounce); font-weight:400; font-size:clamp(20px, 3.6vw, 26px)}
+  .fr.f3::before, .fr.f3::after{display:block}
