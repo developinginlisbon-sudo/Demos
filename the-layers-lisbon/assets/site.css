@@ -824,3 +824,21 @@
   .ohead::before, .ohead::after{display:none}
   .oic{width:44px; height:44px}
   .oic path[opacity]{fill:var(--acc); opacity:1}
+
+  /* cartazes (ref. zasutsky.com): imagem em cima, branco em baixo, título e ficha técnica */
+  .pc-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(12px, 2vw, 26px)}
+  .pc{display:flex; flex-direction:column; background:#fff; color:var(--ink); text-decoration:none; box-shadow:0 1px 0 rgba(20,19,18,.06), 0 14px 34px -18px rgba(20,19,18,.28); transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
+  .pc:hover{transform:translateY(-4px); box-shadow:0 1px 0 rgba(20,19,18,.06), 0 24px 44px -20px rgba(20,19,18,.35)}
+  .pc-img{display:block; aspect-ratio:4/3.9; overflow:hidden}
+  .pc-img img{display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease)}
+  .pc:hover .pc-img img{transform:scale(1.04)}
+  .pc-img.inset{margin:clamp(12px, 2.2vw, 26px) clamp(12px, 2.2vw, 26px) 0; background:#ece6df; display:grid; place-items:center}
+  .pc-img.inset img{width:72%; height:78%; object-fit:contain; filter:drop-shadow(10px 12px 10px rgba(20,19,18,.22))}
+  .pc-b{display:flex; flex-direction:column; flex:1; padding:clamp(14px, 2.2vw, 26px)}
+  .pc-b b{font:800 clamp(17px, 2.3vw, 32px)/1 var(--disp); text-transform:uppercase; letter-spacing:.01em; margin:clamp(14px, 2.4vw, 34px) 0 clamp(14px, 2.4vw, 34px)}
+  .pc-meta{margin-top:auto; display:grid; grid-template-columns:auto 1fr auto; gap:12px; font:600 clamp(7px, .7vw, 9px)/1.45 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--ink)}
+  @media (max-width:699px){ .pc-meta{grid-template-columns:1fr 1fr} .pc-meta .pc-x{display:none} .pc-meta span{font-size:7.5px} }
+  @media (min-width:1100px){ .pc-grid{grid-template-columns:repeat(4, 1fr)} }
+  .pc-img.inset{margin:0; box-sizing:border-box; border:clamp(12px, 2.2vw, 26px) solid #fff; border-bottom:0}
+  .pc-img.inset img[src*="bolo"]{mix-blend-mode:multiply; filter:none}
+  @media (max-width:699px){ .pc-meta{grid-template-columns:1fr} .pc-meta span:nth-child(2){display:none} }
