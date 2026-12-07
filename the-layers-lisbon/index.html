@@ -472,6 +472,61 @@
     *, *::before, *::after{animation:none !important; transition:none !important}
     .reveal, .hero h1 > span{opacity:1 !important; transform:none !important}
   }
+
+  /* ================= botões: sistema novo (etiquetas, autocolantes, sublinhados) ================= */
+  .pill{border-radius:6px; border:2px solid var(--ink); padding:12px 18px; font:800 12.5px/1 var(--disp); letter-spacing:.06em; box-shadow:4px 4px 0 var(--ink); transition:transform .18s var(--ease), box-shadow .18s var(--ease), background .2s}
+  .pill:hover{transform:translate(-2px,-2px) rotate(-1deg); box-shadow:6px 6px 0 var(--ink)}
+  .pill:active{transform:translate(4px,4px); box-shadow:0 0 0 var(--ink)}
+  .pill.ink{box-shadow:4px 4px 0 var(--orange)}
+  .pill.ink:hover{box-shadow:6px 6px 0 var(--orange)}
+  .pill.ghost{border-style:dashed; box-shadow:none; background:transparent}
+  .pill.ghost:hover{border-style:solid; box-shadow:4px 4px 0 currentColor}
+  .pill.pink{background:var(--pink)}
+  /* autocolante em estrela */
+  .burst{display:inline-grid; place-items:center; text-align:center; width:132px; height:132px; padding:18px; background:var(--yellow); color:var(--ink); text-decoration:none; clip-path:polygon(50% 0%,57% 9%,68% 3%,71% 14%,83% 11%,82% 23%,94% 24%,89% 35%,100% 40%,92% 50%,100% 60%,89% 65%,94% 76%,82% 77%,83% 89%,71% 86%,68% 97%,57% 91%,50% 100%,43% 91%,32% 97%,29% 86%,17% 89%,18% 77%,6% 76%,11% 65%,0% 60%,8% 50%,0% 40%,11% 35%,6% 24%,18% 23%,17% 11%,29% 14%,32% 3%,43% 9%); font:800 14px/1.05 var(--disp); text-transform:uppercase; letter-spacing:.02em; transform:rotate(-10deg); transition:transform .5s var(--ease); cursor:pointer; border:0}
+  .burst small{display:block; font:600 9px var(--mono); letter-spacing:.14em; margin-top:6px}
+  .burst:hover{transform:rotate(8deg) scale(1.06)}
+  .burst.pink{background:var(--pink)} .burst.orange{background:var(--orange); color:#fff; width:150px; height:150px; font-size:13.5px}
+  @keyframes jiggle{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(-4deg) scale(1.03)}}
+  .burst.live{animation:jiggle 3.2s ease-in-out infinite}
+  .burst.live:hover{animation:none}
+  /* link com sublinhado ondulado (texto grande) */
+  .wlink{display:inline-flex; flex-direction:column; gap:2px; text-decoration:none; color:inherit; padding-top:8px; border-top:2px solid currentColor}
+  .wlink small{font:600 10px var(--mono); letter-spacing:.16em; text-transform:uppercase; opacity:.8}
+  .wlink b{font:800 clamp(22px, 5vw, 30px)/1 var(--disp); text-transform:uppercase; letter-spacing:-.01em; padding-bottom:12px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23f87154' stroke-width='2.2'/%3E%3C/svg%3E") 0 100%/24px 8px repeat-x; transition:background-position .6s linear}
+  .wlink:hover b{background-position:48px 100%}
+  .ulink{border-bottom:0; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23f87154' stroke-width='2.2'/%3E%3C/svg%3E") 0 100%/18px 6px repeat-x; padding-bottom:8px}
+  .ulink:hover{background-position:36px 100%}
+  /* emblemas (tags) */
+  .tag{border-radius:0; padding:4px 10px; clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%)}
+  /* separadores da carta: carimbos */
+  .tab{border-radius:4px; border:2px solid var(--ink); transition:transform .2s var(--ease), background .2s}
+  .tab:nth-child(odd){transform:rotate(-1.5deg)} .tab:nth-child(even){transform:rotate(1.5deg)}
+  .tab:hover{transform:rotate(0) translateY(-2px)}
+  .tab[aria-selected="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink); box-shadow:3px 3px 0 var(--orange); transform:rotate(0)}
+  .tabs{padding-top:6px; padding-bottom:8px}
+  /* + da carta: carimbo quadrado */
+  .add{border-radius:8px; border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink); background:#fff}
+  .add:hover{background:var(--yellow); border-color:var(--ink); transform:rotate(-8deg)}
+  .add.has{background:var(--orange); color:#fff; box-shadow:3px 3px 0 var(--ink)}
+  /* setas das fotos */
+  .arrow{border-radius:8px; border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink); transition:transform .2s var(--ease)}
+  .arrow#prev{transform:rotate(-4deg)} .arrow#next{transform:rotate(4deg); background:var(--yellow)}
+  .arrow:hover{transform:rotate(0) scale(1.06)}
+  /* selos "sem comissões" */
+  .perks-o span{border:1.5px dashed var(--ink); border-radius:3px; background:#fff}
+  .perks-o span:nth-child(1){transform:rotate(-2deg)} .perks-o span:nth-child(2){transform:rotate(1.5deg)} .perks-o span:nth-child(3){transform:rotate(-1deg)}
+  /* levantar / entrega */
+  .seg{border-radius:6px; background:transparent; border:2px solid var(--ink); padding:0; gap:0; overflow:hidden}
+  .seg button{border-radius:0}
+  .seg button + button{border-left:2px solid var(--ink)}
+  /* navegação flutuante e carrinho */
+  .brand{border-radius:12px; border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink)}
+  .status{border-radius:6px; border:1.5px solid var(--ink); box-shadow:3px 3px 0 rgba(20,19,18,.9)}
+  .cart-fab button{border-radius:10px; border:2px solid var(--ink); background:var(--yellow); color:var(--ink); box-shadow:4px 4px 0 var(--ink)}
+  .x-btn{border-radius:8px; border-width:2px}
+  .socials a{border-radius:8px; border-width:2px}
+  .socials a:nth-child(1){transform:rotate(-4deg)} .socials a:nth-child(2){transform:rotate(3deg)}
 </style>
 </head>
 <body>
@@ -521,7 +576,7 @@
         </h1>
         <p class="lead">Uma coffeehouse em <b>São Sebastião</b> onde tudo se faz camada a camada: café de especialidade, brunch até ao fecho e, à sexta e ao sábado, <b>cocktails e vinho até às 22h</b>. Traz o portátil, traz o cão.</p>
         <div class="ctas">
-          <a class="pill pink" href="#carta">Ver a carta <span class="ar">→</span></a>
+          <a class="burst live" href="#carta">Ver a<br>carta<small>Brunch · café</small></a>
           <a class="ulink" href="#encomendar">Encomendar take-away</a>
         </div>
       </div>
@@ -613,7 +668,7 @@
     <div>
       <h2 class="pz-h reveal" id="brunch-h">Slow<br>mornings.</h2>
       <p class="pz-txt reveal">Tostas de fermentação lenta, ovos, abacate, granola e o The Twist acabado de sair. Servido das 9h às 17h, todos os dias. Sem pressa.</p>
-      <div class="ctas reveal"><a class="pill ink" href="#carta">Ver o brunch <span class="ar">→</span></a></div>
+      <div class="ctas reveal"><a class="wlink" href="#carta"><small>Vê o nosso</small><b>Brunch →</b></a></div>
       <p class="pz-sub reveal">Brunch at The Layers</p>
     </div>
     <div class="art reveal">
@@ -759,7 +814,7 @@
         <h3>Escolhe, diz a hora, passa cá</h3>
         <div class="perks-o"><span>Sem comissões</span><span>Pronto à hora</span><span>Pagas ao balcão</span></div>
         <p>Adiciona pratos, bebidas e doces com o <b>+</b> da carta. Escolhes a hora de levantamento e o pedido chega-nos por WhatsApp.</p>
-        <button class="pill ink" type="button" id="startOrder">Começar encomenda <span class="ar">→</span></button>
+        <button class="burst orange live" type="button" id="startOrder">Começar<br>encomenda<small>sem comissões</small></button>
       </div>
 
       <form class="ocard reveal" id="cakeForm" novalidate>
@@ -796,7 +851,7 @@
     <div class="eyebrow center mono reveal">Eventos & pop-ups</div>
     <h2 class="d reveal"><span class="o">Manhãs de panquecas,</span><span class="x">noites de vinho.</span></h2>
     <p class="reveal">Pop-ups com convidados, pequenos-almoços para conhecer gente nova e, à sexta e ao sábado, o bar aberto até às 22h. Tudo é anunciado primeiro aqui e no Instagram.</p>
-    <a class="pill pink reveal" href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener">Próximos eventos <span class="ar">→</span></a>
+    <a class="burst pink live reveal" href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener">Próximos<br>eventos<small>no Instagram ↗</small></a>
     <div class="poster reveal"><img src="assets/ig/pancake-poster.jpg" alt="Cartaz do Pancake Brunch pop-up no The Layers" loading="lazy"></div>
     <div class="poster-cap mono reveal">Último pop-up · Pancake Brunch × Sasha Podrasoff</div>
   </section>
@@ -810,7 +865,7 @@
       </div>
       <div class="reveal">
         <p>Pratos novos, a bebida da estação e os próximos pop-ups aparecem primeiro em <b>@thelayers.lisbon</b>.</p>
-        <a class="pill pink" href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener">@thelayers.lisbon <span class="ar">→</span></a>
+        <a class="wlink" href="https://www.instagram.com/thelayers.lisbon/" target="_blank" rel="noopener"><small>Segue-nos</small><b>@thelayers.lisbon ↗</b></a>
       </div>
     </div>
     <div class="ig-row">
