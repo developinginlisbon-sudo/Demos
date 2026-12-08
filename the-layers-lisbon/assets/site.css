@@ -1493,3 +1493,11 @@
   .card:nth-child(4n+1), .card:nth-child(4n+3){--sh:url(art/frames/sk1-sh.webp)}
   .card:nth-child(4n+2){--sh:url(art/frames/sk2-sh.webp)}
   .card:nth-child(4n){--sh:url(art/frames/sk3-sh.webp)}
+  /* stepper do carrinho: sem flash/linha ao tocar, círculo rosa dentro da cápsula */
+  .qty{padding:4px; gap:6px}
+  .qty button{-webkit-tap-highlight-color:transparent; outline:0; display:grid; place-items:center; line-height:1}
+  .qty button:hover{background:transparent}
+  @media (hover:hover){ .qty button:hover{background:var(--pink)} }
+  .qty button:active{background:var(--pink)}
+  .qty button:focus-visible{box-shadow:0 0 0 2px var(--ink)}
+  button, a{-webkit-tap-highlight-color:transparent}
