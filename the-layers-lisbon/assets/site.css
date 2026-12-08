@@ -1483,3 +1483,13 @@
   .ov-lang a[aria-current]{background:var(--yellow); border:0; box-shadow:inset 0 0 0 2px var(--ink)}
   @media (hover:hover){ .ov-lang a:not([aria-current]):hover{background:var(--paper-2)} }
   @media (max-width:380px){ .ov-lang a{padding:10px 9px; min-width:40px} }
+  /* animações suaves: só transform/opacity (tratadas pela placa gráfica) */
+  .menu-ov, .menu-open .menu-ov{clip-path:none}
+  .menu-ov{opacity:0; transform:translateY(-16px); transition:opacity .3s ease, transform .45s var(--ease), visibility 0s .45s}
+  .menu-open .menu-ov{opacity:1; transform:none; transition:opacity .3s ease, transform .45s var(--ease), visibility 0s}
+  .card{filter:none !important}
+  /* sombra pré-desenhada (o filtro drop-shadow era recalculado em cada imagem da animação) */
+  .card::before{content:""; position:absolute; top:-10%; bottom:-10%; left:-11.8%; right:-11.8%; z-index:-1; pointer-events:none; background:var(--sh) center/100% 100% no-repeat}
+  .card:nth-child(4n+1), .card:nth-child(4n+3){--sh:url(art/frames/sk1-sh.webp)}
+  .card:nth-child(4n+2){--sh:url(art/frames/sk2-sh.webp)}
+  .card:nth-child(4n){--sh:url(art/frames/sk3-sh.webp)}
