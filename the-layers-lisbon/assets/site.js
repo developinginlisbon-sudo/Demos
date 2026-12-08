@@ -491,6 +491,35 @@
       });
       sp.innerHTML = html;
     });
+    /* titulos em duas partes (contorno + destaque): traducao feita a mao, o tradutor partia o sentido */
+    var HEADS = {
+      'café, brunch|e bolos em camadas.|todos os dias.': {en:['Coffee, brunch','and layer cakes.','Every day.'], es:['Café, brunch','y tartas por capas.','Todos los días.'], fr:['Café, brunch','et gâteaux à étages.','Tous les jours.'], de:['Kaffee, Brunch','und Schichttorten.','Jeden Tag.'], it:['Caffè, brunch','e torte a strati.','Tutti i giorni.']},
+      'escolhe a tua|camada': {en:['Choose your','layer'], es:['Elige tu','capa'], fr:['Choisis ton','étage'], de:['Wähle deine','Schicht'], it:['Scegli il tuo','strato']},
+      'as nossas|camadas': {en:['Our','layers'], es:['Nuestras','capas'], fr:['Nos','étages'], de:['Unsere','Schichten'], it:['I nostri','strati']},
+      'uma sala de estar|na avenida': {en:['A living room','on the avenue'], es:['Una sala de estar','en la avenida'], fr:['Un salon','sur l’avenue'], de:['Ein Wohnzimmer','an der Avenida'], it:['Un salotto','sul viale']},
+      'frases da|casa': {en:['Sayings from the','house'], es:['Frases de la','casa'], fr:['Les phrases de la','maison'], de:['Sprüche aus dem','Haus'], it:['Frasi della','casa']},
+      'manhãs de panquecas,|noites de vinho.': {en:['Pancake mornings,','wine nights.'], es:['Mañanas de tortitas,','noches de vino.'], fr:['Matins pancakes,','soirées vin.'], de:['Pancake-Morgen,','Weinabende.'], it:['Mattine di pancake,','serate di vino.']},
+      'vê o que está|a sair do balcão|antes de todos.': {en:['See what’s','coming off the counter','before anyone else.'], es:['Mira lo que','sale de la barra','antes que nadie.'], fr:['Vois ce qui','sort du comptoir','avant tout le monde.'], de:['Sieh, was','frisch vom Tresen kommt,','vor allen anderen.'], it:['Guarda cosa','esce dal bancone','prima di tutti.']}
+    };
+    var HPAL = ['var(--lilac)','var(--yellow)','var(--red)','var(--pink)','var(--green)','var(--blue)'];
+    document.querySelectorAll('h1, h2').forEach(function(h){
+      if (!h.querySelector('.x')) return;
+      var parts = [].filter.call(h.children, function(c){ return c.tagName === 'SPAN'; });
+      var key = parts.map(function(c){ return c.textContent.replace(/\s+/g, ' ').trim().toLowerCase(); }).join('|'), t = HEADS[key] && HEADS[key][cur];
+      if (!t) return;
+      h.classList.add('notranslate');
+      parts.forEach(function(c, i){
+        if (!c.classList.contains('x')){ c.textContent = t[i]; return; }
+        c.textContent = ''; var n = 0;
+        t[i].split(/(\s+)/).forEach(function(word){
+          if (!word) return;
+          if (/^\s+$/.test(word)){ c.appendChild(document.createTextNode(' ')); return; }
+          var w = document.createElement('span'); w.style.whiteSpace = 'nowrap';
+          word.split('').forEach(function(ch){ var e = document.createElement('span'); e.className = 'ch'; e.textContent = ch; e.style.setProperty('--lc', HPAL[(n++) % HPAL.length]); w.appendChild(e); });
+          c.appendChild(w);
+        });
+      });
+    });
     /* horas (9h–17h) ficam como estao: o tradutor parte-as */
     var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), re = /\d{1,2}h\s?[–-]\s?\d{1,2}h/, nodes = [], n;
     while ((n = tw.nextNode())) if (re.test(n.nodeValue) && !n.parentNode.closest('script,style,.notranslate')) nodes.push(n);
