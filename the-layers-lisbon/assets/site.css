@@ -1476,3 +1476,10 @@
   .hero h1 .x .ch{color:var(--lc)}
   /* palavras em destaque (minimalistas): fonte MimoBounce do pack; o "Todos os dias." do topo mantém a original */
   .x:not(.hero h1 .x){font-family:"MimoBounce", var(--sans); font-weight:400; letter-spacing:.01em}
+  /* idiomas no menu: uma só cápsula segmentada */
+  .ov-lang{display:inline-flex; flex-wrap:nowrap; gap:0; width:max-content; max-width:100%; border:2px solid var(--ink); border-radius:999px; overflow:hidden; padding:3px; background:#fff; box-shadow:3px 3px 0 var(--ink)}
+  .ov-lang a{border:0; border-radius:999px; padding:10px 13px; color:var(--ink); min-width:44px; text-align:center; transition:background .2s}
+  .ov-lang a + a{position:relative}
+  .ov-lang a[aria-current]{background:var(--yellow); border:0; box-shadow:inset 0 0 0 2px var(--ink)}
+  @media (hover:hover){ .ov-lang a:not([aria-current]):hover{background:var(--paper-2)} }
+  @media (max-width:380px){ .ov-lang a{padding:10px 9px; min-width:40px} }
