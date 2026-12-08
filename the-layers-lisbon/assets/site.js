@@ -172,6 +172,15 @@
     save(); render();
     if (d > 0){ fab.classList.remove('bump'); void fab.offsetWidth; fab.classList.add('bump'); }
   }
+  var TRASH = '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48H180V36A28,28,0,0,0,152,8H104A28,28,0,0,0,76,36V48H40a12,12,0,0,0,0,24h4V208a20,20,0,0,0,20,20H192a20,20,0,0,0,20-20V72h4a12,12,0,0,0,0-24ZM100,36a4,4,0,0,1,4-4h48a4,4,0,0,1,4,4V48H100Zm88,168H68V72H188ZM116,104v64a12,12,0,0,1-24,0V104a12,12,0,0,1,24,0Zm48,0v64a12,12,0,0,1-24,0V104a12,12,0,0,1,24,0Z"/></svg>';
+  /* lixo: apaga a encomenda toda de uma vez */
+  (function(){
+    var x = document.getElementById('drClose'); if (!x || document.getElementById('drClear')) return;
+    var c = document.createElement('button'); c.type = 'button'; c.id = 'drClear'; c.className = 'dr-clear';
+    c.setAttribute('aria-label', 'Apagar tudo'); c.innerHTML = TRASH + '<span>Apagar tudo</span>';
+    c.onclick = function(){ cart = {}; save(); render(); };
+    x.parentNode.insertBefore(c, x);
+  })();
   function render(){
     var n = nItems(), t = total();
     document.getElementById('fabN').textContent = n;
@@ -184,10 +193,11 @@
     var ul = document.getElementById('lines'); ul.innerHTML = '';
     Object.keys(cart).forEach(function(k){
       var li = document.createElement('li');
-      li.innerHTML = '<div><b>' + MENU[k].n + '</b><small>' + eur(MENU[k].p) + '</small></div><div class="qty"><button type="button" aria-label="Menos">−</button><span>' + cart[k] + '</span><button type="button" aria-label="Mais">+</button></div><span class="lt">' + eur(cart[k]*MENU[k].p) + '</span>';
+      li.innerHTML = '<div><b>' + MENU[k].n + '</b><small>' + eur(MENU[k].p) + '</small></div><div class="qty"><button type="button" aria-label="' + (cart[k] === 1 ? 'Remover' : 'Menos') + '">' + (cart[k] === 1 ? TRASH : '−') + '</button><span>' + cart[k] + '</span><button type="button" aria-label="Mais">+</button></div><span class="lt">' + eur(cart[k]*MENU[k].p) + '</span>';
       var bs = li.querySelectorAll('button'); bs[0].onclick = function(){ add(k, -1); }; bs[1].onclick = function(){ add(k, 1); };
       ul.appendChild(li);
     });
+    var clr = document.getElementById('drClear'); if (clr) clr.hidden = n === 0;
     document.getElementById('empty').hidden = n > 0;
     document.getElementById('checkout').hidden = n === 0;
     document.getElementById('oTot').textContent = eur(t);

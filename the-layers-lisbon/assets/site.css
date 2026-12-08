@@ -1501,3 +1501,14 @@
   .qty button:active{background:var(--pink)}
   .qty button:focus-visible{box-shadow:0 0 0 2px var(--ink)}
   button, a{-webkit-tap-highlight-color:transparent}
+  /* botão do lixo no carrinho */
+  .dr-head{display:flex; align-items:center; gap:10px}
+  .dr-head h3{margin-right:auto}
+  .dr-clear{display:inline-flex; align-items:center; gap:7px; height:38px; padding:0 12px; border:2px solid var(--ink); border-radius:8px; background:#fff; color:var(--ink); font:700 11px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; cursor:pointer}
+  .dr-clear[hidden]{display:none}
+  .dr-clear svg{width:16px; height:16px}
+  @media (hover:hover){ .dr-clear:hover{background:var(--pink)} }
+  .dr-clear:active{background:var(--pink)}
+  @media (max-width:380px){ .dr-clear span{display:none} .dr-clear{width:44px; justify-content:center; padding:0} }
+  .qty button svg{width:15px; height:15px}
+  .dr-clear{white-space:nowrap; flex:none}
