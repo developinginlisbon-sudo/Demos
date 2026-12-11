@@ -666,3 +666,4 @@ main > section:first-child, main > .hero{border-top:0}
 @media (max-width:899px){ .hero-art{width:100%; height:auto; max-height:none} }
 .hero-art .sharp{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
 .hero-art .sharp{-webkit-mask-image:none;mask-image:none}
+@media (max-width:899px){ .hero-in{min-height:calc(100svh - 64px); align-content:center} }
