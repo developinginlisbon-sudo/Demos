@@ -26,7 +26,6 @@
   --ease:cubic-bezier(.2,0,0,1);          /* M3 emphasized */
   --ease-d:cubic-bezier(.05,.7,.1,1);     /* M3 emphasized decelerate */
 }
-@view-transition{navigation:auto}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%; scroll-padding-top:calc(var(--bar) + 8px)}
 body{margin:0; background:var(--paper); color:var(--ink); font:400 16px/1.6 var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden}
@@ -440,6 +439,15 @@ blockquote b{font-weight:500; color:var(--blue)}
   .emblem{display:block}
 }
 
+/* transição entre páginas: o nome SANO aparece e desvanece para a página seguinte */
+.veil{position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; gap:16px; background:var(--paper); color:var(--blue); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .7s ease, visibility 0s linear .7s}
+.veil .stamp{width:58px; height:58px}
+.veil .word{font-size:24px}
+.veil > *{opacity:0; transform:translateY(8px); transition:opacity .7s ease, transform .9s var(--ease-d)}
+.veil.on, .tr-in .veil{opacity:1; visibility:visible; pointer-events:auto; transition:opacity .45s ease, visibility 0s}
+.veil.on > *, .tr-in .veil > *{opacity:1; transform:none}
+.tr-in .veil > *{transition:none}
+
 /* aparecer ao descer */
 .reveal{opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform .9s var(--ease-d)}
 .reveal.in{opacity:1; transform:none}
@@ -502,7 +510,7 @@ blockquote b{font-weight:500; color:var(--blue)}
 @media (prefers-reduced-motion:reduce){
   *, *::before, *::after{animation:none !important; transition:none !important}
   .reveal{opacity:1; transform:none}
-  @view-transition{navigation:none}
+  .veil{display:none}
 }
 
 /* telemóvel: só desenho + texto; as fotos ficam no carrossel do topo */

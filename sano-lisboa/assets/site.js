@@ -281,5 +281,20 @@
     new IntersectionObserver(function(es){ band.style.animationPlayState = es[0].isIntersecting ? 'running' : 'paused'; }, {rootMargin:'100px 0px'}).observe(band);
   }
 
+  /* ---------- transição entre páginas ---------- */
+  var veil = document.querySelector('.veil'), root = document.documentElement;
+  if (root.classList.contains('tr-in')) setTimeout(function(){ root.classList.remove('tr-in'); }, 350);
+  window.addEventListener('pageshow', function(e){ if (e.persisted && veil){ veil.classList.remove('on'); root.classList.remove('tr-in'); } });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href]');
+    if (!a || !veil || reduced || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target === '_blank' || a.hasAttribute('download') || a.origin !== location.origin) return;
+    if (a.pathname === location.pathname) return;
+    e.preventDefault();
+    try { sessionStorage.setItem('sano-tr', '1'); } catch(x){}
+    veil.classList.add('on');
+    setTimeout(function(){ location.href = a.href; }, 650);
+  });
+
   if (EN) applyLang(); else if (dName) setDay(0, true);
 })();
