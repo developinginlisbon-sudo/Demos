@@ -657,3 +657,12 @@ main > section:first-child, main > .hero{border-top:0}
 .status-l{margin:0; font-size:14px; letter-spacing:.06em; color:var(--blue)}
 @media (max-width:899px){ .hero-art{height:clamp(170px, calc(100svh - 330px), 400px)} }
 .mrow-t .status-l{font:400 14px/1.4 var(--tw, "Courier Prime", monospace); letter-spacing:.04em; color:var(--blue)}
+/* v7: hero em linha (fundo já no tom do papel) e sem linhas duplicadas */
+.hero-art{aspect-ratio:1077 / 896}
+.hero-art .sharp{-webkit-mask-image:none; mask-image:none}
+.hours div{border-top:1px solid rgba(35,51,163,.3)}
+.hours div:first-child{border-top:0}
+.hours div:last-child{border-bottom:0}
+@media (max-width:899px){ .hero-art{width:100%; height:auto; max-height:none} }
+.hero-art .sharp{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+.hero-art .sharp{-webkit-mask-image:none;mask-image:none}
