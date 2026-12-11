@@ -637,3 +637,7 @@ main > section:first-child, main > .hero{border-top:0}
 .row-img{grid-row:1 / 3}
 @media (min-width:900px){ .row-a:has(.add + .add){grid-column:3; grid-row:1; margin-top:0} }
 @media (min-width:900px){ .menu-home{max-width:none} .menu-home > *{max-width:760px; margin-left:auto; margin-right:auto} .menu-home > .link{display:flex; width:max-content} }
+.emblem{width:auto; height:auto; margin:30px auto 18px}
+.emblem .stamp{position:static; transform:none; margin:0 auto}
+.emblem > svg.stamp{width:64px; height:64px; animation:none}
+.emblem > svg.stamp text{font:500 23px var(--sans); letter-spacing:5px; fill:#fff}
