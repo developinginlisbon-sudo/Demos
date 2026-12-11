@@ -28,7 +28,9 @@ img{height:auto}
 a{color:inherit}
 button{font:inherit; color:inherit}
 a, button{-webkit-tap-highlight-color:transparent}
-h1,h2,h3{margin:0; font-weight:500; letter-spacing:-.01em; line-height:1.02}
+h1,h2,h3{margin:0; font-weight:500; letter-spacing:.14em; line-height:1.14; text-transform:uppercase}
+/* títulos no estilo do logo SANO: geométrica em maiúsculas espaçadas + linha em máquina de escrever, como "Insanely Healthy" no toldo */
+h1 span, h2 span{display:block; margin-top:.45em; font-family:var(--tw); font-weight:700; text-transform:none; letter-spacing:0; line-height:1.2}
 p{margin:0}
 .wrap{width:100%; max-width:1180px; margin:0 auto; padding:0 var(--pad)}
 .tw{font-family:var(--tw); letter-spacing:.02em}
@@ -66,9 +68,9 @@ p{margin:0}
 /* ---------- hero ---------- */
 .hero{display:grid; gap:26px; padding:26px var(--pad) 40px; max-width:1180px; margin:0 auto}
 .tag{color:var(--cobalt); font-size:15px; margin-bottom:12px}
-.hero h1{font-size:clamp(40px, 11.5vw, 84px); font-weight:500; color:var(--blue); text-wrap:balance}
-.hero h1 em{font-style:normal; font-family:var(--hand); font-weight:500; font-size:1.08em; color:var(--cobalt)}
-.hero h1 span{display:block; color:var(--ink); font-weight:400}
+.hero h1{font-size:clamp(30px, 8.6vw, 62px); font-weight:500; color:var(--blue); text-wrap:balance}
+.hero h1 em{font-style:normal; font-family:var(--hand); font-weight:500; font-size:1.25em; line-height:.8; letter-spacing:0; text-transform:none; color:var(--cobalt)}
+.hero h1 span{color:var(--ink); font-size:.66em}
 .lead{margin-top:18px; max-width:44ch; font-size:17px; color:var(--ink-2)}
 .ctas{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
 .hero-arch{position:relative}
@@ -88,8 +90,8 @@ p{margin:0}
 section{position:relative}
 .eyebrow{display:inline-flex; align-items:center; gap:10px; color:var(--cobalt); font-size:14px; margin-bottom:12px}
 .eyebrow::before{content:""; width:26px; height:1.5px; background:currentColor}
-h2{font-size:clamp(34px, 9vw, 64px); color:var(--blue); text-wrap:balance}
-h2 span{display:block; color:var(--ink); font-weight:400}
+h2{font-size:clamp(25px, 6.8vw, 46px); color:var(--blue); text-wrap:balance}
+h2 span{color:var(--ink); font-size:.74em}
 .sec-head{margin-bottom:28px}
 .sub{margin-top:16px; max-width:56ch; color:var(--ink-2); font-size:17px}
 
@@ -116,15 +118,17 @@ h2 span{display:block; color:var(--ink); font-weight:400}
 .item .ph{aspect-ratio:1; border-radius:999px 999px 12px 12px; overflow:hidden; background:var(--sky); border:3px solid var(--cobalt)}
 .item .ph img{width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease)}
 @media (hover:hover){ .item:hover .ph img{transform:scale(1.05)} }
-.kind{margin-top:12px; color:var(--cobalt); font-size:12.5px; text-transform:uppercase; letter-spacing:.08em}
-.item h3{margin-top:4px; font-size:20px; color:var(--ink)}
+.kind{margin-top:12px; display:flex; justify-content:space-between; gap:8px; color:var(--cobalt); font-size:12.5px; text-transform:uppercase; letter-spacing:.08em}
+.kind .pr{color:var(--ink); font-weight:700; letter-spacing:0; text-transform:none; white-space:nowrap}
+.menu-note{margin-top:26px; font-size:14px; color:var(--ink-2); max-width:62ch}
+.item h3{margin-top:6px; font-size:15.5px; letter-spacing:.12em; color:var(--blue)}
 .item p:last-child{margin-top:4px; font-size:14.5px; line-height:1.45; color:var(--ink-2)}
 
 /* natal */
 .xmas{margin-top:56px; display:grid; gap:22px; background:var(--blue); color:#fff; border-radius:26px; padding:28px 22px 22px; overflow:hidden}
 .tag-w{font-size:14px; opacity:.85; text-transform:uppercase; letter-spacing:.08em}
-.xmas h3{margin:10px 0 12px; font-size:clamp(30px, 8vw, 46px); font-weight:500}
-.xmas h3 span{font-family:var(--hand); font-size:1.12em; color:#c7d3ff}
+.xmas h3{margin:10px 0 12px; font-size:clamp(22px, 6vw, 36px); font-weight:500}
+.xmas h3 span{display:inline; font-family:var(--hand); font-weight:500; font-size:1.5em; letter-spacing:.02em; text-transform:none; color:#c7d3ff}
 .xmas p{opacity:.9}
 .xl{list-style:none; padding:0; margin:18px 0 0; display:grid; gap:0}
 .xl li{padding:11px 0; border-top:1px solid rgba(255,255,255,.22); font-size:17px}
@@ -139,7 +143,7 @@ h2 span{display:block; color:var(--ink); font-weight:400}
 .days{display:flex; gap:6px; margin:22px 0 18px; flex-wrap:wrap}
 .day{min-width:56px; min-height:48px; padding:0 12px; border-radius:999px 999px 10px 10px; border:1.5px solid var(--blue); background:#fff; color:var(--blue); font-weight:500; letter-spacing:.04em; cursor:pointer; transition:background .2s, color .2s, transform .25s var(--ease)}
 .day[aria-selected="true"]{background:var(--blue); color:#fff; transform:translateY(-3px)}
-.day-name{font:400 clamp(26px, 7vw, 40px)/1.15 var(--sans); color:var(--ink); min-height:2.3em}
+.day-name{font:500 clamp(20px, 5.4vw, 32px)/1.25 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--blue); min-height:2.6em}
 .week .note{position:static; display:inline-block; margin-top:10px; font-size:30px; transform:rotate(-3deg)}
 .week-ph{margin:0; border-radius:50%; overflow:hidden; aspect-ratio:1; width:min(100%, 420px); justify-self:center; border:6px solid var(--cobalt); background:#fff}
 .week-ph img{width:100%; height:100%; object-fit:cover; transition:opacity .25s ease}
@@ -164,7 +168,7 @@ h2 span{display:block; color:var(--ink); font-weight:400}
 .ep a{display:block; text-decoration:none}
 .ep img{width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:999px 999px 12px 12px; border:3px solid var(--cobalt); background:var(--sky)}
 .ep-n{display:block; margin-top:12px; color:var(--cobalt); font-size:13px; text-transform:uppercase; letter-spacing:.06em}
-.ep b{display:block; margin-top:4px; font-size:20px; font-weight:500; color:var(--ink)}
+.ep b{display:block; margin-top:6px; font-size:16px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--blue)}
 .ep small{display:block; margin-top:2px; font-size:14.5px; color:var(--ink-2)}
 .ep-day img{border-color:var(--blue); border-width:5px}
 
