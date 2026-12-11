@@ -92,9 +92,9 @@
   /* ---------- carrossel da hero ---------- */
   var sl = $$('#slides .sl'), dots = $$('#slides .dot'), cur = 0, timer = 0;
   function go(k){
-    sl[cur].classList.remove('on'); dots[cur].setAttribute('aria-pressed', 'false');
+    sl[cur].classList.remove("on"); if (dots[cur]) dots[cur].setAttribute("aria-pressed", "false");
     cur = (k + sl.length) % sl.length;
-    sl[cur].classList.add('on'); dots[cur].setAttribute('aria-pressed', 'true');
+    sl[cur].classList.add("on"); if (dots[cur]) dots[cur].setAttribute("aria-pressed", "true");
     var nx = sl[(cur + 1) % sl.length]; if (nx.loading === 'lazy') nx.loading = 'eager';
   }
   function auto(){ clearInterval(timer); if (!reduced) timer = setInterval(function(){ if (!document.hidden) go(cur + 1); }, 5000); }
