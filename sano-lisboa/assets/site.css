@@ -708,3 +708,6 @@ main > section:first-child, main > .hero{border-top:0}
   .hero-art{width:min(100%, calc((100svh - 64px - 370px) * 1077 / 896))}
 }
 @media (max-width:899px){ .hero-art{width:min(100%, max(210px, calc((100svh - 64px - 370px) * 1077 / 896)))} }
+/* v10: auditoria — preços dos smoothies sempre por baixo do texto; respiro no copyright */
+.row-a:has(.add + .add){grid-column:2 / 4; grid-row:auto; flex-direction:row; justify-content:flex-start; gap:18px; margin-top:6px}
+footer .small{margin-top:22px}
