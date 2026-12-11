@@ -157,7 +157,7 @@
   var KEY = 'sano-cart', cart = {};
   try { cart = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ cart = {}; }
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch(e){} }
-  function eur(c){ return (c % 100 ? (Math.floor(c / 100) + ',' + String(c % 100).padStart(2, '0')) : String(c / 100)) + '€'; }
+  function eur(c){ return Math.floor(c / 100) + ',' + String(c % 100).padStart(2, '0') + ' €'; }
   function ids(){ return Object.keys(cart); }
   function count(){ return ids().reduce(function(s, k){ return s + cart[k].q; }, 0); }
   function total(){ return ids().reduce(function(s, k){ return s + cart[k].q * cart[k].p; }, 0); }
@@ -174,6 +174,7 @@
     $$('.cart-n').forEach(function(el){ el.textContent = n; if (!el.closest('.obar')) el.hidden = !n; });
     $$('.cart-t').forEach(function(el){ el.textContent = eur(t); });
     $$('.obar-c').forEach(function(el){ el.hidden = !n; });
+    $$('.obar').forEach(function(el){ el.classList.toggle('has', n > 0); });
     if (!list) return;
     list.innerHTML = ids().map(function(k){
       var it = cart[k], name = esc(nm(it));

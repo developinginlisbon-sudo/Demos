@@ -538,3 +538,102 @@ blockquote b{font-weight:500; color:var(--blue)}
 .top .cart-n{min-width:0; padding:0; font-size:14px}
 @media (min-width:900px){ .hero{grid-template-columns:1fr; min-height:0} }
 .panel.hero-in{background:#f6f0e3}
+
+/* ================= v5: como o menu oficial SANO — folha de papel, linhas simples e finas, sem caixas duplas ================= */
+body{padding:0 16px 96px}
+.panel, .panel.hero-in, .panel.band, .panel.strip{border:0; border-top:1px solid var(--blue); border-radius:0; margin:0; background:transparent; overflow:visible}
+.panel{padding:36px 0}
+.hero .panel{border-top:0}
+main > section:first-child, main > .hero{border-top:0}
+
+/* cabeçalho: uma linha por baixo + esbatido para o conteúdo desaparecer suavemente ao subir */
+.top{margin:0 -16px; padding:0 16px; background:var(--paper)}
+.top::after{content:""; position:absolute; left:0; right:0; top:100%; height:22px; background:linear-gradient(var(--paper), rgba(247,244,239,0)); pointer-events:none}
+.top-in{height:64px; padding:0; border:0; border-bottom:1px solid var(--blue); border-radius:0; background:transparent}
+.top-menu{padding-left:0}
+.top-order{padding-right:0}
+
+/* botões: retângulo com uma só linha */
+.btn{outline:0; margin:0; border:1px solid var(--blue); border-radius:0}
+.btn:focus-visible{outline:2px solid var(--cobalt); outline-offset:3px}
+.btn-wide{width:100%; margin:18px 0 0}
+.hero-cta .btn{width:100%}
+.obar{outline:0; border-radius:0; box-shadow:0 6px 20px rgba(20,24,51,.22)}
+.sn, .acc-i, .fld input, .fld select, .step button, .step output, .map, .stack img, .status, .findus{border-width:1px; border-radius:0}
+.step button:first-child, .step button:last-child{border-radius:0}
+
+/* hero */
+.hero{margin:0}
+.hero-in{padding:8px 0 40px}
+
+/* títulos de secção como "SNACKS & COFFEE" */
+.ms-h{font:700 clamp(24px, 6.6vw, 38px)/1.1 var(--sans); letter-spacing:.01em; text-transform:uppercase; color:var(--blue)}
+.ms-h span{display:inline; font:inherit; margin:0; color:inherit; letter-spacing:inherit}
+.ms-s{margin:6px 0 18px; font-size:13px; color:var(--ink-2)}
+
+/* folha do menu (página Menu) */
+.msheet{display:grid; gap:40px}
+.ms + .ms{margin-top:40px}
+.ms .ms-h{font-size:20px}
+.ms .rows{border-top:1px solid var(--blue); padding:0}
+.rows{padding:0}
+.row{display:grid; grid-template-columns:46px minmax(0,1fr) auto; align-items:start; gap:0 12px; padding:12px 0; border-top:0; border-bottom:1px solid rgba(35,51,163,.3)}
+.row-img{width:46px; height:46px; border:0; border-radius:0; background:none; object-fit:contain}
+.row h3{font:600 14.5px/1.3 var(--sans); letter-spacing:0; text-transform:none; color:var(--blue)}
+.row-d{margin-top:3px; font:400 12.5px/1.5 var(--tw); color:var(--ink-2)}
+.row-a{display:flex; flex-direction:column; align-items:flex-end; gap:4px; margin:0}
+.add{min-height:40px; padding:0; gap:8px; border:0; background:none; color:var(--blue)}
+.add-p{font:700 13.5px/1 var(--sans)}
+.add-s{font:400 11.5px/1 var(--tw); letter-spacing:0; text-transform:none; color:var(--ink-2); opacity:1}
+.add .i{width:28px; height:28px; padding:6px; border:1px solid var(--blue); transition:background .2s, color .2s}
+@media (hover:hover){ .add:hover{background:none; color:var(--blue)} .add:hover .i{background:var(--blue); color:#fff} }
+.add.ok{background:none; color:var(--blue)}
+.add.ok .i{background:var(--blue); color:#fff}
+.menu-note{margin-top:26px; font-size:12.5px}
+
+/* menu no início: acordeão que abre no sítio */
+.menu-home .ms-h{font-size:clamp(28px, 8vw, 44px)}
+.acc, .acc:last-of-type{border-top:1px solid var(--blue); border-bottom:0}
+.menu-home .acc:last-of-type{border-bottom:1px solid var(--blue)}
+.acc summary{min-height:62px}
+.acc-t{font:700 17px/1.2 var(--sans); letter-spacing:.02em}
+.acc-i{width:36px; height:36px; margin-left:auto}
+.acc .rows{padding-bottom:6px}
+.acc .row:last-child{border-bottom:0}
+.menu-home .link{margin-top:14px}
+
+/* outros */
+.panel.takeaway{padding:28px 0}
+.panel.xmas{background:var(--blue); padding:30px 20px; margin:0 0 36px; border-top:0}
+.foot{padding:36px 0 26px}
+.drawer{border-right:1px solid var(--blue)}
+.dr-item, .dr-nav{border-width:1px}
+.sheet{border-top:1px solid var(--blue); border-radius:0}
+.sheet-h{border-bottom:1px solid var(--blue)}
+.hours div{border-width:1px}
+.mrow-t p{font-size:15.5px}
+
+@media (min-width:900px){
+  body{padding:0 40px 100px}
+  .top{margin:0 -40px; padding:0 40px}
+  .top-in{height:76px}
+  .panel{padding:64px 0}
+  .panel.takeaway{padding:40px 0}
+  .panel.xmas{padding:44px 56px}
+  .msheet{grid-template-columns:1.25fr 1fr; gap:0}
+  .ms-col + .ms-col{border-left:1px solid var(--blue); padding-left:40px; margin-left:40px}
+  .row{grid-template-columns:52px minmax(0,1fr) auto; gap:0 16px}
+  .row-img{width:52px; height:52px}
+  .row-d{font-size:13px}
+  .menu-home{max-width:760px; margin:0 auto; width:100%}
+  .foot{padding:56px 0 30px}
+}
+.ms-h span{text-transform:inherit}
+.row-a:has(.add + .add){grid-column:2 / 4; flex-direction:row; justify-content:flex-start; gap:18px; margin-top:4px}
+.obar{white-space:nowrap}
+.obar-l2{display:none}
+.obar.has .obar-l{display:none}
+.obar.has .obar-l2{display:inline}
+.row-img{grid-row:1 / 3}
+@media (min-width:900px){ .row-a:has(.add + .add){grid-column:3; grid-row:1; margin-top:0} }
+@media (min-width:900px){ .menu-home{max-width:none} .menu-home > *{max-width:760px; margin-left:auto; margin-right:auto} .menu-home > .link{display:flex; width:max-content} }
