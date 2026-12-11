@@ -641,3 +641,16 @@ main > section:first-child, main > .hero{border-top:0}
 .emblem .stamp{position:static; transform:none; margin:0 auto}
 .emblem > svg.stamp{width:64px; height:64px; animation:none}
 .emblem > svg.stamp text{font:500 23px var(--sans); letter-spacing:5px; fill:#fff}
+
+/* v6: cafe sem fotos; hero mobile com botoes visiveis no primeiro ecra */
+.row.no-img{grid-template-columns:minmax(0,1fr) auto}
+.row-a:has(.add + .add){grid-column:2 / 4}
+@media (max-width:899px){
+  .hero-in{padding:0 0 28px}
+  .hero-art{width:auto; height:clamp(170px, calc(100svh - 370px), 380px); max-width:100%; margin:0 auto}
+  .hero-in .status{margin:2px 0 10px}
+  .hero-in .hero-h{font-size:clamp(25px, 7vw, 40px)}
+  .hero-in .hero-s{display:none}
+  .hero-in .hero-cta{margin-top:18px; gap:8px}
+  .hero-in .hero-cta .btn{min-height:48px; padding-top:12px; padding-bottom:12px}
+}
