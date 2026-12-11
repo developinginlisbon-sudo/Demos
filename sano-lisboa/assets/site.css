@@ -654,3 +654,6 @@ main > section:first-child, main > .hero{border-top:0}
   .hero-in .hero-cta{margin-top:18px; gap:8px}
   .hero-in .hero-cta .btn{min-height:48px; padding-top:12px; padding-bottom:12px}
 }
+.status-l{margin:0; font-size:14px; letter-spacing:.06em; color:var(--blue)}
+@media (max-width:899px){ .hero-art{height:clamp(170px, calc(100svh - 330px), 400px)} }
+.mrow-t .status-l{font:400 14px/1.4 var(--tw, "Courier Prime", monospace); letter-spacing:.04em; color:var(--blue)}
