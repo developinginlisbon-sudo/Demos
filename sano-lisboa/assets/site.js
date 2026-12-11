@@ -299,3 +299,26 @@
 
   if (EN) applyLang(); else if (dName) setDay(0, true);
 })();
+
+/* destaques: progresso do scroll (0 ao entrar no ecrã, 1 quando chega a ~1/3 do ecrã) → --p */
+(function(){
+  var els = Array.prototype.slice.call(document.querySelectorAll('[data-hl]'));
+  if (!els.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(function(e){ e.style.setProperty('--p', 1); }); return; }
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var vh = window.innerHeight;
+    els.forEach(function(e){
+      var r = e.getBoundingClientRect();
+      var p = (vh * 0.95 - r.top) / (vh * 0.6);
+      p = Math.max(0, Math.min(1, p));
+      p = p * p * (3 - 2 * p);
+      e.style.setProperty('--p', p.toFixed(3));
+    });
+  }
+  function req(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', req, {passive:true});
+  window.addEventListener('resize', req);
+  update();
+})();
