@@ -1,10 +1,10 @@
 /* SANO · Insanely Healthy — demo Developing in Lisbon
-   Componentes segundo o Material Design 3 (material-web tokens v0.192):
-   botões 40px pill, padding 24 / 16 com ícone, ícone 18px; filter chips 32px, canto 8px, check no selecionado;
-   segmented buttons 40px pill, contorno 1px, check no selecionado; navigation drawer modal 360px,
-   indicador ativo 56px pill, ícones 24px; camadas de estado 8% (hover) e 12% (foco/pressão).
-   Alvo de toque mínimo 48px (Material) / 44pt (Apple HIG). Ícones: Phosphor (regular). */
+   Referências de layout: madie.es (hero em cartão com foto, título em maiúsculas com linhas em contorno,
+   botão com seta + link sublinhado, selo circular a rodar, idioma em texto), 24th Pizza & Meatballs
+   (células quadradas com contorno) e Fridges Market (navegação em texto pequeno, maiúsculas espaçadas).
+   Ícones: Phosphor (regular). Alvo de toque mínimo 44–48px. */
 @font-face{font-family:"Jost"; src:url(fonts/jost.woff2) format("woff2"); font-weight:300 700; font-display:swap}
+@font-face{font-family:"Jost Outline"; src:url(fonts/jost-500-solid.woff2) format("woff2"); font-weight:500; font-display:swap}
 @font-face{font-family:"Courier Prime"; src:url(fonts/courier-prime-400.woff2) format("woff2"); font-weight:400; font-display:swap}
 @font-face{font-family:"Courier Prime"; src:url(fonts/courier-prime-700.woff2) format("woff2"); font-weight:700; font-display:swap}
 @font-face{font-family:"Caveat"; src:url(fonts/caveat-500.woff2) format("woff2"); font-weight:500; font-display:swap}
@@ -50,50 +50,46 @@ p{margin:0}
 .skip:focus{left:8px}
 :focus-visible{outline:2px solid var(--cobalt); outline-offset:3px}
 
-/* ---------- camada de estado M3 (partilhada) ---------- */
-.btn, .chip, .seg-b, .icon-btn, .dr-item, .card a{position:relative; isolation:isolate}
-.btn::after, .chip::after, .seg-b::after, .icon-btn::after, .dr-item::after{content:""; position:absolute; inset:0; border-radius:inherit; background:currentColor; opacity:0; transition:opacity .15s linear; pointer-events:none; z-index:-1}
-@media (hover:hover){ .btn:hover::after, .chip:hover::after, .seg-b:hover::after, .icon-btn:hover::after, .dr-item:hover::after{opacity:.08} }
-.btn:active::after, .chip:active::after, .seg-b:active::after, .icon-btn:active::after, .dr-item:active::after,
-.btn:focus-visible::after, .chip:focus-visible::after, .seg-b:focus-visible::after, .icon-btn:focus-visible::after{opacity:.12}
-/* alvo de toque de 48px à volta de controlos de 40px / 32px */
-.btn::before, .chip::before, .seg-b::before{content:""; position:absolute; left:0; right:0; top:50%; height:48px; transform:translateY(-50%)}
-
-/* ---------- botões (M3 common buttons) ---------- */
-.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; height:40px; padding:0 24px; border-radius:999px; font:500 14px/20px var(--sans); letter-spacing:.1px; text-decoration:none; border:0; cursor:pointer; white-space:nowrap}
-.btn.has-i{padding:0 24px 0 16px}
+/* ---------- botões (madie.es: retangulares, maiúsculas espaçadas, seta no fim) ---------- */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:14px; min-height:54px; padding:0 26px; border-radius:0; border:1.5px solid var(--blue); font:600 13px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; text-decoration:none; cursor:pointer; white-space:nowrap; transition:background .25s ease, color .25s ease}
+.btn .i{width:16px; height:16px; transition:transform .3s var(--ease)}
 .btn-filled{background:var(--blue); color:#fff}
-.btn-outlined{background:transparent; color:var(--blue); box-shadow:inset 0 0 0 1px var(--outline)}
-.btn-elevated{background:#fff; color:var(--blue); box-shadow:0 1px 2px rgba(0,0,0,.3), 0 1px 3px 1px rgba(0,0,0,.15)}
-@media (hover:hover){ .btn-filled:hover, .btn-elevated:hover{box-shadow:0 1px 2px rgba(0,0,0,.3), 0 1px 3px 1px rgba(0,0,0,.15)} }
+.btn-outlined{background:transparent; color:var(--blue)}
+.btn-white{background:#fff; color:var(--blue); border-color:#fff}
+@media (hover:hover){
+  .btn-filled:hover{background:var(--navy); border-color:var(--navy)}
+  .btn-outlined:hover{background:var(--blue); color:#fff}
+  .btn:hover .i{transform:translateX(4px)}
+}
+.btn:active{transform:translateY(1px)}
+/* link secundário sublinhado (madie.es "SOBRE EL CAFÉ") */
+.link{display:inline-flex; align-items:center; min-height:48px; font:600 12.5px/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--blue); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:7px; transition:text-underline-offset .25s ease}
+.link:hover{text-underline-offset:10px}
 
-/* icon buttons (M3: 40px, ícone 24px) */
-.icon-btn{display:grid; place-items:center; width:48px; height:48px; border:0; border-radius:999px; background:transparent; color:var(--ink); cursor:pointer; padding:0}
-.icon-btn .i{width:24px; height:24px}
-.icon-tonal{width:40px; height:40px; background:var(--sky); color:var(--navy)}
-.icon-tonal .i{width:20px; height:20px}
+/* icon buttons quadrados */
+.icon-btn{display:grid; place-items:center; width:48px; height:48px; border:0; border-radius:0; background:transparent; color:var(--ink); cursor:pointer; padding:0}
+.icon-btn .i{width:26px; height:26px}
 
-/* filter chips (M3) */
-.chips{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin:0 calc(var(--pad) * -1) 26px; padding:8px var(--pad)}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none; display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 16px; border:0; border-radius:8px; background:transparent; color:var(--ink-2); box-shadow:inset 0 0 0 1px var(--outline); font:500 14px/20px var(--sans); letter-spacing:.1px; cursor:pointer; transition:background .2s var(--ease), padding .2s var(--ease)}
-.chip .ck{display:none}
-.chip[aria-pressed="true"]{background:var(--sky); color:var(--navy); box-shadow:none; padding-left:8px}
-.chip[aria-pressed="true"] .ck{display:block}
+/* células com contorno (24th Pizza & Meatballs): filtros do menu e dias */
+.cells{display:flex; margin:0 0 26px; border:1.5px solid var(--blue); width:max-content; max-width:100%; overflow-x:auto; scrollbar-width:none; background:#fff}
+.cells::-webkit-scrollbar{display:none}
+.cell{flex:none; min-height:48px; padding:0 18px; border:0; border-radius:0; background:transparent; color:var(--blue); font:600 12.5px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; cursor:pointer; transition:background .2s ease, color .2s ease}
+.cell + .cell{border-left:1.5px solid var(--blue)}
+.cell[aria-pressed="true"], .cell[aria-selected="true"]{background:var(--blue); color:#fff}
+@media (hover:hover){ .cell:not([aria-pressed="true"]):not([aria-selected="true"]):hover{background:var(--sky)} }
 
-/* segmented buttons (M3 outlined) */
-.seg{display:inline-flex; height:40px; border-radius:999px; box-shadow:inset 0 0 0 1px var(--outline); background:transparent}
-.seg-b{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-width:48px; padding:0 12px; border:0; background:transparent; color:var(--ink); font:500 14px/20px var(--sans); letter-spacing:.1px; cursor:pointer; border-radius:0}
-.seg-b + .seg-b{box-shadow:inset 1px 0 0 var(--outline)}
-.seg-b:first-child{border-radius:999px 0 0 999px}
-.seg-b:last-child{border-radius:0 999px 999px 0}
-.seg-b .ck{display:none}
-.seg-b[aria-pressed="true"], .seg-b[aria-selected="true"]{background:var(--sky); color:var(--navy)}
-.seg-b[aria-pressed="true"] .ck, .seg-b[aria-selected="true"] .ck{display:block}
+/* idioma em texto (madie.es) */
+.lang{display:flex; align-items:center; gap:2px; color:var(--blue); font:600 12.5px/1 var(--sans); letter-spacing:.16em}
+.lang button{min-width:40px; min-height:44px; padding:0 6px; border:0; background:none; color:inherit; font:inherit; letter-spacing:inherit; cursor:pointer; opacity:.55; text-decoration:none; text-underline-offset:6px; transition:opacity .2s}
+.lang button[aria-pressed="true"]{opacity:1; text-decoration:underline; text-decoration-thickness:1.5px}
+.lang span{opacity:.4}
 
-/* ---------- barra (M3 small top app bar, 64px) ---------- */
-.bar{position:sticky; top:0; z-index:50; height:var(--bar); display:flex; align-items:center; gap:4px; padding:0 12px 0 4px; background:rgba(247,244,239,.94); border-bottom:1px solid var(--line)}
+/* ---------- barra ---------- */
+.bar{position:sticky; top:0; z-index:50; height:var(--bar); display:flex; align-items:center; gap:6px; padding:0 10px 0 6px; background:rgba(247,244,239,.94); border-bottom:1px solid var(--line); transition:background .3s ease, border-color .3s ease}
 @supports (backdrop-filter:blur(8px)){ .bar{background:rgba(247,244,239,.82); backdrop-filter:saturate(1.2) blur(10px); -webkit-backdrop-filter:saturate(1.2) blur(10px)} }
+/* início: a barra vive dentro do cartão da hero (como no madie.es) e fica sólida ao descer */
+.bar-home{position:fixed; left:0; right:0; padding:0 22px 0 18px; top:12px; background:transparent !important; border-color:transparent; backdrop-filter:none !important; -webkit-backdrop-filter:none !important}
+.bar-home.solid{top:0; padding:0 10px 0 6px; background:rgba(247,244,239,.94) !important; border-color:var(--line)}
 .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--blue)}
 .stamp{width:38px; height:38px; flex:none}
 .stamp circle{fill:var(--blue)}
@@ -101,28 +97,30 @@ p{margin:0}
 .word{font:500 15px var(--sans); letter-spacing:.62em; margin-right:-.62em}
 .nav{display:none}
 .bar-r{margin-left:auto; display:flex; align-items:center; gap:8px}
-.bar .seg-lang .seg-b{padding:0 10px; min-width:44px}
-@media (max-width:374px){ .bar .word{display:none} }
+@media (max-width:359px){ .bar .word{display:none} }
 
-/* ---------- gaveta (M3 modal navigation drawer) ---------- */
-.scrim{position:fixed; inset:0; z-index:80; background:#000; opacity:0; transition:opacity .25s linear}
-.scrim.on{opacity:.32}
-.drawer{position:fixed; z-index:90; top:0; left:0; bottom:0; width:min(360px, 86vw); background:#fff; border-radius:0 16px 16px 0; padding:12px 12px 24px; overflow-y:auto; transform:translateX(-104%); visibility:hidden; transition:transform .35s var(--ease), visibility 0s linear .35s; display:flex; flex-direction:column}
-.drawer.on{transform:none; visibility:visible; transition:transform .45s var(--ease-d), visibility 0s}
-.dr-top{display:flex; align-items:center; justify-content:space-between; padding:0 0 0 16px; min-height:56px}
-.dr-tag{padding:4px 16px 16px; color:var(--cobalt); font-size:13px}
-.dr-nav{display:grid; gap:0}
-.dr-item{display:flex; align-items:center; gap:12px; height:56px; padding:0 24px 0 16px; border-radius:999px; text-decoration:none; color:var(--ink-2); font:500 15px/20px var(--sans); letter-spacing:.1px}
-.dr-item .i{width:24px; height:24px}
-.dr-item[aria-current="page"]{background:var(--sky); color:var(--navy); font-weight:700}
-.dr-div{border:0; border-top:1px solid var(--line); margin:16px 16px}
-.dr-h{padding:0 16px 10px; font-size:13px; color:var(--ink-2)}
-.drawer .seg-lang{margin:0 16px; align-self:flex-start}
-.dr-info{list-style:none; margin:0; padding:0 16px; display:grid; gap:14px; color:var(--ink-2); font-size:14.5px; line-height:1.45}
+/* ---------- gaveta (menu lateral) ---------- */
+.scrim{position:fixed; inset:0; z-index:80; background:#0b0f33; opacity:0; transition:opacity .3s linear}
+.scrim.on{opacity:.4}
+.drawer{position:fixed; z-index:90; top:0; left:0; bottom:0; width:min(420px, 88vw); background:var(--paper); padding:10px 8px 26px; overflow-y:auto; transform:translateX(-104%); visibility:hidden; transition:transform .35s var(--ease), visibility 0s linear .35s; display:flex; flex-direction:column; border-right:1.5px solid var(--blue)}
+.drawer.on{transform:none; visibility:visible; transition:transform .5s var(--ease-d), visibility 0s}
+.dr-top{display:flex; align-items:center; justify-content:space-between; padding:0 0 0 14px; min-height:56px}
+.dr-tag{padding:6px 18px 22px; color:var(--cobalt); font-size:13px}
+.dr-nav{display:grid; border-top:1.5px solid var(--blue); margin:0 12px}
+.dr-item{display:flex; align-items:center; gap:14px; min-height:68px; padding:0 6px; border-bottom:1.5px solid var(--blue); text-decoration:none; color:var(--blue); font:500 20px/1.1 var(--sans); letter-spacing:.14em; text-transform:uppercase; transition:background .2s ease, padding .3s var(--ease)}
+.dr-item .dr-n{font-size:12px; letter-spacing:0; color:var(--cobalt); min-width:22px}
+.dr-item .i{margin-left:auto; width:20px; height:20px; opacity:0; transform:translateX(-6px); transition:opacity .2s, transform .3s var(--ease)}
+.dr-item[aria-current="page"]{background:var(--blue); color:#fff; padding-left:14px}
+.dr-item[aria-current="page"] .dr-n{color:#c7d3ff}
+.dr-item[aria-current="page"] .i, .dr-item:hover .i{opacity:1; transform:none}
+.dr-div{border:0; margin:14px 0}
+.dr-h{padding:0 18px 4px; font-size:13px; color:var(--ink-2)}
+.drawer .lang{margin:0 12px; align-self:flex-start}
+.dr-info{list-style:none; margin:0; padding:0 18px; display:grid; gap:14px; color:var(--ink-2); font-size:14.5px; line-height:1.45}
 .dr-info li{display:flex; gap:12px; align-items:flex-start}
 .dr-info .i{width:20px; height:20px; margin-top:1px; color:var(--blue)}
 .dr-info a{color:var(--blue)}
-.dr-sticker{width:96px; margin:auto 0 0 16px; padding-top:24px; transform:rotate(-8deg)}
+.dr-sticker{width:96px; margin:auto 0 0 18px; padding-top:24px; transform:rotate(-8deg)}
 
 /* ---------- topo das páginas interiores ---------- */
 .ph-head{padding:44px 0 34px; position:relative; overflow:hidden}
@@ -132,30 +130,29 @@ p{margin:0}
 .sticker{position:absolute; width:96px; filter:drop-shadow(0 4px 8px rgba(20,24,51,.18)); pointer-events:none}
 .st-page{right:var(--pad); top:26px; width:84px; transform:rotate(8deg)}
 
-/* ---------- hero ---------- */
-.hero{display:grid; gap:26px; padding:26px var(--pad) 40px; max-width:1180px; margin:0 auto}
-.tag{color:var(--cobalt); font-size:15px; margin-bottom:12px}
-.hero h1{font-size:clamp(30px, 8.6vw, 62px); color:var(--blue); text-wrap:balance}
-.hero h1 em{font-style:normal; font-family:var(--hand); font-weight:500; font-size:1.25em; line-height:.8; letter-spacing:0; text-transform:none; color:var(--cobalt)}
-.hero h1 span{color:var(--ink); font-size:.66em}
-.lead{margin-top:18px; max-width:44ch; font-size:17px; color:var(--ink-2)}
-.ctas{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
-.hero-arch{position:relative}
-.arch{position:relative; aspect-ratio:9/13; width:100%; max-height:76svh; margin:0 auto; border-radius:999px 999px 18px 18px; overflow:hidden; border:6px solid var(--cobalt); background:var(--sky) url(video/hero-poster.webp) center/cover; isolation:isolate}
-.arch video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
-.st-hero{right:-4px; top:14%; width:92px; transform:rotate(10deg); z-index:2}
+/* ---------- hero (madie.es: cartão com foto a toda a largura) ---------- */
+.hero{padding:12px}
+.hero-card{position:relative; overflow:hidden; border-radius:22px; background:#e4e2e4; display:flex; flex-direction:column; isolation:isolate}
+.hero-img{order:2; width:100%; aspect-ratio:1 / 1.02; object-fit:cover; object-position:64% 80%; margin-top:-120px; -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 22%); mask-image:linear-gradient(180deg, transparent 0, #000 22%)}
+.hero-in{position:relative; z-index:1; padding:84px 20px 0; display:flex; flex-direction:column}
+.hero-meta{display:flex; align-items:center; gap:10px; color:var(--blue); font-size:13.5px}
+.hero-meta i{width:8px; height:8px; border-radius:50%; background:var(--cobalt); box-shadow:0 0 0 4px rgba(31,69,200,.18)}
+.hero-h{margin-top:16px; font-size:clamp(34px, 10.2vw, 92px); line-height:.98; letter-spacing:.01em; color:var(--blue); text-wrap:balance}
+.hero-h b{display:block; font-weight:600}
+.hero-h .ol{font-family:"Jost Outline", var(--sans); color:transparent; -webkit-text-stroke:1.4px var(--blue); font-weight:500}
+@supports not (-webkit-text-stroke:1px #000){ .hero-h .ol{color:var(--blue)} }
+.hero .lead{margin-top:16px; max-width:40ch; font-size:16px; line-height:1.55; color:var(--ink)}
+.hero .ctas{margin-top:24px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 26px}
+.badge{display:none}
+.ctas{display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; margin-top:26px}
 .note{position:absolute; color:var(--cobalt); font-size:26px; line-height:1; white-space:nowrap; pointer-events:none}
-.n-hero{left:-4px; bottom:-14px; background:var(--paper); padding:4px 10px; transform:rotate(-4deg); font-size:28px}
-.vid-btn{position:absolute; right:14px; bottom:14px; z-index:2}
-.vid-btn .i-play{display:none}
-.vid-btn.paused .i-play{display:block}
-.vid-btn.paused .i-pause{display:none}
 
 /* ---------- faixa ---------- */
 .band{background:var(--blue); color:#fff; overflow:hidden; padding:14px 0}
 .trk{display:flex; width:max-content; gap:22px; align-items:center; animation:band 38s linear infinite; font:400 17px var(--tw); letter-spacing:.04em; white-space:nowrap}
 .trk i{font-style:normal; font-size:12px; opacity:.7}
 @keyframes band{to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(1turn)}}
 
 /* ---------- secções ---------- */
 section{position:relative}
@@ -179,15 +176,15 @@ h2 span{color:var(--ink); font-size:.74em}
 /* explorar (cartões que levam às páginas) */
 .explore{padding:64px 0; background:var(--white); border-block:1px solid var(--line)}
 .cards{list-style:none; margin:0; padding:0; display:grid; gap:14px}
-.card a{display:grid; grid-template-columns:96px 1fr; align-items:center; gap:16px; padding:10px; border-radius:16px; background:var(--paper); text-decoration:none; color:var(--ink); border:1px solid var(--line); transition:transform .3s var(--ease), box-shadow .3s var(--ease)}
+.card a{display:grid; grid-template-columns:96px 1fr; align-items:center; gap:16px; padding:10px; border-radius:0; background:var(--paper); text-decoration:none; color:var(--ink); border:1px solid var(--line); transition:transform .3s var(--ease), box-shadow .3s var(--ease)}
 .card figure{margin:0; aspect-ratio:3/4; border-radius:999px 999px 10px 10px; overflow:hidden; border:3px solid var(--cobalt); background:var(--sky)}
 .card img{width:100%; height:100%; object-fit:cover}
 .card-b{display:grid; grid-template-columns:1fr auto; align-items:center; gap:2px 10px}
 .card-k{grid-column:1; color:var(--cobalt); font-size:13px}
 .card b{grid-column:1; font-weight:500; font-size:18px; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); line-height:1.25}
-.card-go{grid-column:2; grid-row:1 / span 2; display:grid; place-items:center; width:40px; height:40px; border-radius:999px; background:var(--blue); color:#fff; transition:transform .3s var(--ease)}
+.card-go{grid-column:2; grid-row:1 / span 2; display:grid; place-items:center; width:44px; height:44px; border:1.5px solid var(--blue); color:var(--blue); transition:transform .3s var(--ease), background .2s, color .2s}
 .card-go .i{width:20px; height:20px}
-@media (hover:hover){ .card a:hover{box-shadow:0 1px 2px rgba(0,0,0,.2), 0 2px 6px 2px rgba(0,0,0,.08)} .card a:hover .card-go{transform:translateX(3px)} }
+@media (hover:hover){ .card a:hover{box-shadow:0 1px 2px rgba(0,0,0,.2), 0 2px 6px 2px rgba(0,0,0,.08)} .card a:hover .card-go{background:var(--blue); color:#fff} }
 .card a:active{transform:scale(.985)}
 
 /* menu */
@@ -205,7 +202,7 @@ h2 span{color:var(--ink); font-size:.74em}
 .menu-x{border-top:0; padding-top:64px}
 
 /* natal */
-.xmas{display:grid; gap:22px; background:var(--blue); color:#fff; border-radius:28px; padding:28px 22px 22px; overflow:hidden}
+.xmas{display:grid; gap:22px; background:var(--blue); color:#fff; border-radius:0; padding:28px 22px 22px; overflow:hidden}
 .tag-w{font-size:14px; opacity:.85; text-transform:uppercase; letter-spacing:.08em}
 .xmas h2{margin:10px 0 12px; font-size:clamp(22px, 6vw, 36px); color:#fff}
 .xmas h2 span{display:inline; font-family:var(--hand); font-weight:500; font-size:1.5em; letter-spacing:.02em; color:#c7d3ff}
@@ -220,8 +217,8 @@ h2 span{color:var(--ink); font-size:.74em}
 .week{padding:64px 0; background:var(--paper); border-top:1px solid var(--line)}
 .week-in{display:grid; gap:28px; align-items:center}
 .week-txt{position:relative}
-.seg-days{display:flex; width:100%; max-width:420px; margin:24px 0 20px; background:#fff}
-.seg-days .seg-b{flex:1; padding:0 6px; gap:4px}
+.cells-days{margin:24px 0 20px; width:100%; max-width:420px}
+.cells-days .cell{flex:1; padding:0 4px}
 .day-name{font:500 clamp(20px, 5.4vw, 32px)/1.25 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--blue); min-height:2.6em}
 .week .note{position:static; display:inline-block; margin-top:10px; font-size:30px; transform:rotate(-3deg)}
 .week-ph{margin:0; border-radius:50%; overflow:hidden; aspect-ratio:1; width:min(100%, 420px); justify-self:center; border:6px solid var(--cobalt); background:#fff}
@@ -262,7 +259,7 @@ h2 span{color:var(--ink); font-size:.74em}
 .voices{padding:64px 0}
 .voices-in{display:grid; gap:30px; align-items:center}
 .quotes{list-style:none; padding:0; margin:22px 0 0; display:grid; gap:12px}
-.quotes li{font:400 20px/1.35 var(--sans); padding:14px 18px; background:#fff; border-radius:16px 16px 16px 4px; border:1px solid var(--line); color:var(--ink)}
+.quotes li{font:400 20px/1.35 var(--sans); padding:16px 18px; background:#fff; border-left:3px solid var(--blue); color:var(--ink)}
 .phone{position:relative; width:min(100%, 330px); justify-self:center; aspect-ratio:9/16; border-radius:999px 999px 24px 24px; overflow:hidden; border:6px solid var(--blue); background:#1b2160}
 .phone video{width:100%; height:100%; object-fit:cover}
 .play{position:absolute; left:50%; bottom:22px; transform:translateX(-50%)}
@@ -291,7 +288,7 @@ h2 span{color:var(--ink); font-size:.74em}
 .info-k{display:block; font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--cobalt)}
 .info p{margin-top:2px; font-size:18px; line-height:1.45}
 .info a{color:var(--blue)}
-.map{border-radius:28px; overflow:hidden; border:5px solid var(--cobalt); aspect-ratio:4/5; background:var(--sky)}
+.map{border-radius:0; overflow:hidden; border:5px solid var(--cobalt); aspect-ratio:4/5; background:var(--sky)}
 .map iframe{width:100%; height:100%; border:0; display:block}
 .visit-photos{padding:0 0 64px}
 .vp{position:relative; display:grid; grid-template-columns:1fr 1fr; gap:12px}
@@ -316,19 +313,28 @@ h2 span{color:var(--ink); font-size:.74em}
 @media (min-width:900px){
   :root{--pad:40px; --bar:72px}
   .bar{padding:0 var(--pad); gap:14px}
-  .menu-btn{display:none}
-  .nav{display:flex; gap:6px; margin-left:28px}
-  .nav a{display:inline-flex; align-items:center; height:40px; padding:0 16px; border-radius:999px; text-decoration:none; font:500 14px/20px var(--sans); letter-spacing:.1px; color:var(--ink-2); transition:background .2s}
-  .nav a:hover{background:rgba(35,51,163,.08)}
-  .nav a[aria-current="page"]{background:var(--sky); color:var(--navy); font-weight:700}
+  .bar-home{padding:0 calc(20px + 26px); top:24px}
+  .bar-home.solid{padding:0 var(--pad)}
+  .nav{display:flex; gap:30px; margin-left:auto; margin-right:24px}
+  .nav a{display:inline-flex; align-items:center; min-height:44px; text-decoration:none; font:600 12px/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--blue); text-underline-offset:7px}
+  .nav a:hover, .nav a[aria-current="page"]{text-decoration:underline; text-decoration-thickness:1.5px}
+  .bar-r{margin-left:0}
   .stamp{width:44px; height:44px}
   .word{font-size:17px}
   .ph-head{padding:80px 0 50px}
   .st-page{right:calc((100vw - 1180px) / 2 + 60px); top:70px; width:120px}
-  .hero{grid-template-columns:1.05fr .95fr; align-items:center; gap:60px; padding-top:46px; padding-bottom:70px; min-height:calc(100svh - var(--bar))}
-  .arch{max-height:calc(100svh - var(--bar) - 110px); width:auto; height:calc(100svh - var(--bar) - 110px); min-height:520px}
-  .st-hero{right:8%; width:120px}
-  .n-hero{left:-30px; bottom:40px}
+  .hero{padding:20px}
+  .hero-card{min-height:max(680px, calc(100svh - 40px)); border-radius:26px}
+  .hero-img{position:absolute; z-index:-1; top:0; right:0; margin:0; width:54%; height:100%; aspect-ratio:auto; object-position:66% 64%; -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 22%); mask-image:linear-gradient(90deg, transparent 0, #000 22%)}
+  .hero-in{padding:0 48px 52px; justify-content:flex-end; flex:1; max-width:860px}
+  .hero-h{font-size:clamp(56px, 5.6vw, 96px)}
+  .hero-h .ol{-webkit-text-stroke-width:1.8px}
+  .hero .lead{font-size:17.5px; max-width:46ch}
+  .hero .ctas{margin-top:34px; padding-top:0}
+  .badge{display:block; position:absolute; right:40px; bottom:40px; width:124px; height:124px; color:var(--blue)}
+  .badge-txt{width:100%; height:100%; animation:spin 22s linear infinite}
+  .badge-txt text{font:600 10.4px var(--sans); letter-spacing:.2em; fill:currentColor}
+  .badge .stamp{position:absolute; left:50%; top:50%; width:54px; height:54px; transform:translate(-50%,-50%)}
   .mission{grid-template-columns:.8fr 1.2fr; align-items:center; gap:70px; padding-top:110px; padding-bottom:110px}
   .mission .arch-fig{width:100%}
   .explore, .week, .space, .story, .voices{padding:110px 0}
@@ -338,7 +344,6 @@ h2 span{color:var(--ink); font-size:.74em}
   .card a{grid-template-columns:1fr; padding:14px 14px 18px}
   .card figure{aspect-ratio:4/5}
   .grid{grid-template-columns:repeat(4, minmax(0,1fr)); gap:40px 24px}
-  .chips{margin:0 0 30px; padding:8px 0; overflow:visible}
   .xmas{grid-template-columns:1fr 1.2fr; align-items:center; padding:44px; gap:40px}
   .week-in{grid-template-columns:1fr 1fr; gap:60px}
   .founders-in{grid-template-columns:.8fr 1.2fr; gap:70px}
@@ -365,3 +370,9 @@ h2 span{color:var(--ink); font-size:.74em}
   .reveal{opacity:1; transform:none}
   @view-transition{navigation:none}
 }
+
+/* filtros do menu: grelha de células (24th Pizza) — 2×2 no telemóvel, 4 em linha no computador */
+.chips.cells{display:grid; grid-template-columns:1fr 1fr; gap:1.5px; background:var(--blue); width:100%; overflow:visible}
+.chips .cell{background:#fff; border:0}
+.chips .cell[aria-pressed="true"]{background:var(--blue)}
+@media (min-width:900px){ .chips.cells{grid-template-columns:repeat(4, auto); width:max-content} }

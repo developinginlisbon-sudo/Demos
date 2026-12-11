@@ -10,7 +10,7 @@
   nodes.forEach(function(el){ el.setAttribute('data-pt', el.innerHTML); });
   var labelled = $$('[data-en-label]');
   labelled.forEach(function(el){ el.setAttribute('data-pt-label', el.getAttribute('aria-label') || ''); });
-  var langBtns = $$('.seg-lang .seg-b');
+  var langBtns = $$('.lang [data-lang]');
   function applyLang(){
     nodes.forEach(function(el){ el.innerHTML = EN ? el.getAttribute('data-en') : el.getAttribute('data-pt'); });
     labelled.forEach(function(el){ el.setAttribute('aria-label', EN ? el.getAttribute('data-en-label') : el.getAttribute('data-pt-label')); });
@@ -66,7 +66,14 @@
     window.matchMedia('(min-width:900px)').addEventListener('change', function(m){ if (m.matches && drawer.classList.contains('on')) closeDrawer(); });
   }
 
-  /* ---------- a semana (segmented button) ---------- */
+  /* ---------- barra do início: transparente dentro da hero, sólida ao descer ---------- */
+  var hb = document.querySelector('.bar-home');
+  if (hb){
+    var onS = function(){ hb.classList.toggle('solid', window.scrollY > 40); };
+    window.addEventListener('scroll', onS, {passive:true}); onS();
+  }
+
+  /* ---------- a semana ---------- */
   var WEEK = [
     {pt:'Hazelnut SANO Jar', en:'Hazelnut SANO Jar', img:'jar-avela', alt:'SANO Jar de avelã'},
     {pt:'Green Machine', en:'Green Machine', img:'green-machine', alt:'Smoothie Green Machine'},
