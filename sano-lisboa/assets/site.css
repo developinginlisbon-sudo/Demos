@@ -691,3 +691,20 @@ main > section:first-child, main > .hero{border-top:0}
   .hl-art{width:min(100%, 440px)}
 }
 @media (prefers-reduced-motion: reduce){ .hl-art{--p:1 !important} }
+/* v9: hero deixa espreitar o topo dos copos (indica que há mais página) */
+@media (max-width:899px){
+  .hero-in{min-height:calc(100svh - 64px - 130px); padding-bottom:20px}
+  .hl{padding-top:22px}
+}
+.hl-cup{aspect-ratio:400 / 272}
+@media (max-width:899px){
+  .hero-in{padding-bottom:14px}
+  .hero-art{width:min(100%, calc((100svh - 64px - 330px) * 1077 / 896)); margin:0 auto}
+  .hero-in .hero-cta{margin-top:16px}
+  .hl{padding-top:16px}
+}
+@media (max-width:899px){
+  .hero-in{min-height:calc(100svh - 64px - 170px)}
+  .hero-art{width:min(100%, calc((100svh - 64px - 370px) * 1077 / 896))}
+}
+@media (max-width:899px){ .hero-art{width:min(100%, max(210px, calc((100svh - 64px - 370px) * 1077 / 896)))} }
