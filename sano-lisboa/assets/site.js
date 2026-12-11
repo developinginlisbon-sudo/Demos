@@ -98,7 +98,7 @@
     var nx = sl[(cur + 1) % sl.length]; if (nx.loading === 'lazy') nx.loading = 'eager';
   }
   function auto(){ clearInterval(timer); if (!reduced) timer = setInterval(function(){ if (!document.hidden) go(cur + 1); }, 5000); }
-  var opts = document.querySelector('.opts');
+  var opts = document.querySelector('.hero-cta');
   if (opts && $('obar') && 'IntersectionObserver' in window){
     new IntersectionObserver(function(es){ $('obar').classList.toggle('away', es[0].isIntersecting); }).observe(opts);
   }
