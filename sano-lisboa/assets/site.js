@@ -108,6 +108,14 @@
     auto();
   }
 
+  /* ---------- pilhas de fotos (Monte): a da frente passa para trás ---------- */
+  $$('.stack-w').forEach(function(w){
+    var im = $$('.stack img', w), top = 0;
+    function lay(){ im.forEach(function(x, k){ var p = (k - top + im.length) % im.length; x.setAttribute('data-p', Math.min(p, 3)); x.setAttribute('aria-hidden', p ? 'true' : 'false'); }); }
+    $$('.sn', w).forEach(function(b){ b.addEventListener('click', function(){ top = (top + +b.getAttribute('data-d') + im.length) % im.length; lay(); }); });
+    lay();
+  });
+
   /* ---------- a semana ---------- */
   var WEEK = [
     {pt:'Hazelnut SANO Jar', en:'Hazelnut SANO Jar', img:'jar-avela', alt:'SANO Jar de avelã'},

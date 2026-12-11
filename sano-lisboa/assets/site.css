@@ -374,6 +374,37 @@ blockquote b{font-weight:500; color:var(--blue)}
 .done-msg{margin:14px 0 0; padding:12px; max-height:200px; overflow:auto; white-space:pre-wrap; background:#fff; border:1px solid var(--line); border-radius:3px; font:400 13.5px/1.5 var(--tw)}
 .done .btn-line{margin-top:12px}
 
+
+/* linhas ao estilo Monte: pilha de fotos com setas + desenho de linha SANO + texto curto em maiúsculas */
+.mrow{display:grid; gap:30px; align-items:center}
+.stack-w{display:grid; justify-items:center; gap:16px}
+.stack{position:relative; width:min(74%, 400px); aspect-ratio:4/5; margin-right:30px}
+.stack img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:8px; border:1.5px solid var(--blue); background:var(--sky); transform-origin:100% 50%; transition:transform .5s var(--ease), opacity .4s}
+.stack img[data-p="0"]{z-index:3}
+.stack img[data-p="1"]{z-index:2; transform:translateX(16px) scale(.94)}
+.stack img[data-p="2"]{z-index:1; transform:translateX(30px) scale(.88)}
+.stack img[data-p="3"]{z-index:0; opacity:0; transform:translateX(30px) scale(.84)}
+.stack-nav{display:flex; gap:6px}
+.sn{display:grid; place-items:center; width:44px; height:44px; padding:0; border:1.5px solid var(--blue); border-radius:50%; background:none; color:var(--blue); cursor:pointer; transition:background .2s, color .2s}
+.sn .i{width:18px; height:18px}
+@media (hover:hover){ .sn:hover{background:var(--blue); color:#fff} }
+.mrow-t{display:grid; justify-items:center; gap:22px; text-align:center}
+.ilu{width:auto; height:150px}
+.mrow-t p{max-width:34ch; font:600 13px/1.65 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--blue)}
+.tk-h{display:flex; align-items:center; gap:16px}
+.tk-h .ilu{height:88px}
+.xmas .ilu{height:96px; margin-bottom:16px; filter:brightness(0) invert(1)}
+.empty{display:grid; justify-items:center; gap:16px; text-align:center}
+.empty[hidden]{display:none}
+.empty .ilu{height:120px}
+@media (min-width:900px){
+  .mrow{grid-template-columns:1fr 1fr; gap:40px}
+  .mrow.flip .stack-w{order:2}
+  .ilu{height:190px}
+  .mrow-t p{font-size:13.5px}
+  .tk-h .ilu{height:110px}
+}
+
 /* aparecer ao descer */
 .reveal{opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform .9s var(--ease-d)}
 .reveal.in{opacity:1; transform:none}
